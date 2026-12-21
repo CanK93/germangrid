@@ -2,6 +2,7 @@
 import re
 import unicodedata
 
+from .core import module1_fits
 from .models import Issue
 
 GENERIC = {"gmbh", "co", "kg", "ag", "mbh", "eg", "ek", "kommanditgesellschaft", "und", "der", "die", "das", "fuer",
@@ -52,14 +53,22 @@ def validate(info, core, pages, name, year):
         elif r in annual:
             # Bei 2.500 h müssen beide Preisreihen dasselbe Entgelt je kW ergeben (2.500 h x ct/kWh = 25 EUR/kW).
             low, high = four[0] + 25 * four[1], four[2] + 25 * four[3]
-            if abs(low - high) > 0.35:
+            if abs(low - high) > 1.0:  # echte Rundungsreste bis 0,40; vertauschte Spalten liegen weit darüber
                 add("error", "transition_2500", f"{where}: bei 2.500 h {low:.2f} statt {high:.2f} EUR/kW", page)
         if r["ap_monat"] is not None and four[3] is not None and abs(r["ap_monat"] - four[3]) > 0.005:
             add("hint", "monthly_energy", f"{where}: Monats-Arbeitspreis weicht vom Preis ab 2.500 h ab", page)
         if r["lp_monat"] and four[2]:
             ratios[where] = four[2] / r["lp_monat"]
+            if not 4 < ratios[where] < 13:
+                add("error", "monthly_capacity", f"{where}: Monatsleistungspreis passt nicht zum Jahrespreis", page)
+        if r["lp_monat"] and r not in annual:
+            add("error", "level_mismatch", f"{where}: Monatspreise, aber keine Jahrespreise für diese Ebene", page)
         if r["voltage"] == "NS":
             check_low_voltage(r, where, page, add)
+    levels = {r["voltage"] for r in annual}
+    if {"EHS_HS", "MS"} <= levels and "HS_MS" not in levels:
+        add("error", "level_mismatch", "Umspannung HöS/HS ohne Umspannung HS/MS: Ebene vermutlich verwechselt",
+            next(r["pages"][0] for r in annual if r["voltage"] == "EHS_HS"))
     if ratios and max(ratios.values()) > 1.05 * min(ratios.values()):
         add("hint", "monthly_capacity", "Verhältnis Jahres- zu Monatsleistungspreis schwankt je Spannungsebene")
     if annual and not any(r["voltage"] == "NS" for r in core):
@@ -73,9 +82,9 @@ def check_low_voltage(r, where, page, add):
         add("error" if ap is None else "hint", "slp_incomplete", f"{where}: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt", page)
     if ap is None:
         return
-    # BNetzA-Festlegung zu § 14a EnWG: Modul 1 = 80 EUR brutto + 3.750 kWh x 20 % x Arbeitspreis; Modul 2 = 40 %.
+    # BNetzA-Festlegung zu § 14a EnWG: Modul 1 = Basis + 3.750 kWh x 20 % x Arbeitspreis; Modul 2 = 40 %.
     m1, m2 = r["modul1_reduzierung"], r["modul2_arbeitspreis"]
-    if m1 is not None and abs(m1 - (80 / 1.19 + 7.5 * ap)) > 0.06:
+    if m1 is not None and not module1_fits(m1, ap):
         add("error", "module1", f"{where}: Modul 1 {m1} passt nicht zum Arbeitspreis {ap}", page)
     if m2 is not None and abs(m2 - 0.4 * ap) > 0.011:
         add("error", "module2", f"{where}: Modul 2 {m2} ist nicht 40 % von {ap}", page)

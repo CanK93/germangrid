@@ -136,7 +136,7 @@ def main(argv=None):
     c.add_argument("--limit", type=int, default=25)
     c = command("extract", "beschaffte PDFs auswerten (ohne Downloads)", "year", "operator")
     c.add_argument("--provider", choices=["gemini", "openai"], default=os.getenv("GERMANGRID_PROVIDER", "gemini"))
-    c.add_argument("--escalation", default=os.getenv("GERMANGRID_ESCALATION_MODEL", "gemini-3.8-flash,gemini-3.6-flash"),
+    c.add_argument("--escalation", default=os.getenv("GERMANGRID_ESCALATION_MODEL", "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite"),
                    help="stärkere Modelle für auffällige Seiten, leer = aus")
     c.add_argument("--limit", type=int)
     c.add_argument("--max-minutes", type=float)

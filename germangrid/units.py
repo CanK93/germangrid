@@ -39,6 +39,8 @@ def standard_unit(unit, category, days):
     daily, monthly = "tag" in rest or rest == "d", "mon" in rest or rest in ("m", "um")
     yearly = "jahr" in rest or "anno" in rest or rest in ("a", "pa", "j")
     if capacity:
+        if category == "rlm_monthly" and yearly:
+            yearly, monthly = False, True  # manche Preisblätter drucken "€/kWa" auch über Monatspreise
         if daily and category == "rlm_monthly":
             return "EUR/kW/day", cent, False
         if daily:

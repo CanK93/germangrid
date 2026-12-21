@@ -1,9 +1,12 @@
 import unittest
 from pathlib import Path
 
+import pymupdf
+
 from germangrid.data import read_csv
-from germangrid.extract import extract
-from germangrid.pages import PRICE, key
+from germangrid.core import module1_fits
+from germangrid.extract import extract, voltage_from_label
+from germangrid.pages import PRICE, key, skip_reason
 from germangrid.providers import Unavailable
 from germangrid.units import parse_number, standard_unit
 from tests.fakes import ANNUAL, FakeModel, ewe_rows, make_pdf, row
@@ -74,7 +77,7 @@ class ExtractTest(unittest.TestCase):
         def invent(rows, call):
             return rows + [row(4, "99,99", "Ct/kWh", "erfunden")] if call == 1 else rows
         result = self.run_with(FakeModel(self.rows, invent))
-        self.assertIn("ungrounded", errors(result))
+        self.assertIn("ungrounded", {i["code"] for i in result["issues"]})
         self.assertNotIn(99.99, [p["amount"] for p in result["prices"]])
 
     def test_wrong_page_is_corrected(self):
@@ -114,6 +117,57 @@ class ExtractTest(unittest.TestCase):
         self.assertEqual(result["status"], "auto_checked", result["issues"])
         self.assertEqual(result["not_prices"][0]["value"], "0,90")
 
+    def test_misread_voltage_level_is_corrected_from_label(self):
+        """Netze BW, SW Gronau, SW Wolfenbüttel: Umspannung der falschen Ebene zugeordnet."""
+        def confuse(rows, call):
+            for r in rows:
+                if r.voltage == "HS_MS" and r.category.startswith("rlm"):
+                    r.voltage, r.label = "EHS_HS", "Umspannung Hoch-/Mittelspannung"
+            return rows
+        self.assertCore(self.run_with(FakeModel(self.rows, confuse)))
+        for label, level in {"Umspannung Mittel- / Niederspannung": "MS_NS", "Umspannung HSP/MSP": "HS_MS", "110/20 kV": "HS_MS",
+                             "Höchst-/Hochspannung": "EHS_HS", "Umspannung HöS/HS": "EHS_HS", "Umspannung Hoch- / Mittelspannung": "HS_MS",
+                             "Mittelspannungsnetz": "none", "Umspannung": "none", "20/0,4 kV": "MS_NS"}.items():
+            self.assertEqual(voltage_from_label(label, "none"), level, label)
+
+        def unlabeled(rows, call):
+            for r in confuse(rows, call):
+                r.label = "Umspannung"
+            return rows
+        self.assertIn("level_mismatch", errors(self.run_with(FakeModel(self.rows, unlabeled))))
+
+    def test_value_on_two_pages_goes_where_it_is_missing(self):
+        def one_page(rows, call):  # 69,87 steht auf Seite 4 und 5, das Modell nennt beide Male Seite 4
+            for r in rows:
+                if r.page == 5:
+                    r.page = 4
+            return rows
+        result = self.run_with(FakeModel(self.rows, one_page))
+        self.assertEqual({p["page"] for p in result["prices"] if p["value"] == "69,87"}, {4, 5})
+
+    def test_module1_parts_and_new_base(self):
+        parts = [row(8, v, "Euro/a", "Modul 1 Bestandteil", "section14a", "NS", "lump_sum", module="module1") for v in ("42,02", "26,10", "0,00")]
+        rows = self.rows + parts
+        self.assertCore(extract(make_pdf(rows, 12), NAME, 2027, FakeModel(rows)))
+        self.assertTrue(module1_fits(141.71, 7.69) and module1_fits(136.31, 6.97))  # Schorndorf, Fellbach: Basis 100 EUR
+        self.assertFalse(module1_fits(127.76, 7.69))
+
+    def test_excuse_text_fragment_only_if_invisible(self):
+        truth = [r for r in self.rows if r.value != "5,52"]
+        model = FakeModel(truth)
+        model.other = [{"page": 8, "value": "5,52", "reason": "Zufälliges Textfragment im OCR"}]
+        self.assertIn("missing_values", errors(self.run_with(model)))
+        with pymupdf.open(stream=make_pdf(truth, 12), filetype="pdf") as doc:
+            doc[7].insert_text((330, 600), "5,52", color=(1, 1, 1))
+            pdf = doc.tobytes()
+        self.assertEqual(errors(extract(pdf, NAME, 2027, model)), set())
+
+    def test_article_numbers_do_not_hide_a_price_page(self):
+        """SWM und Bliestal: elfstellige Nummern neben echten Preisen."""
+        prices = "\n".join(f"99900010{i:03d} Leistungspreis 20,{i:02d} EUR/kW/Monat" for i in range(10, 30))
+        self.assertEqual(skip_reason(prices, ["20,54"] * 20), "")
+        self.assertTrue(skip_reason(prices.replace("Leistungspreis", "").replace("/kW/Monat", ""), ["20,54"] * 20))
+
     def test_escalation_outage_keeps_first_result(self):
         class Down(FakeModel):
             def generate(self, *args):
@@ -148,7 +202,7 @@ class RuleTest(unittest.TestCase):
         self.assertGreater(len(rows), 40)
         for r in rows:
             a, b, c, d = (float(r[f]) for f in ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"))
-            self.assertLess(abs(a + 25 * b - c - 25 * d), 0.35, r)
+            self.assertLess(abs(a + 25 * b - c - 25 * d), 0.5, r)
 
     def test_numbers(self):
         for text, value in {"16,52": 16.52, "1.051,37": 1051.37, "− 93,33": -93.33, "4.075": 4075, "18": 18,
@@ -158,6 +212,7 @@ class RuleTest(unittest.TestCase):
 
     def test_units(self):
         cases = {("Euro/kW", "rlm_annual"): "EUR/kW/year", ("€/kW", "rlm_monthly"): "EUR/kW/month",
+                 ("€/kWa", "rlm_monthly"): "EUR/kW/month",
                  ("€/kWa", "rlm_annual"): "EUR/kW/year", ("€/(kW·a)", "rlm_annual"): "EUR/kW/year",
                  ("EUR/kW/Jahr", "rlm_annual"): "EUR/kW/year", ("€/kW u.M.", "rlm_monthly"): "EUR/kW/month",
                  ("Euro/kW und Monat", "rlm_monthly"): "EUR/kW/month", ("€/kW*Tag", "rlm_monthly"): "EUR/kW/day",

@@ -37,6 +37,22 @@ def locate(p):
     return voltage, field
 
 
+def module1_bases(reduction, energy_price):
+    """BNetzA-Formel für Modul 1: Basis brutto = Reduzierung ohne Stabilitätsprämie (3.750 kWh x 20 % x Arbeitspreis)."""
+    return (reduction - 7.5 * energy_price) * 1.19
+
+
+def module1_fits(reduction, energy_price):
+    # 80 EUR bisherige, 100 EUR neue Preisobergrenzen für Messsystem und Steuerbox; beides wird veröffentlicht.
+    return any(abs(module1_bases(reduction, energy_price) - base) < 0.08 for base in (80, 100))
+
+
+def settle_module1(values, energy):
+    """Neben der Reduzierung stehen oft ihre Bestandteile und die Untergrenze 0,00. Die Formel zeigt, welche Zahl es ist."""
+    fits = {v: p for v, p in values.items() if any(module1_fits(v, e.amount_std) for e in energy)}
+    return fits if len(fits) == 1 else {v: p for v, p in values.items() if v} or values
+
+
 def build_core(prices):
     """-> (Zeilen je Gebiet und Spannung, Probleme). Widersprüche bleiben leer statt geraten."""
     located = [(p, *cell) for p in prices if (cell := locate(p))]
@@ -47,9 +63,17 @@ def build_core(prices):
         for area in ([""] if len(areas) < 2 else [p.area.strip()] if p.area.strip() else sorted(areas)):
             cells[area, voltage, field].append(p)
     rows, issues = {}, []
+    for p in prices:
+        if p.category in ("rlm_annual", "rlm_monthly") and p.element in ("capacity_price", "energy_price") \
+                and p.net_gross == "net" and p.scenario == "applicable" and not p.converted \
+                and p.unit_std != "EUR/kW/day" and not locate(p):
+            issues.append(Issue(severity="error", code="unplaced", page=p.page, message=
+                f"{p.value} {p.unit} ({p.label[:60]}) keiner Spannungsebene oder Benutzungsdauer zuzuordnen"))
     for (area, voltage, field), found in cells.items():
         found = [p for p in found if not p.converted] or found
         values = {round(abs(p.amount_std) if field == "modul1_reduzierung" else p.amount_std, 4): p for p in found}
+        if field == "modul1_reduzierung" and len(values) > 1:
+            values = settle_module1(values, cells.get((area, "NS", "slp_arbeitspreis"), []))
         row = rows.setdefault((area, voltage), {"area": area, "voltage": voltage, **dict.fromkeys(FIELDS), "pages": []})
         row["pages"] = sorted(set(row["pages"]) | {p.page for p in values.values()})
         if len(values) == 1:

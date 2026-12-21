@@ -9,7 +9,7 @@ from .units import MINUS
 
 # Preise stehen mit Dezimalkomma und mindestens zwei Nachkommastellen im Text.
 NUMBER = r"(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+|\d+)"
-PRICE = re.compile(NUMBER + r",\d{2,8}(?![\d,]|\s*(?:kV|%))"
+PRICE = re.compile(NUMBER + r",\d{2,12}(?![\d,]|\s*(?:kV|%))"
                    # Kürzere Zahlen nur mit Geldeinheit direkt dahinter ("1,1 ct/kvarh").
                    + "|" + NUMBER + r",\d(?=\s*(?:ct|cent|€|eur))", re.IGNORECASE)
 # Höchstsätze der Konzessionsabgabenverordnung, netto und brutto.
@@ -48,7 +48,9 @@ def skip_reason(text, values):
     """Lange Listen, die keine Netzentgelte des Preisblatts sind, gar nicht erst an die KI geben."""
     if len(values) > 12 and set(values) <= CONCESSION:
         return "Konzessionsabgaben je Gemeinde"
-    if len(values) > 12 and len(re.findall(r"(?<!\d)\d{11}(?!\d)", text)) >= 0.8 * len(values):
+    # Elfstellige Nummern allein genügen nicht: auch Artikelnummern neben echten Preisen sehen so aus.
+    if len(values) > 12 and len(re.findall(r"(?<!\d)\d{11}(?!\d)", text)) >= 0.8 * len(values) \
+            and not re.search(r"kwh|\bkw|/\s*kw|zähler|ablesung|leistungspreis|arbeitspreis", text.casefold()):
         return "Individuelle Entgelte je Marktlokation"
     return ""
 
@@ -75,3 +77,11 @@ def subset(pdf, numbers):
     with pymupdf.open(stream=pdf, filetype="pdf") as doc:
         doc.select([n - 1 for n in numbers])
         return doc.tobytes(garbage=3, deflate=True)
+
+
+def hidden(pdf, number, value):
+    """Steht die Zahl nur unsichtbar im PDF (alte Textebene, weiße Schrift)? Geprüft am gerenderten Bild."""
+    with pymupdf.open(stream=pdf, filetype="pdf") as doc:
+        page = doc[number - 1]
+        spots = page.search_for(value.strip())
+        return bool(spots) and all(page.get_pixmap(clip=r, dpi=100).is_unicolor for r in spots)

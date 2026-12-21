@@ -46,7 +46,7 @@ class Limiter:
 class Provider:
     def __init__(self, client, model, *, attempts=3, per_minute=None):
         self.client, self.model, self.attempts = client, model, attempts
-        self.limiter = Limiter(per_minute or float(os.getenv("GERMANGRID_RPM", "10")))
+        self.limiter = Limiter(per_minute or float(os.getenv("GERMANGRID_RPM", "15")))
         self.calls = 0
         self.paused_until = 0.0
         self.exhausted = False
