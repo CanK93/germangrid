@@ -82,3 +82,7 @@ SQLite ermöglicht den sofortigen Start ohne Server. PostgreSQL ist später mög
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+### Vorübergehende Gemini-Fehler
+
+Bei HTTP 429/500/502/503/504 wartet die Pipeline und wiederholt den Aufruf; bei weiterem Ausfall wechselt sie zwischen den drei bekannten Free-Tier-Modellen. Das tatsächlich erfolgreiche Modell und alle API-Versuche werden erfasst. Andere HTTP-Fehler werden ohne automatischen Modellwechsel gemeldet. Ein Push mit Commit-Marker `[gemini-live]` auf main kann genauso wie ein manueller Workflow-Start einen einzelnen Live-Test auslösen. Normale Pushes und Pull Requests führen ausschließlich Offline-Tests aus.

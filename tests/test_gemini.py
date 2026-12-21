@@ -53,6 +53,31 @@ class GeminiTest(unittest.TestCase):
             self.assertEqual(store.rows("SELECT model,status FROM extractions"),[{"model":"gemini-3.8-flash","status":"auto_checked"}])
             store.db.close()
         client.close()
+    def test_503_retries_and_model_fallback(self):
+        pdf,result=reference()
+        calls=[]
+        def handler(req):
+            calls.append(str(req.url))
+            if len(calls)<=2:
+                return httpx.Response(503,headers={"Retry-After":"30"})
+            return httpx.Response(200,json={"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":result.model_dump_json()}]}}]})
+        client=httpx.Client(transport=httpx.MockTransport(handler))
+        model=Gemini(client=client,model="gemini-3.8-flash")
+        with patch("germangrid.gemini.time.sleep") as sleep:
+            self.assertEqual(model.extract("Netze BW GmbH",2027,pdf),result)
+        self.assertEqual(sleep.call_count,2)
+        self.assertGreaterEqual(sleep.call_args_list[0].args[0],30)
+        self.assertEqual(model.model,"gemini-3.6-flash")
+        self.assertEqual([a["status"] for a in model.attempts],[503,503,200])
+        client.close()
+    def test_all_models_unavailable(self):
+        client=httpx.Client(transport=httpx.MockTransport(lambda req:httpx.Response(503)))
+        model=Gemini(client=client,model="gemini-3.8-flash")
+        with patch("germangrid.gemini.time.sleep"):
+            with self.assertRaisesRegex(RuntimeError,"vorübergehend nicht verfügbar"):
+                model.extract("Netze BW GmbH",2027,b"%PDF-")
+        self.assertEqual(len(model.attempts),6)
+        client.close()
     def test_forbidden_does_not_log_secret(self):
         client=httpx.Client(transport=httpx.MockTransport(lambda req:httpx.Response(403,text="SECRET")))
         with self.assertRaisesRegex(RuntimeError,"Gemini HTTP 403") as cm:

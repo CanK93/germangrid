@@ -22,7 +22,7 @@ def main():
     process(store,{"id":"10000843","name":"Netze BW GmbH"},year,ai,known_only=True)
     records=store.rows("SELECT model,status,payload,issues FROM extractions ORDER BY id DESC")
     jobs=store.rows("SELECT state,detail FROM jobs ORDER BY id")
-    report={"model":ai.model,"year":year,"jobs":jobs,"extractions":[],"reference_checks":[]}
+    report={"requested_model":ai.requested_model,"model":ai.model,"api_attempts":ai.attempts,"year":year,"jobs":jobs,"extractions":[],"reference_checks":[]}
     for record in records:
         payload=Extraction.model_validate_json(record["payload"])
         report["extractions"].append({"model":record["model"],"status":record["status"],"issues":json.loads(record["issues"]),"payload":payload.model_dump()})
@@ -37,8 +37,10 @@ def main():
     (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     store.export(out/"netzentgelte.csv")
     print(json.dumps({"jobs":jobs,"reference_checks":report["reference_checks"]},ensure_ascii=False,indent=2))
-    if not records or not report["reference_checks"] or not all(c["pass"] for c in report["reference_checks"]):
-        raise SystemExit("Live-Test fehlgeschlagen: keine Extraktion oder RLM-Referenzabweichung")
+    if not records:
+        raise SystemExit("Live-Test fehlgeschlagen: keine Modellantwort verarbeitet; API-Versuche siehe report.json")
+    if not report["reference_checks"] or not all(c["pass"] for c in report["reference_checks"]):
+        raise SystemExit("Live-Test fehlgeschlagen: RLM-Referenzabweichung")
     if records[0]["status"]!="auto_checked":
         raise SystemExit("Extraktion vorhanden, aber fachliche Prüfung erforderlich; siehe report.json")
 if __name__=="__main__": main()
