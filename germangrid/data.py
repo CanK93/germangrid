@@ -1,0 +1,206 @@
+"""Datenbestand als Textdateien im Repository. SQLite und CSV-Exporte werden daraus erzeugt.
+
+data/operators.csv      Betreiberregister (BNetzA)
+data/sources.csv        bekannte Preisblatt-Quellen
+data/acquisition.csv    letzter Beschaffungsstand je Quelle
+data/tariffs/JAHR/ID-SHA.json   geprüfte Extraktion eines Dokuments mit allen Preisen
+data/netzentgelte-JAHR.csv      Kerntarife, eine Zeile je Betreiber, Gebiet und Spannungsebene
+cache/documents/SHA.pdf         Original-PDFs, nicht im Repository
+"""
+import csv
+import hashlib
+import json
+import os
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+import openpyxl
+import pymupdf
+
+from .core import FIELDS
+
+REGISTER_URL = "https://www.netzentgelttransparenz.de/990270"
+OPERATORS = ["operator_id", "name", "network_no", "registry_year"]
+SOURCES = ["operator_id", "year", "url", "official_page", "origin"]
+ACQUISITION = ["operator_id", "year", "url", "state", "http_status", "sha256", "pages", "etag",
+               "last_modified", "fetched_at", "checked_at", "detail"]
+CORE = ["operator_id", "operator", "year", "area", "voltage", *FIELDS, "publication_status", "valid_from",
+        "quality", "source_url", "sha256", "fetched_at"]
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def read_csv(path):
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_atomic(path, write):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    with temp.open("w", newline="", encoding="utf-8") as f:
+        write(f)
+    os.replace(temp, path)
+
+
+def write_csv(path, fields, rows):
+    def write(f):
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    write_atomic(path, write)
+
+
+def check_pdf(data):
+    """-> Seitenzahl; ValueError, wenn es kein brauchbares PDF ist."""
+    if b"%PDF-" not in data[:1024]:
+        raise ValueError("Antwort ist kein PDF")
+    try:
+        with pymupdf.open(stream=data, filetype="pdf") as doc:
+            if doc.needs_pass or not len(doc):
+                raise ValueError("PDF leer oder verschlüsselt")
+            return len(doc)
+    except pymupdf.FileDataError:
+        raise ValueError("PDF beschädigt") from None
+
+
+class Data:
+    def __init__(self, root=".", cache=None):
+        self.root = Path(root) / "data"
+        self.cache = Path(cache or os.getenv("GERMANGRID_CACHE") or Path(root) / "cache")
+
+    # --- Register und Quellen -------------------------------------------------
+    def operators(self):
+        return {r["operator_id"]: r for r in read_csv(self.root / "operators.csv")}
+
+    def import_register(self, path):
+        sheet = openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0]
+        rows = list(sheet.values)
+        if len(rows) < 5 or rows[2][:3] != ("Unternehmen", "Betriebs-Nr.", "Netznr."):
+            raise ValueError("Unbekanntes Registerformat")
+        found = {str(r[1]): {"operator_id": str(r[1]), "name": " ".join(str(r[0]).split()),
+                             "network_no": r[2], "registry_year": r[6]}
+                 for r in rows[4:] if isinstance(r[1], int) and isinstance(r[6], int)}
+        if not found:
+            raise ValueError("Register enthält keine Betreiber")
+        merged = self.operators() | found
+        write_csv(self.root / "operators.csv", OPERATORS, sorted(merged.values(), key=lambda r: r["operator_id"]))
+        return len(found)
+
+    def sources(self, year=None, operator=None):
+        return [r for r in read_csv(self.root / "sources.csv")
+                if (year is None or int(r["year"]) == year) and (operator is None or r["operator_id"] == operator)]
+
+    def add_source(self, operator_id, year, url, official_page="", origin="manual"):
+        if operator_id not in self.operators():
+            raise ValueError(f"Unbekannte Betriebsnummer {operator_id}")
+        rows = self.sources()
+        if any((r["operator_id"], int(r["year"]), r["url"]) == (operator_id, year, url) for r in rows):
+            return False
+        rows.append(dict(operator_id=operator_id, year=year, url=url, official_page=official_page, origin=origin))
+        write_csv(self.root / "sources.csv", SOURCES, sorted(rows, key=lambda r: (r["operator_id"], str(r["year"]))))
+        return True
+
+    # --- Beschaffungsstand und Dokumente --------------------------------------
+    def acquisition(self):
+        return {(r["operator_id"], int(r["year"]), r["url"]): r for r in read_csv(self.root / "acquisition.csv")}
+
+    def record(self, **row):
+        table = self.acquisition()
+        k = (row["operator_id"], int(row["year"]), row["url"])
+        table[k] = table.get(k, {}) | {"checked_at": now()} | row
+        write_csv(self.root / "acquisition.csv", ACQUISITION,
+                  sorted(table.values(), key=lambda r: (r["operator_id"], str(r["year"]), r["url"])))
+
+    def document(self, sha):
+        return self.cache / "documents" / f"{sha}.pdf"
+
+    def store_document(self, data):
+        pages = check_pdf(data)
+        sha = hashlib.sha256(data).hexdigest()
+        path = self.document(sha)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            temp = path.with_suffix(".tmp")
+            temp.write_bytes(data)
+            os.replace(temp, path)
+        return sha, pages
+
+    # --- Ergebnisse -----------------------------------------------------------
+    def tariff_path(self, operator_id, year, sha):
+        return self.root / "tariffs" / str(year) / f"{operator_id}-{sha[:12]}.json"
+
+    def save_tariff(self, record):
+        path = self.tariff_path(record["operator_id"], record["year"], record["document"]["sha256"])
+        write_atomic(path, lambda f: f.write(json.dumps(record, ensure_ascii=False, indent=1) + "\n"))
+        return path
+
+    def tariffs(self, year=None):
+        folder = self.root / "tariffs" / (str(year) if year else "*")
+        for path in sorted(folder.parent.glob(f"{folder.name}/*.json")):
+            yield json.loads(path.read_text(encoding="utf-8"))
+
+    def current(self, year=None):
+        """Je Betreiber und Jahr das maßgebliche Dokument. Reihenfolge: endgültig vor vorläufig, noch veröffentlicht
+        vor entfernt, neuer vor älter, geprüft vor offen. Je Quelle zählt nur die jüngste Fassung."""
+        newest = {}
+        for r in self.tariffs(year):
+            k = (r["operator_id"], r["year"], r["document"]["url"])
+            if k not in newest or r["document"]["fetched_at"] > newest[k]["document"]["fetched_at"]:
+                newest[k] = r
+        access, best = self.acquisition(), {}
+        for k, r in newest.items():
+            if not r["core"] or any(i["code"] in ("wrong_operator", "wrong_year", "wrong_kind") for i in r["issues"]):
+                continue
+            rank = (r["info"]["publication_status"] != "preliminary", access.get(k, {}).get("state") != "gone",
+                    r["document"]["fetched_at"][:10], r["status"] == "auto_checked", r["document"]["url"])
+            if k[:2] not in best or rank > best[k[:2]][0]:
+                best[k[:2]] = (rank, r)
+        return [r for _, r in best.values()]
+
+    def core_rows(self, year=None):
+        for r in self.current(year):
+            for row in r["core"]:
+                yield {**row, "operator_id": r["operator_id"], "operator": r["operator"], "year": r["year"],
+                       "publication_status": r["info"]["publication_status"], "valid_from": r["info"]["valid_from"],
+                       "quality": r["status"], "source_url": r["document"]["url"],
+                       "sha256": r["document"]["sha256"], "fetched_at": r["document"]["fetched_at"]}
+
+    def build(self, database=None):
+        """CSV-Exporte und SQLite vollständig aus den Dateien neu erzeugen."""
+        core = list(self.core_rows())
+        for year in sorted({r["year"] for r in core}):
+            write_csv(self.root / f"netzentgelte-{year}.csv", CORE, [r for r in core if r["year"] == year])
+        path = Path(database or self.cache / "germangrid.sqlite")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_suffix(".tmp")
+        temp.unlink(missing_ok=True)
+        db = sqlite3.connect(temp)
+
+        def table(name, fields, rows):
+            db.execute(f"CREATE TABLE {name}({', '.join(fields)})")
+            db.executemany(f"INSERT INTO {name} VALUES({','.join('?' * len(fields))})",
+                           [[r.get(f) for f in fields] for r in rows])
+        years = {"year": int}
+        table("operators", OPERATORS, self.operators().values())
+        table("acquisition", ACQUISITION, [r | {k: f(r[k]) for k, f in years.items()} for r in self.acquisition().values()])
+        table("core", CORE, core)
+        price_fields = ["operator_id", "operator", "year", "sha256", "page", "category", "voltage", "element", "band",
+                        "module", "tariff_level", "customer", "area", "net_gross", "scenario", "amount_std", "unit_std",
+                        "converted", "value", "unit", "label", "conditions"]
+        chosen = self.current()
+        table("prices", price_fields, [p | {"operator_id": r["operator_id"], "operator": r["operator"],
+              "year": r["year"], "sha256": r["document"]["sha256"]} for r in chosen for p in r["prices"]])
+        table("documents", ["operator_id", "year", "url", "sha256", "pages", "fetched_at", "status", "issues", "models"],
+              [{**r["document"], "operator_id": r["operator_id"], "year": r["year"], "status": r["status"],
+                "issues": json.dumps(r["issues"], ensure_ascii=False), "models": ", ".join(r["models"])} for r in self.tariffs()])
+        db.executescript("CREATE INDEX core_i ON core(year, operator_id); CREATE INDEX prices_i ON prices(operator_id, year);")
+        db.commit()
+        db.close()
+        os.replace(temp, path)
+        return path

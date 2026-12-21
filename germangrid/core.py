@@ -1,0 +1,61 @@
+"""Kerntarife: aus allen Preiszeilen eine einheitliche Tabelle je Betreiber und Spannungsebene."""
+from collections import defaultdict
+
+from .models import Issue
+
+VOLTAGES = ("EHS", "EHS_HS", "HS", "HS_MS", "MS", "MS_NS", "NS")
+FIELDS = ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500", "lp_monat", "ap_monat",
+          "slp_grundpreis", "slp_arbeitspreis", "modul1_reduzierung", "modul2_arbeitspreis",
+          "modul3_standard", "modul3_hoch", "modul3_niedrig")
+UNITS = {"lp_unter_2500": "EUR/kW/year", "lp_ab_2500": "EUR/kW/year", "lp_monat": "EUR/kW/month",
+         "slp_grundpreis": "EUR/year", "modul1_reduzierung": "EUR/year"}
+
+
+def locate(p):
+    """Zu welcher Zelle der Kerntabelle gehört dieser Preis? -> (Spannung, Feld) oder None."""
+    if p.scenario != "applicable" or p.net_gross == "gross":
+        return None
+    kind = {"capacity_price": "lp", "energy_price": "ap"}.get(p.element)
+    field, voltage = None, p.voltage
+    if p.category == "rlm_annual" and kind and p.band != "none":
+        field = f"{kind}_{'unter' if p.band == 'below_2500' else 'ab'}_2500"
+    elif p.category == "rlm_monthly" and kind:
+        field = f"{kind}_monat"
+    elif p.category == "slp" and p.customer == "general":
+        field = {"base_price": "slp_grundpreis", "energy_price": "slp_arbeitspreis"}.get(p.element)
+        voltage = "NS"
+    elif p.category == "section14a":
+        voltage = "NS"
+        if p.module == "module1" and p.element == "lump_sum":
+            field = "modul1_reduzierung"
+        elif p.module == "module2" and kind == "ap":
+            field = "modul2_arbeitspreis"
+        elif p.module == "module3" and kind == "ap" and p.tariff_level != "none":
+            field = "modul3_" + {"standard": "standard", "high": "hoch", "low": "niedrig"}[p.tariff_level]
+    if not field or voltage not in VOLTAGES or p.unit_std != UNITS.get(field, "ct/kWh"):
+        return None
+    return voltage, field
+
+
+def build_core(prices):
+    """-> (Zeilen je Gebiet und Spannung, Probleme). Widersprüche bleiben leer statt geraten."""
+    located = [(p, *cell) for p in prices if (cell := locate(p))]
+    areas = {p.area.strip() for p, *_ in located} - {""}
+    cells = defaultdict(list)
+    for p, voltage, field in located:
+        # Ein einzelnes Gebiet ist das ganze Netz; Preise ohne Gebiet gelten für alle Gebiete.
+        for area in ([""] if len(areas) < 2 else [p.area.strip()] if p.area.strip() else sorted(areas)):
+            cells[area, voltage, field].append(p)
+    rows, issues = {}, []
+    for (area, voltage, field), found in cells.items():
+        found = [p for p in found if not p.converted] or found
+        values = {round(abs(p.amount_std) if field == "modul1_reduzierung" else p.amount_std, 4): p for p in found}
+        row = rows.setdefault((area, voltage), {"area": area, "voltage": voltage, **dict.fromkeys(FIELDS), "pages": []})
+        row["pages"] = sorted(set(row["pages"]) | {p.page for p in values.values()})
+        if len(values) == 1:
+            row[field] = next(iter(values))
+        else:
+            for page in sorted({p.page for p in values.values()}):
+                issues.append(Issue(severity="error", code="ambiguous", page=page, message=
+                    f"{voltage} {field}: widersprüchliche Werte {', '.join(map(str, sorted(values)))}"))
+    return sorted(rows.values(), key=lambda r: (r["area"], VOLTAGES.index(r["voltage"]))), issues

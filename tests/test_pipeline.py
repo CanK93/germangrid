@@ -1,0 +1,229 @@
+import io
+import json
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
+
+import httpx
+from fastapi.testclient import TestClient
+
+from germangrid import acquire as acq
+from germangrid.api import create_app
+from germangrid.cli import check_reference, main, pending, run_extract, summary
+from germangrid.data import OPERATORS, Data, write_csv
+from germangrid.models import Candidate, ChunkResult, Discovery
+from germangrid.providers import Gemini, OpenAI, ProviderError, QuotaExhausted, Truncated
+from tests.fakes import FakeModel, ewe_rows, make_pdf
+
+EWE, URL = "10001846", "https://ewe.example/2026/preisblatt-strom-2027.pdf"
+QUIET = lambda *_: None
+# Echte Linkliste der Bielefelder Netz GmbH (Dezember 2026), inklusive der beiden Fallen.
+PAGE = """<a href="/fileadmin/user_upload/Preisblatt_Strom_2027.pdf">Preisblätter Netznutzung Strom 2027 (PDF)</a>
+<a href="/fileadmin/user_upload/Fiktives_Preisblatt_Strom_2027.pdf">Preisblätter Netznutzung Strom 2027 fiktiv ohne Bundeszuschuss (PDF)</a>
+<a href="/fileadmin/user_upload/Preisblatt_Strom_2026.pdf">Preisblätter Netznutzung Strom 2026 (PDF)</a>
+<a href="/fileadmin/user_upload/HLF2027_Auswertung.pdf">Hochlastzeitfenster der Bielefelder Netz für das Jahr 2027 (PDF)</a>
+<a href="/gas/Preisblatt_Gas_2027.pdf">Preisblatt Netznutzung Gas 2027 (PDF)</a>"""
+
+
+def http(routes):
+    calls = []
+
+    def handle(request):
+        calls.append(request)
+        answer = routes.get(str(request.url), httpx.Response(404))
+        return answer(request) if callable(answer) else answer
+    c = httpx.Client(transport=httpx.MockTransport(handle), follow_redirects=True)
+    c.calls = calls
+    return c
+
+
+class PipelineTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        sleep = patch("time.sleep")
+        sleep.start()
+        self.addCleanup(sleep.stop)
+        self.root = folder.name
+        self.data = Data(self.root, cache=self.root + "/cache")
+        write_csv(self.data.root / "operators.csv", OPERATORS, [
+            {"operator_id": EWE, "name": "EWE NETZ GmbH", "network_no": 1, "registry_year": 2026},
+            {"operator_id": "2", "name": "Bielefelder Netz GmbH", "network_no": 1, "registry_year": 2026}])
+        self.rows = ewe_rows()
+        self.pdf = make_pdf(self.rows, 12)
+
+    def states(self):
+        return {k[2]: r["state"] for k, r in self.data.acquisition().items()}
+
+    def test_acquire_then_extract_are_independent(self):
+        self.data.add_source(EWE, 2027, URL)
+        acq.acquire(self.data, 2027, http=http({URL: httpx.Response(200, content=self.pdf, headers={"etag": '"a"'})}), report=QUIET)
+        self.assertEqual(self.states(), {URL: "ok"})
+        # Beim nächsten Mal sperrt der Server: das vorhandene PDF bleibt auswertbar.
+        acq.acquire(self.data, 2027, http=http({URL: httpx.Response(403)}), report=QUIET)
+        self.assertEqual(self.states(), {URL: "blocked"})
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(run_extract(self.data, 2027, FakeModel(self.rows)), {"auto_checked": 1})
+            self.assertEqual(run_extract(self.data, 2027, FakeModel(self.rows)), {})  # nichts doppelt bezahlen
+        self.assertEqual(len(pending(self.data, 2027, force=True)), 1)
+
+    def test_not_modified(self):
+        self.data.add_source(EWE, 2027, URL)
+        c = http({URL: lambda r: httpx.Response(304) if r.headers.get("if-none-match") == '"a"'
+                  else httpx.Response(200, content=self.pdf, headers={"etag": '"a"'})})
+        for state in ("ok", "unchanged"):
+            acq.acquire(self.data, 2027, http=c, report=QUIET)
+            self.assertEqual(self.states(), {URL: state})
+        self.assertEqual(len(pending(self.data, 2027)), 1)
+
+    def test_states(self):
+        for response, state in ((httpx.Response(403), "blocked"), (httpx.Response(404), "gone"), (httpx.Response(503), "unavailable"),
+                                (httpx.Response(200, content=b"<html>Just a moment</html>"), "not_pdf"),
+                                (httpx.Response(503, headers={"cf-mitigated": "challenge"}), "blocked")):
+            row = acq.acquire_one(self.data, http({URL: response}), {"operator_id": EWE, "year": 2027, "url": URL}, {})
+            self.assertEqual(row["state"], state)
+
+    def test_dead_link_is_replaced_from_official_page(self):
+        base = "https://www.bielefelder-netz.de/"
+        page, new = base + "entgelte/", base + "fileadmin/user_upload/Preisblatt_Strom_2027.pdf"
+        self.data.add_source("2", 2027, base + "Preisblatt_Strom_2027_vorlaeufig.pdf", page)
+        c = http({page: httpx.Response(200, text=PAGE), new: httpx.Response(200, content=self.pdf)})
+        self.assertEqual(acq.find_links(c, page, 2027), [new])
+        acq.acquire(self.data, 2027, http=c, report=QUIET)
+        self.assertEqual(self.states()[new], "ok")
+
+    def test_link_search_follows_the_menu(self):
+        base = "https://www.bielefelder-netz.de"
+        page = base + "/stromnetz/netzzugang/entgelte-netznutzung/"
+        c = http({base + "/": httpx.Response(200, text='<a href="/stromnetz/netzzugang/entgelte-netznutzung/">Entgelte Netznutzung</a>'
+                                             '<a href="/gasnetz/netzzugang/entgelte-netznutzung/">Entgelte Netznutzung</a>'),
+                  page: httpx.Response(200, text=PAGE)})
+        self.assertEqual(acq.find_links(c, base + "/", 2027), [base + "/fileadmin/user_upload/Preisblatt_Strom_2027.pdf"])
+        self.assertFalse(any("gasnetz" in str(r.url) for r in c.calls))
+
+    def test_scores(self):
+        for url in ("https://www.ulm-netze.de/fileadmin/Strom/Preisblaetter/Ulm-Netze-Strom-Netznutzungspreise-2027.pdf",
+                    "https://x.de/nne-b-2027_20261215.pdf", "https://x.de/wp-content/uploads/2026/12/Preisblatt-2027-Netzentgelte-Strom.pdf"):
+            self.assertGreater(acq.score(url, "", 2027), 0, url)
+            self.assertEqual(acq.score(url, "", 2028), 0, url)
+
+    def test_discovery_checks_documents_and_remembers_misses(self):
+        class Search:
+            asked = []
+
+            def search(self, name, year):
+                self.asked.append(name)
+                hit = [Candidate(url=URL, official_page="https://ewe.example/")] if "EWE" in name else []
+                return Discovery(documents=hit)
+        c, search = http({URL: httpx.Response(200, content=make_pdf(self.rows, 12))}), Search()
+        for _ in range(2):
+            acq.discover(self.data, 2027, search, 10, http=c, report=QUIET)
+        self.assertEqual(len(search.asked), 2)  # Fehlschlag wird 14 Tage nicht erneut bezahlt
+        self.assertEqual(self.states(), {URL: "ok", "": "not_found"})
+
+    def test_final_sheet_replaces_preliminary_and_api(self):
+        final = URL.replace("2027", "2027-final")
+        for url, pdf, status in ((URL, self.pdf, "preliminary"), (final, make_pdf(self.rows, 13), "final")):
+            self.data.add_source(EWE, 2027, url)
+            acq.acquire(self.data, 2027, http=http({url: httpx.Response(200, content=pdf)}), report=QUIET)
+            with redirect_stdout(io.StringIO()):
+                run_extract(self.data, 2027, FakeModel(self.rows, status=status))
+        self.assertEqual([r["document"]["url"] for r in self.data.current(2027)], [final])
+        api = TestClient(create_app(self.data.build()))
+        core = api.get("/tariffs", params={"year": 2027, "voltage": "MS", "checked_only": True}).json()
+        self.assertEqual([(r["lp_ab_2500"], r["source_url"]) for r in core], [(69.87, final)])
+        detail = api.get(f"/operators/{EWE}/tariffs", params={"year": 2027}).json()
+        self.assertEqual((len(detail["core"]), len(detail["prices"]), len(detail["documents"])), (4, len(self.rows), 2))
+        self.assertEqual(api.get("/operators/9/tariffs", params={"year": 2027}).status_code, 404)
+        self.assertEqual(api.get("/coverage", params={"year": 2027}).json()["operators"], 2)
+        self.assertTrue((self.data.root / "netzentgelte-2027.csv").read_text().count("\n") == 5)
+
+    def test_quota_stops_run_without_losing_results(self):
+        for i in range(3):
+            url = f"https://ewe.example/{i}/preisblatt-2027.pdf"
+            self.data.add_source(EWE, 2027, url)
+            sha, pages = self.data.store_document(make_pdf(self.rows, 12 + i))
+            self.data.record(operator_id=EWE, year=2027, url=url, state="ok", sha256=sha, pages=pages, fetched_at="2026-12-21")
+
+        class Limited(FakeModel):
+            def generate(self, *args):
+                if len(self.prompts) >= 6:
+                    raise QuotaExhausted("Tageskontingent")
+                return super().generate(*args)
+        with redirect_stdout(io.StringIO()):
+            outcome = run_extract(self.data, 2027, Limited(self.rows), workers=1)
+        self.assertGreaterEqual(outcome["auto_checked"], 1)
+        self.assertEqual(outcome["auto_checked"], len(list(self.data.tariffs(2027))))
+        self.assertGreaterEqual(outcome["quota"], 1)
+
+    def test_import_reference_and_summary(self):
+        path = self.data.root / "hand.pdf"
+        path.write_bytes(self.pdf)
+        out = io.StringIO()
+        with redirect_stdout(out), patch.dict(os.environ, {"GERMANGRID_CACHE": self.root + "/cache"}):
+            main(["--root", self.root, "import-pdf", EWE, "2027", str(path), "--url", URL])
+            run_extract(self.data, 2027, FakeModel(self.rows))
+        fields = ["operator_id", "name", "year", "voltage", "lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"]
+        write_csv(self.data.root / "reference/rlm_annual.csv", fields, [dict(zip(fields, (EWE, "EWE", 2027, "MS", 11.59, 3.19, 69.87, 0.87)))])
+        checked, wrong = check_reference(self.data, 2027)
+        self.assertEqual((checked, len(wrong)), (4, 1))
+        self.assertIn("3 von 4 richtig", summary(self.data, 2027))
+
+
+class ProviderTest(unittest.TestCase):
+    def setUp(self):
+        sleep = patch("time.sleep")
+        sleep.start()
+        self.addCleanup(sleep.stop)
+        self.answer = ChunkResult(document=FakeModel([]).info, prices=[], not_prices=[]).model_dump_json()
+
+    def gemini(self, *responses):
+        queue = list(responses)
+        c = httpx.Client(transport=httpx.MockTransport(lambda r: queue.pop(0)), headers={"x-goog-api-key": "geheim"})
+        return Gemini(client=c, attempts=3)
+
+    def ok(self, reason="STOP"):
+        return httpx.Response(200, json={"candidates": [{"finishReason": reason, "content": {"parts": [{"text": self.answer}]}}]})
+
+    def test_temporary_errors_are_retried(self):
+        model = self.gemini(httpx.Response(503), httpx.Response(429, text="PerMinute"), self.ok())
+        self.assertEqual(model.generate(ChunkResult, "x", b"%PDF-").prices, [])
+        self.assertEqual(model.calls, 3)
+
+    def test_errors(self):
+        for response, error in ((httpx.Response(429, text="GenerateRequestsPerDayPerProject"), QuotaExhausted),
+                                (httpx.Response(403), QuotaExhausted), (httpx.Response(400, text="geheim"), ProviderError),
+                                (self.ok("MAX_TOKENS"), Truncated), (self.ok("SAFETY"), ProviderError)):
+            with self.assertRaises(error) as caught:
+                self.gemini(response).generate(ChunkResult, "x", b"%PDF-")
+            self.assertNotIn("geheim", str(caught.exception))
+
+    def test_openai(self):
+        seen = []
+
+        def handle(request):
+            seen.append(json.loads(request.content))
+            return httpx.Response(200, json={"status": "completed", "output": [{"type": "message", "content": [
+                {"type": "output_text", "text": '{"documents": []}'}]}]})
+        model = OpenAI(client=httpx.Client(transport=httpx.MockTransport(handle)))
+        self.assertEqual(model.search("Test", 2027).documents, [])
+        self.assertTrue(seen[0]["text"]["format"]["strict"])
+
+    def test_schema_is_strict_enough_for_openai(self):
+        def walk(node):
+            if isinstance(node, dict):
+                if node.get("type") == "object":
+                    self.assertEqual(set(node["required"]), set(node["properties"]))
+                    self.assertFalse(node["additionalProperties"])
+                for v in node.values():
+                    walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v)
+        walk(ChunkResult.model_json_schema())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "germangrid"
-version = "0.2.0"
+version = "2.0.0"
 description = "Deutsche Stromnetzentgelte aus Originalpreisblättern"
 requires-python = ">=3.11"
 dependencies = ["httpx[socks]>=0.27,<1", "pydantic>=2.7,<3", "openpyxl>=3.1,<4", "PyMuPDF>=1.24,<2", "fastapi>=0.111,<1", "uvicorn>=0.30,<1"]

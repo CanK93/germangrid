@@ -1,69 +1,207 @@
 import argparse
-import json
 import os
+import sys
+import tempfile
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from .storage import Store
-from .bootstrap import bootstrap
-from .ai import AI
-from .gemini import Gemini
-from .pipeline import process, download
 
-def make_parser():
-    p=argparse.ArgumentParser(prog="germangrid")
-    p.add_argument("--data",default=os.getenv("GERMANGRID_DATA","data/runtime"))
-    sub=p.add_subparsers(dest="cmd",required=True)
-    b=sub.add_parser("bootstrap"); b.add_argument("--input",default="data/bootstrap")
-    r=sub.add_parser("import-register"); r.add_argument("xlsx")
-    s=sub.add_parser("add-source"); s.add_argument("operator_id"); s.add_argument("year",type=int); s.add_argument("url"); s.add_argument("--official-page",default="")
-    run=sub.add_parser("collect"); run.add_argument("--year",type=int,required=True)
-    group=run.add_mutually_exclusive_group(required=True); group.add_argument("--operator"); group.add_argument("--all",action="store_true")
-    run.add_argument("--limit",type=int); run.add_argument("--refresh-discovery",action="store_true")
-    run.add_argument("--provider",choices=["gemini","openai"],default=os.getenv("GERMANGRID_PROVIDER","gemini"))
-    run.add_argument("--known-only",action="store_true",help="Nur vorhandene Quellen, keine KI-Websuche")
-    f=sub.add_parser("fetch"); f.add_argument("--year",type=int,required=True)
-    e=sub.add_parser("export"); e.add_argument("csv")
-    sub.add_parser("status")
-    j=sub.add_parser("jobs"); j.add_argument("--limit",type=int,default=30)
-    a=sub.add_parser("serve"); a.add_argument("--port",type=int,default=8000)
-    return p
+from . import acquire as acq
+from .data import REGISTER_URL, Data, now, read_csv
+from .extract import VERSION, extract
+from .providers import ProviderError, QuotaExhausted, make_provider
 
-def main():
-    args=make_parser().parse_args()
-    store=Store(args.data)
-    if args.cmd=="bootstrap": print(f"{bootstrap(store,args.input)} Registereinträge importiert")
-    elif args.cmd=="import-register": print(f"{store.import_register(args.xlsx)} Registereinträge importiert")
-    elif args.cmd=="add-source": store.add_source(args.operator_id,args.year,args.url,args.official_page)
-    elif args.cmd=="fetch":
-        for source in store.rows("SELECT * FROM sources WHERE year=?",(args.year,)):
+
+def pending(data, year, operator=None, force=False):
+    """Beschaffte Dokumente, für die es noch keine Extraktion mit dieser Version gibt."""
+    done = {} if force else {(r["operator_id"], r["document"]["sha256"]) for r in data.tariffs(year)
+                             if r["extractor"] == VERSION}
+    jobs = {}
+    for r in data.acquisition().values():
+        k = (r["operator_id"], r.get("sha256"))
+        if int(r["year"]) == year and r.get("sha256") and k not in done and (operator in (None, r["operator_id"])) \
+                and data.document(r["sha256"]).exists():
+            jobs[k] = r
+    return list(jobs.values())
+
+
+def run_extract(data, year, provider, escalation=None, operator=None, limit=None, minutes=None, force=False, workers=2):
+    names = data.operators()
+    jobs = pending(data, year, operator, force)[:limit]
+    deadline = time.monotonic() + minutes * 60 if minutes else float("inf")
+    stop, outcome = [], Counter()
+
+    def work(job):
+        if stop or time.monotonic() > deadline:
+            return job, None
+        name = names[job["operator_id"]]["name"]
+        pdf = data.document(job["sha256"]).read_bytes()
+        return job, {"operator_id": job["operator_id"], "operator": name, "year": year, "extractor": VERSION,
+                     "extracted_at": now(), "document": {k: job[k] for k in ("url", "sha256", "pages", "fetched_at")},
+                     **extract(pdf, name, year, provider, escalation)}
+
+    with ThreadPoolExecutor(workers) as pool:
+        futures = {pool.submit(work, job): job for job in jobs}
+        for future in as_completed(futures):
+            name = names[futures[future]["operator_id"]]["name"]
             try:
-                store.archive(source["operator_id"],args.year,source["url"],download(source["url"]))
-                store.job(source["operator_id"],args.year,"downloaded",source["url"])
-            except Exception as e:
-                store.job(source["operator_id"],args.year,"error",f"{source['url']}: {type(e).__name__}: {e}")
-    elif args.cmd=="collect":
-        if args.limit is not None and args.limit<1: raise SystemExit("--limit muss positiv sein")
-        operators=store.rows("SELECT * FROM operators WHERE id=? OR name=?",(args.operator,args.operator)) if args.operator else store.rows("SELECT * FROM operators ORDER BY id")
-        if args.limit: operators=operators[:args.limit]
-        if not operators: raise SystemExit("Keine Netzbetreiber gefunden")
-        ai=Gemini() if args.provider=='gemini' else AI()
-        for i,op in enumerate(operators,1):
-            print(f"[{i}/{len(operators)}] {op['name']} {args.year}",flush=True)
-            try: process(store,op,args.year,ai,args.refresh_discovery,known_only=args.known_only)
-            except Exception as e: store.job(op["id"],args.year,"error",f"{type(e).__name__}: {e}")
-        print(json.dumps(store.rows("SELECT state,COUNT(*) AS count FROM jobs WHERE year=? GROUP BY state",(args.year,)),ensure_ascii=False))
-    elif args.cmd=="export": store.export(args.csv); print(Path(args.csv).resolve())
-    elif args.cmd=="status":
-        report={}
-        for table in ("operators","sources","documents","extractions"):
-            report[table]=store.rows(f"SELECT COUNT(*) AS n FROM {table}")[0]["n"]
-        report["by_status"]=store.rows("SELECT status,COUNT(*) AS n FROM extractions GROUP BY status")
-        report["coverage"]=store.rows("SELECT year,COUNT(DISTINCT operator_id) AS operators_with_pdf FROM documents GROUP BY year")
-        print(json.dumps(report,indent=2,ensure_ascii=False))
-    elif args.cmd=="jobs": print(json.dumps(store.rows("SELECT * FROM jobs ORDER BY id DESC LIMIT ?",(args.limit,)),indent=2,ensure_ascii=False))
-    elif args.cmd=="serve":
-        import uvicorn
-        from .api import create_app
-        uvicorn.run(create_app(args.data),host="127.0.0.1",port=args.port)
+                _, record = future.result()
+            except QuotaExhausted as exc:
+                stop.append(str(exc))
+                outcome["quota"] += 1
+                continue
+            except Exception as exc:  # ein Dokument darf den Lauf nicht beenden
+                outcome["failed"] += 1
+                kind = "" if isinstance(exc, ProviderError) else f"{type(exc).__name__}: "
+                print(f"failed          {name}: {kind}{exc}", flush=True)
+                continue
+            if record is None:
+                outcome["postponed"] += 1
+                continue
+            data.save_tariff(record)
+            outcome[record["status"]] += 1
+            print(f"{record['status']:<16}{name}: {len(record['prices'])} Preise, {record['values_on_pages']} Zahlen im PDF",
+                  flush=True)
+            for i in record["issues"]:
+                if i["severity"] == "error":
+                    print(f"    S. {i['page'] or '-'}: {i['message']}", flush=True)
+    if stop:
+        print(f"Abbruch, Rest folgt im nächsten Lauf: {stop[0]}", flush=True)
+    return outcome
 
-if __name__=="__main__":
+
+def check_reference(data, year=None):
+    """Ergebnisse mit den am Original abgelesenen Referenzpreisen vergleichen."""
+    core = {(r["operator_id"], str(r["year"]), r["voltage"]): r for r in data.core_rows(year) if not r["area"]}
+    seen = {k[:2] for k in core}
+    checked, wrong = 0, []
+    for ref in read_csv(data.root / "reference" / "rlm_annual.csv"):
+        if (ref["operator_id"], ref["year"]) not in seen:
+            continue
+        row = core.get((ref["operator_id"], ref["year"], ref["voltage"]), {})
+        for field in ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"):
+            checked += 1
+            if row.get(field) != float(ref[field]):
+                wrong.append(f"{ref['name']} {ref['voltage']} {field}: {row.get(field)} statt {ref[field]}")
+    return checked, wrong
+
+
+def summary(data, year):
+    operators, access = data.operators(), {}
+    for r in data.acquisition().values():
+        if int(r["year"]) == year:
+            access.setdefault(r["operator_id"], set()).add("ok" if r.get("sha256") else r["state"])
+    current = data.current(year)
+    state = Counter(r["status"] for r in current)
+    checked, wrong = check_reference(data, year)
+    lines = [f"## GermanGrid {year}", "", "| Stand | Netzbetreiber |", "|---|---:|",
+             f"| im Register | {len(operators)} |", f"| Preisblatt beschafft | {sum(bool(s & set(acq.GOOD)) for s in access.values())} |",
+             f"| automatisch geprüft | {state['auto_checked']} |", f"| offene Auffälligkeiten | {state['review_required']} |",
+             f"| Abruf gesperrt | {sum(s == {'blocked'} for s in access.values())} |",
+             f"| Einzelpreise gesamt | {sum(len(r['prices']) for r in current)} |", ""]
+    if checked:
+        lines += [f"Referenzwerte: {checked - len(wrong)} von {checked} richtig.", *[f"- {w}" for w in wrong], ""]
+    review = [r for r in current if r["status"] != "auto_checked"]
+    if review:
+        lines += ["### Zu prüfen", *[f"- {r['operator']}: " + "; ".join(i["message"] for i in r["issues"]
+                  if i["severity"] == "error")[:300] for r in review[:60]], ""]
+    blocked = [k for k, s in access.items() if s == {"blocked"}]
+    if blocked:
+        lines += ["### Gesperrt, PDF per import-pdf nachreichen",
+                  *[f"- {k} {operators.get(k, {}).get('name', '')}" for k in blocked[:60]]]
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="germangrid")
+    p.add_argument("--root", default=".")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def command(name, text, *names):
+        c = sub.add_parser(name, help=text)
+        if "year" in names:
+            c.add_argument("--year", type=int, required=True)
+        if "operator" in names:
+            c.add_argument("--operator")
+        return c
+    c = command("register", "Betreiberregister der BNetzA laden")
+    c.add_argument("--xlsx")
+    command("acquire", "bekannte Quellen abrufen (ohne KI)", "year", "operator")
+    c = command("discover", "fehlende Quellen suchen", "year")
+    c.add_argument("--limit", type=int, default=25)
+    c = command("extract", "beschaffte PDFs auswerten (ohne Downloads)", "year", "operator")
+    c.add_argument("--provider", choices=["gemini", "openai"], default=os.getenv("GERMANGRID_PROVIDER", "gemini"))
+    c.add_argument("--escalation", default=os.getenv("GERMANGRID_ESCALATION_MODEL", "gemini-3.8-flash"),
+                   help="stärkeres Modell für auffällige Seiten, leer = aus")
+    c.add_argument("--limit", type=int)
+    c.add_argument("--max-minutes", type=float)
+    c.add_argument("--force", action="store_true", help="auch bereits ausgewertete Dokumente")
+    c = sub.add_parser("import-pdf", help="von Hand geladenes PDF übernehmen")
+    c.add_argument("operator_id")
+    c.add_argument("year", type=int)
+    c.add_argument("file")
+    c.add_argument("--url", required=True, help="offizielle Herkunft des PDF")
+    c = sub.add_parser("add-source", help="Quelle eintragen")
+    c.add_argument("operator_id")
+    c.add_argument("year", type=int)
+    c.add_argument("url")
+    c.add_argument("--official-page", default="")
+    command("build", "CSV und SQLite aus den Daten erzeugen")
+    c = command("status", "Stand als Markdown", "year")
+    c.add_argument("--strict", action="store_true", help="Fehlercode bei falschen Referenzwerten")
+    c = command("serve", "Lese-API starten")
+    c.add_argument("--port", type=int, default=8000)
+    a = p.parse_args(argv)
+    data = Data(a.root)
+
+    if a.cmd == "register":
+        if a.xlsx:
+            print(data.import_register(a.xlsx), "Betreiber")
+        else:
+            r = acq.fetch(acq.client(), REGISTER_URL)
+            if r.state != "ok":
+                sys.exit(f"Register nicht abrufbar: {r.detail}")
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "register.xlsx"
+                path.write_bytes(r.body)
+                print(data.import_register(path), "Betreiber")
+    elif a.cmd == "acquire":
+        rows = acq.acquire(data, a.year, a.operator)
+        print(dict(Counter(r["state"] for r in rows)))
+    elif a.cmd == "discover":
+        search = make_provider("openai") if os.getenv("OPENAI_API_KEY") else None
+        try:
+            acq.discover(data, a.year, search, a.limit)
+        except ProviderError as exc:
+            print(f"Suche beendet: {exc}")
+    elif a.cmd == "extract":
+        provider = make_provider(a.provider)
+        escalation = make_provider("gemini", a.escalation) if a.escalation and a.provider == "gemini" else None
+        outcome = run_extract(data, a.year, provider, escalation, a.operator, a.limit, a.max_minutes, a.force)
+        print(dict(outcome))
+        if outcome and not outcome["auto_checked"] + outcome["review_required"]:
+            sys.exit("Kein Dokument konnte ausgewertet werden")
+    elif a.cmd == "import-pdf":
+        sha, pages = data.store_document(Path(a.file).read_bytes())
+        data.add_source(a.operator_id, a.year, a.url)
+        data.record(operator_id=a.operator_id, year=a.year, url=a.url, state="ok", http_status="", sha256=sha,
+                    pages=pages, etag="", last_modified="", fetched_at=now(), detail="von Hand importiert")
+        print("importiert", sha[:12])
+    elif a.cmd == "add-source":
+        print("eingetragen" if data.add_source(a.operator_id, a.year, a.url, a.official_page) else "schon vorhanden")
+    elif a.cmd == "build":
+        print(data.build())
+    elif a.cmd == "status":
+        print(summary(data, a.year))
+        if a.strict and check_reference(data, a.year)[1]:
+            sys.exit(1)
+    elif a.cmd == "serve":
+        import uvicorn
+
+        from .api import create_app
+        uvicorn.run(create_app(data.build()), host="127.0.0.1", port=a.port)
+
+
+if __name__ == "__main__":
     main()

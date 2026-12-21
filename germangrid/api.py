@@ -1,24 +1,50 @@
+"""Lese-API auf der erzeugten SQLite-Datenbank."""
 import json
-from fastapi import FastAPI, Query, HTTPException
-from .storage import Store
+import sqlite3
+from pathlib import Path
 
-def create_app(root):
-    app=FastAPI(title="GermanGrid",version="0.1.0")
-    def query(sql,args=()):
-        store=Store(root)
-        try: return store.rows(sql,args)
-        finally: store.db.close()
+from fastapi import FastAPI, HTTPException, Query
+
+
+def create_app(database):
+    app = FastAPI(title="GermanGrid", version="2.0.0")
+    uri = Path(database).resolve().as_uri() + "?mode=ro"
+
+    def query(sql, args=()):
+        db = sqlite3.connect(uri, uri=True)
+        db.row_factory = sqlite3.Row
+        try:
+            return [dict(r) for r in db.execute(sql, args)]
+        finally:
+            db.close()
+
     @app.get("/operators")
-    def operators(q: str="", limit: int=Query(100,ge=1,le=1000),offset: int=Query(0,ge=0)):
-        return query("SELECT * FROM operators WHERE name LIKE ? ORDER BY name LIMIT ? OFFSET ?",("%"+q+"%",limit,offset))
+    def operators(q: str = "", limit: int = Query(100, ge=1, le=1000), offset: int = Query(0, ge=0)):
+        return query("SELECT * FROM operators WHERE name LIKE ? ORDER BY name LIMIT ? OFFSET ?", (f"%{q}%", limit, offset))
+
+    @app.get("/tariffs")
+    def tariffs(year: int, voltage: str | None = None, checked_only: bool = False,
+                limit: int = Query(1000, ge=1, le=10000), offset: int = Query(0, ge=0)):
+        """Kerntarife aller Betreiber."""
+        return query("""SELECT * FROM core WHERE year=? AND (? IS NULL OR voltage=?) AND (NOT ? OR quality='auto_checked')
+                        ORDER BY operator, area, voltage LIMIT ? OFFSET ?""",
+                     (year, voltage, voltage, checked_only, limit, offset))
+
     @app.get("/operators/{operator_id}/tariffs")
-    def tariffs(operator_id:str,year:int):
-        if not query("SELECT id FROM operators WHERE id=?",(operator_id,)): raise HTTPException(404,"Unknown operator")
-        rows=query("""SELECT e.status,e.payload,e.issues,e.model,e.created_at,d.url,d.sha256,d.fetched_at
-          FROM extractions e JOIN documents d ON e.document_id=d.id WHERE d.operator_id=? AND d.year=?
-          AND e.id=(SELECT MAX(e2.id) FROM extractions e2 WHERE e2.document_id=e.document_id)""",(operator_id,year))
-        return [{**r,"payload":json.loads(r["payload"]),"issues":json.loads(r["issues"])} for r in rows]
+    def operator_tariffs(operator_id: str, year: int):
+        """Kerntarife, sämtliche Einzelpreise mit Belegseite und Prüfergebnisse eines Betreibers."""
+        if not query("SELECT 1 FROM operators WHERE operator_id=?", (operator_id,)):
+            raise HTTPException(404, "Unbekannter Netzbetreiber")
+        key = (operator_id, year)
+        documents = query("SELECT * FROM documents WHERE operator_id=? AND year=?", key)
+        return {"core": query("SELECT * FROM core WHERE operator_id=? AND year=?", key),
+                "prices": query("SELECT * FROM prices WHERE operator_id=? AND year=?", key),
+                "documents": [d | {"issues": json.loads(d["issues"])} for d in documents]}
+
     @app.get("/coverage")
-    def coverage():
-        return query("SELECT year,COUNT(DISTINCT operator_id) AS operators_with_pdf,COUNT(*) AS documents FROM documents GROUP BY year")
+    def coverage(year: int):
+        states = query("SELECT status AS state, COUNT(DISTINCT operator_id) AS operators FROM documents WHERE year=? GROUP BY status", (year,))
+        access = query("SELECT state, COUNT(DISTINCT operator_id) AS operators FROM acquisition WHERE year=? GROUP BY state", (year,))
+        total = query("SELECT COUNT(*) AS n FROM operators")[0]["n"]
+        return {"operators": total, "extraction": states, "acquisition": access}
     return app
