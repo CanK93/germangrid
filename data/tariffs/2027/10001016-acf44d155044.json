@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "auto_checked",
+ "status": "review_required",
  "core": [
   {
    "area": "",
@@ -131,6 +131,12 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 0,35 (Gleichzeitigkeitsgrad)",
    "page": 21
+  },
+  {
+   "severity": "error",
+   "code": "outdated",
+   "message": "Ältere Auswertung hat S. 5, 8 und 9 übersprungen (Monatspreise, Messung); wird im nächsten Lauf neu ausgewertet",
+   "page": 5
   }
  ],
  "prices": [

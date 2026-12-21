@@ -77,13 +77,13 @@ def run_extract(data, year, provider, escalation=None, operator=None, limit=None
 
 def check_reference(data, year=None):
     """Ergebnisse mit den am Original abgelesenen Referenzpreisen vergleichen."""
-    core = {(r["operator_id"], str(r["year"]), r["voltage"]): r for r in data.core_rows(year) if not r["area"]}
-    seen = {k[:2] for k in core}
+    by_sha = {r["document"]["sha256"]: r for r in data.tariffs(year)}
     checked, wrong = 0, []
     for ref in read_csv(data.root / "reference" / "rlm_annual.csv"):
-        if (ref["operator_id"], ref["year"]) not in seen:
+        # Nur mit genau dem Dokument vergleichen, aus dem der Referenzwert stammt.
+        if ref["sha256"] not in by_sha:
             continue
-        row = core.get((ref["operator_id"], ref["year"], ref["voltage"]), {})
+        row = next((r for r in by_sha[ref["sha256"]]["core"] if r["voltage"] == ref["voltage"]), {})
         for field in ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"):
             checked += 1
             if row.get(field) != float(ref[field]):

@@ -140,6 +140,17 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(api.get("/coverage", params={"year": 2027}).json()["operators"], 2)
         self.assertTrue((self.data.root / "netzentgelte-2027.csv").read_text().count("\n") == 5)
 
+    def test_side_sheet_does_not_replace_main_sheet(self):
+        """wesernetz: endgültiges Blatt nur zu § 14a neben vorläufigem Hauptpreisblatt."""
+        side = [r for r in self.rows if r.page == 8]
+        for n, rows, status in ((12, self.rows, "preliminary"), (8, side, "final")):
+            url = f"https://ewe.example/{n}/preisblatt-2027.pdf"
+            sha, pages = self.data.store_document(make_pdf(rows, n))
+            self.data.record(operator_id=EWE, year=2027, url=url, state="ok", sha256=sha, pages=pages, fetched_at=f"2026-12-{n + 10}")
+            with redirect_stdout(io.StringIO()):
+                run_extract(self.data, 2027, FakeModel(rows, status=status))
+        self.assertEqual([r["document"]["url"] for r in self.data.current(2027)], ["https://ewe.example/12/preisblatt-2027.pdf"])
+
     def test_quota_stops_run_without_losing_results(self):
         for i in range(3):
             url = f"https://ewe.example/{i}/preisblatt-2027.pdf"
@@ -165,8 +176,10 @@ class PipelineTest(unittest.TestCase):
         with redirect_stdout(out), patch.dict(os.environ, {"GERMANGRID_CACHE": self.root + "/cache"}):
             main(["--root", self.root, "import-pdf", EWE, "2027", str(path), "--url", URL])
             run_extract(self.data, 2027, FakeModel(self.rows))
-        fields = ["operator_id", "name", "year", "voltage", "lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"]
-        write_csv(self.data.root / "reference/rlm_annual.csv", fields, [dict(zip(fields, (EWE, "EWE", 2027, "MS", 11.59, 3.19, 69.87, 0.87)))])
+        fields = ["operator_id", "name", "year", "voltage", "lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500", "sha256"]
+        sha = next(iter(self.data.tariffs(2027)))["document"]["sha256"]
+        write_csv(self.data.root / "reference/rlm_annual.csv", fields, [dict(zip(fields, (EWE, "EWE", 2027, "MS", 11.59, 3.19, 69.87, 0.87, sha))),
+                  dict(zip(fields, (EWE, "EWE", 2027, "MS", 1, 1, 1, 1, "anderes Dokument")))])
         checked, wrong = check_reference(self.data, 2027)
         self.assertEqual((checked, len(wrong)), (4, 1))
         self.assertIn("3 von 4 richtig", summary(self.data, 2027))

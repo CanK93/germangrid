@@ -150,7 +150,8 @@ class Data:
             yield json.loads(path.read_text(encoding="utf-8"))
 
     def current(self, year=None):
-        """Je Betreiber und Jahr das maßgebliche Dokument. Reihenfolge: endgültig vor vorläufig, noch veröffentlicht
+        """Je Betreiber und Jahr das maßgebliche Dokument. Reihenfolge: Hauptpreisblatt vor
+        Nebenblatt (nur § 14a, Messung), endgültig vor vorläufig, noch veröffentlicht
         vor entfernt, neuer vor älter, geprüft vor offen. Je Quelle zählt nur die jüngste Fassung."""
         newest = {}
         for r in self.tariffs(year):
@@ -161,7 +162,8 @@ class Data:
         for k, r in newest.items():
             if not r["core"] or any(i["code"] in ("wrong_operator", "wrong_year", "wrong_kind") for i in r["issues"]):
                 continue
-            rank = (r["info"]["publication_status"] != "preliminary", access.get(k, {}).get("state") != "gone",
+            rank = (any(row["lp_ab_2500"] is not None for row in r["core"]),
+                    r["info"]["publication_status"] != "preliminary", access.get(k, {}).get("state") != "gone",
                     r["document"]["fetched_at"][:10], r["status"] == "auto_checked", r["document"]["url"])
             if k[:2] not in best or rank > best[k[:2]][0]:
                 best[k[:2]] = (rank, r)
