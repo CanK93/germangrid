@@ -11,13 +11,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
-from threading import Lock
 from urllib.parse import unquote, urljoin, urlsplit
 
 import httpx
 
 from .data import now
 from .providers import ProviderError, QuotaExhausted
+from .validation import same_operator
 
 AGENT = "GermanGrid/2.0 (+https://github.com/CanK93/germangrid)"
 LIMIT = 40 * 1024 * 1024
@@ -69,7 +69,7 @@ def fetch(http, url, etag="", last_modified="", attempts=3):
                         return Response("unavailable", status, detail="größer als 40 MB")
                 return Response("ok", status, bytes(body), etag=r.headers.get("etag", ""),
                                 last_modified=r.headers.get("last-modified", ""), url=str(r.url))
-        except httpx.HTTPError as exc:
+        except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             detail = type(exc).__name__
     return Response("unavailable", status, detail=f"{detail} nach {attempts} Versuchen")
 
@@ -94,7 +94,7 @@ def acquire_one(data, http, source, known):
 def acquire(data, year, operator=None, http=None, report=print):
     """Alle Quellen eines Jahres abrufen; tote Links über die offizielle Seite des Betreibers ersetzen."""
     http = http or client()
-    known, lock = data.acquisition(), Lock()
+    known = data.acquisition()
     # Solange nur vorläufige Entgelte vorliegen, auch nach dem endgültigen Preisblatt schauen.
     preliminary = {r["document"]["url"] for r in data.current(year) if r["info"]["publication_status"] == "preliminary"}
     by_host = defaultdict(list)
@@ -107,18 +107,14 @@ def acquire(data, year, operator=None, http=None, report=print):
                 time.sleep(1)
             k = (source["operator_id"], int(source["year"]), source["url"])
             row = acquire_one(data, http, source, known.get(k, {}))
-            with lock:
-                data.record(**row)
-                report(f"{row['state']:<12}{source['operator_id']}  {source['url'][:110]} {row['detail']}")
+            data.record(**row)
+            report(f"{row['state']:<12}{source['operator_id']}  {source['url'][:110]} {row['detail']}")
             if source["official_page"] and (row["state"] in ("gone", "not_pdf") or source["url"] in preliminary):
                 for url in find_links(http, source["official_page"], year):
-                    with lock:
-                        new = data.add_source(source["operator_id"], year, url, source["official_page"], "official_page")
-                    if new:
+                    if data.add_source(source["operator_id"], year, url, source["official_page"], "official_page"):
                         found = acquire_one(data, http, {**source, "url": url}, {})
-                        with lock:
-                            data.record(**found)
-                            report(f"{found['state']:<12}{source['operator_id']}  ersetzt durch {url[:100]}")
+                        data.record(**found)
+                        report(f"{found['state']:<12}{source['operator_id']}  neu gefunden: {url[:100]}")
                         if found["state"] == "ok":
                             break
 
@@ -215,7 +211,8 @@ def discover(data, year, search, limit, http=None, report=print):
     todo = [o for o in data.operators().values() if o["operator_id"] not in have]
     # Wer schon eine bekannte Seite hat, braucht meist keine KI-Suche.
     todo.sort(key=lambda o: o["operator_id"] not in pages_by_operator)
-    for operator in todo[:limit]:
+
+    def find(operator):
         oid, page = operator["operator_id"], pages_by_operator.get(operator["operator_id"], "")
         urls = [(u, page) for u in find_links(http, page, year)] if page else []
         if not urls and search:
@@ -225,7 +222,7 @@ def discover(data, year, search, limit, http=None, report=print):
                 raise
             except ProviderError as exc:
                 report(f"{'failed':<12}{oid}  {operator['name']}: {exc}")
-                continue
+                return
             for c in hits:
                 urls.append((c.url, c.official_page))
                 urls += [(u, c.official_page) for u in find_links(http, c.official_page, year)]
@@ -237,7 +234,7 @@ def discover(data, year, search, limit, http=None, report=print):
             if row["state"] != "ok":
                 continue
             text = "\n".join(p.text for p in pg.read_pages(data.document(row["sha256"]).read_bytes()))
-            if looks_like_price_sheet(text, year):
+            if looks_like_price_sheet(text, year) and same_operator(operator["name"], "", text):
                 data.add_source(oid, year, url, official, "search")
                 data.record(**row)
                 state = "ok"
@@ -249,3 +246,13 @@ def discover(data, year, search, limit, http=None, report=print):
         if state == "not_found":
             data.record(operator_id=oid, year=year, url="", state=state, detail="kein Preisblatt gefunden")
         report(f"{state:<12}{oid}  {operator['name']}")
+
+    with ThreadPoolExecutor(6) as pool:
+        for future in [pool.submit(find, o) for o in todo[:limit]]:
+            try:
+                future.result()
+            except QuotaExhausted:
+                pool.shutdown(wait=False, cancel_futures=True)
+                raise
+            except Exception as exc:  # ein Betreiber darf die Suche nicht beenden
+                report(f"failed      {type(exc).__name__}: {exc}")

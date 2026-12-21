@@ -1,5 +1,6 @@
 import argparse
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -10,7 +11,7 @@ from pathlib import Path
 from . import acquire as acq
 from .data import REGISTER_URL, Data, now, read_csv
 from .extract import VERSION, extract
-from .providers import ProviderError, QuotaExhausted, make_provider
+from .providers import OpenAI, ProviderError, QuotaExhausted, make_models
 
 
 def pending(data, year, operator=None, force=False):
@@ -26,7 +27,7 @@ def pending(data, year, operator=None, force=False):
     return list(jobs.values())
 
 
-def run_extract(data, year, provider, escalation=None, operator=None, limit=None, minutes=None, force=False, workers=2):
+def run_extract(data, year, provider, escalation=None, operator=None, limit=None, minutes=None, force=False, workers=6):
     names = data.operators()
     jobs = pending(data, year, operator, force)[:limit]
     deadline = time.monotonic() + minutes * 60 if minutes else float("inf")
@@ -37,9 +38,11 @@ def run_extract(data, year, provider, escalation=None, operator=None, limit=None
             return job, None
         name = names[job["operator_id"]]["name"]
         pdf = data.document(job["sha256"]).read_bytes()
+        answers = data.cache / "answers" / job["sha256"]
+        first, second = (m and m.for_document(answers) for m in (provider, escalation))
         return job, {"operator_id": job["operator_id"], "operator": name, "year": year, "extractor": VERSION,
                      "extracted_at": now(), "document": {k: job[k] for k in ("url", "sha256", "pages", "fetched_at")},
-                     **extract(pdf, name, year, provider, escalation)}
+                     **extract(pdf, name, year, first, second)}
 
     with ThreadPoolExecutor(workers) as pool:
         futures = {pool.submit(work, job): job for job in jobs}
@@ -60,6 +63,7 @@ def run_extract(data, year, provider, escalation=None, operator=None, limit=None
                 outcome["postponed"] += 1
                 continue
             data.save_tariff(record)
+            shutil.rmtree(data.cache / "answers" / record["document"]["sha256"], ignore_errors=True)
             outcome[record["status"]] += 1
             print(f"{record['status']:<16}{name}: {len(record['prices'])} Preise, {record['values_on_pages']} Zahlen im PDF",
                   flush=True)
@@ -132,8 +136,8 @@ def main(argv=None):
     c.add_argument("--limit", type=int, default=25)
     c = command("extract", "beschaffte PDFs auswerten (ohne Downloads)", "year", "operator")
     c.add_argument("--provider", choices=["gemini", "openai"], default=os.getenv("GERMANGRID_PROVIDER", "gemini"))
-    c.add_argument("--escalation", default=os.getenv("GERMANGRID_ESCALATION_MODEL", "gemini-3.8-flash"),
-                   help="stärkeres Modell für auffällige Seiten, leer = aus")
+    c.add_argument("--escalation", default=os.getenv("GERMANGRID_ESCALATION_MODEL", "gemini-3.8-flash,gemini-3.6-flash"),
+                   help="stärkere Modelle für auffällige Seiten, leer = aus")
     c.add_argument("--limit", type=int)
     c.add_argument("--max-minutes", type=float)
     c.add_argument("--force", action="store_true", help="auch bereits ausgewertete Dokumente")
@@ -170,14 +174,15 @@ def main(argv=None):
         rows = acq.acquire(data, a.year, a.operator)
         print(dict(Counter(r["state"] for r in rows)))
     elif a.cmd == "discover":
-        search = make_provider("openai") if os.getenv("OPENAI_API_KEY") else None
+        search = OpenAI() if os.getenv("OPENAI_API_KEY") else None
         try:
             acq.discover(data, a.year, search, a.limit)
         except ProviderError as exc:
             print(f"Suche beendet: {exc}")
     elif a.cmd == "extract":
-        provider = make_provider(a.provider)
-        escalation = make_provider("gemini", a.escalation) if a.escalation and a.provider == "gemini" else None
+        names = os.getenv("GERMANGRID_GEMINI_MODEL") or "gemini-3.5-flash-lite,gemini-3.6-flash"
+        provider = make_models(a.provider, names if a.provider == "gemini" else "")
+        escalation = make_models("gemini", a.escalation) if a.escalation and a.provider == "gemini" else None
         outcome = run_extract(data, a.year, provider, escalation, a.operator, a.limit, a.max_minutes, a.force)
         print(dict(outcome))
         if outcome and not outcome["auto_checked"] + outcome["review_required"]:

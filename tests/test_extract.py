@@ -3,6 +3,8 @@ from pathlib import Path
 
 from germangrid.data import read_csv
 from germangrid.extract import extract
+from germangrid.pages import PRICE, key
+from germangrid.providers import Unavailable
 from germangrid.units import parse_number, standard_unit
 from tests.fakes import ANNUAL, FakeModel, ewe_rows, make_pdf, row
 
@@ -111,6 +113,20 @@ class ExtractTest(unittest.TestCase):
         result = extract(pdf, NAME, 2027, model)
         self.assertEqual(result["status"], "auto_checked", result["issues"])
         self.assertEqual(result["not_prices"][0]["value"], "0,90")
+
+    def test_escalation_outage_keeps_first_result(self):
+        class Down(FakeModel):
+            def generate(self, *args):
+                raise Unavailable("503")
+        result = self.run_with(FakeModel(self.rows, lambda rows, call: [r for r in rows if r.page != 9 and r.value != "11,59"]),
+                               Down(self.rows))
+        self.assertEqual(result["status"], "review_required")
+        self.assertIn("not_escalated", {i["code"] for i in result["issues"]})
+
+    def test_short_prices_with_unit_are_counted(self):
+        self.assertEqual([key(m.group()) for m in PRICE.finditer(
+            "0,4 kV 1,1 ct/kvarh cos phi 0,9 16,52 €/kW 2,00 % 0,40 kV -0,25569863 1.051,37")],
+            ["1,1", "16,52", "0,25569863", "1051,37"])
 
     def test_scan_needs_review(self):
         blank = make_pdf([], 2, heading="Netzentgelte 2027 EWE NETZ")

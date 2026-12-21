@@ -1,10 +1,12 @@
 """Gemini und OpenAI hinter einer Schnittstelle: generate(schema, prompt, pdf) -> Modellobjekt."""
 import base64
+import hashlib
 import os
 import random
 import re
 import threading
 import time
+from pathlib import Path
 
 import httpx
 from pydantic import ValidationError
@@ -16,6 +18,10 @@ RETRYABLE = {408, 429, 500, 502, 503, 504}
 
 class ProviderError(RuntimeError):
     """Dieser Aufruf ist gescheitert; das Dokument wird im nächsten Lauf erneut versucht."""
+
+
+class Unavailable(ProviderError):
+    """Modell gerade überlastet oder nicht erreichbar: Ausweichmodell nehmen."""
 
 
 class Truncated(ProviderError):
@@ -38,10 +44,12 @@ class Limiter:
 
 
 class Provider:
-    def __init__(self, client, model, *, attempts=5, per_minute=None):
+    def __init__(self, client, model, *, attempts=3, per_minute=None):
         self.client, self.model, self.attempts = client, model, attempts
         self.limiter = Limiter(per_minute or float(os.getenv("GERMANGRID_RPM", "10")))
         self.calls = 0
+        self.paused_until = 0.0
+        self.exhausted = False
 
     def post(self, url, body):
         last = ""
@@ -53,6 +61,8 @@ class Provider:
                 r = self.client.post(url, json=body)
             except httpx.TransportError as exc:
                 last = type(exc).__name__
+                if isinstance(exc, httpx.ReadTimeout) and attempt:
+                    break
             else:
                 if r.is_success:
                     return r.json()
@@ -66,7 +76,7 @@ class Provider:
                 wait = float(header) if header.isdigit() else 0.0
             if attempt + 1 < self.attempts:
                 time.sleep(min(120, max(wait, 8 * 2 ** attempt) + random.uniform(0, 3)))
-        raise ProviderError(f"{self.model}: nach {self.attempts} Versuchen nicht erreichbar ({last})")
+        raise Unavailable(f"{self.model}: nicht erreichbar ({last})")
 
     @staticmethod
     def parse(schema, text):
@@ -81,8 +91,8 @@ class Gemini(Provider):
         secret = os.getenv("GEMINI_API_KEY")
         if client is None and not secret:
             raise QuotaExhausted("GEMINI_API_KEY fehlt")
-        super().__init__(client or httpx.Client(headers={"x-goog-api-key": secret}, timeout=180),
-                         model or os.getenv("GERMANGRID_GEMINI_MODEL") or "gemini-3.5-flash-lite", **kw)
+        super().__init__(client or httpx.Client(headers={"x-goog-api-key": secret}, timeout=150),
+                         model or "gemini-3.5-flash-lite", **kw)
         if not re.fullmatch(r"[\w.\-]+", self.model):
             raise ValueError("Ungültige Gemini-Modell-ID")
 
@@ -142,5 +152,49 @@ class OpenAI(Provider):
             [{"type": "web_search"}])
 
 
-def make_provider(name, model=None):
-    return {"gemini": Gemini, "openai": OpenAI}[name](model)
+class Models:
+    """Modelle in Reihenfolge der Wahl. Ist eines überlastet oder sein Kontingent leer, übernimmt das nächste.
+
+    Mit for_document() werden Antworten auf Platte gemerkt: Nach einem Abbruch wird nur der Rest neu angefragt.
+    """
+
+    def __init__(self, providers, folder=None):
+        self.providers, self.folder, self.used = providers, folder and Path(folder), set()
+
+    def for_document(self, folder):
+        return Models(self.providers, folder)
+
+    def generate(self, schema, prompt, pdf):
+        path = self.folder and self.folder / f"{hashlib.sha256(prompt.encode()).hexdigest()[:32]}.json"
+        if path and path.exists():
+            model, _, text = path.read_text(encoding="utf-8").partition("\n")
+            self.used.add(model)
+            return schema.model_validate_json(text)
+        error = None
+        for round_ in range(3):
+            for p in self.providers:
+                pause = p.paused_until - time.monotonic()
+                if p.exhausted or (pause > 0 and round_ == 0):
+                    continue
+                time.sleep(max(0, pause))  # ab der zweiten Runde das Ende der Störung abwarten
+                try:
+                    result = p.generate(schema, prompt, pdf)
+                except QuotaExhausted as exc:
+                    p.exhausted, error = True, exc
+                except Unavailable as exc:
+                    p.paused_until, error = time.monotonic() + 90, exc
+                else:
+                    self.used.add(p.model)
+                    if path:
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_text(f"{p.model}\n{result.model_dump_json()}", encoding="utf-8")
+                    return result
+            if all(p.exhausted for p in self.providers):
+                raise error if isinstance(error, QuotaExhausted) else QuotaExhausted("Kontingent aller Modelle verbraucht")
+        raise error
+
+
+def make_models(name, names=""):
+    """names: Modell-IDs mit Komma, die erste ist die bevorzugte."""
+    kind = {"gemini": Gemini, "openai": OpenAI}[name]
+    return Models([kind(n.strip()) for n in names.split(",") if n.strip()] or [kind()])

@@ -70,7 +70,11 @@ class FakeModel:
         self.truth, self.edit, self.model, self.max_rows = truth, edit, model, max_rows
         self.info = DocumentInfo(operator_name=name, year=year, document_kind="price_sheet",
                                  publication_status=status, valid_from=f"{year}-01-01")
-        self.prompts, self.other = [], []
+        self.prompts, self.other, self.used = [], [], {model}
+        self.exhausted, self.paused_until = False, 0.0
+
+    def for_document(self, folder):
+        return self
 
     def generate(self, schema, prompt, pdf):
         assert schema is ChunkResult

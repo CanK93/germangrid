@@ -46,10 +46,12 @@ jobs:
         run: |
           [ -n "$YEAR" ] || { YEAR=$(date +%Y); [ "$(date +%m%d)" -lt 1015 ] || YEAR=$((YEAR + 1)); }
           case "$YEAR" in 20[0-9][0-9]) echo "YEAR=$YEAR" >> "$GITHUB_ENV" ;; *) echo "Ungültiges Jahr"; exit 1 ;; esac
-      - name: PDF-Cache laden
-        uses: actions/cache@v4
+      - name: PDFs und Zwischenstände laden
+        uses: actions/cache/restore@v4
         with:
-          path: cache/documents
+          path: |
+            cache/documents
+            cache/answers
           key: documents-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: documents-
       - name: Betreiberregister
@@ -66,6 +68,14 @@ jobs:
         id: extract
         continue-on-error: true
         run: python -m germangrid extract --year "$YEAR" --max-minutes "$MINUTES" ${OPERATOR:+--operator "$OPERATOR"}
+      - name: PDFs und Zwischenstände sichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            cache/documents
+            cache/answers
+          key: documents-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Exporte und Zusammenfassung
         run: |
           python -m germangrid build

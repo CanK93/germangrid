@@ -8,7 +8,10 @@ import pymupdf
 from .units import MINUS
 
 # Preise stehen mit Dezimalkomma und mindestens zwei Nachkommastellen im Text.
-PRICE = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2,8}(?![\d,]|\s*kV)")
+NUMBER = r"(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+|\d+)"
+PRICE = re.compile(NUMBER + r",\d{2,8}(?![\d,]|\s*(?:kV|%))"
+                   # Kürzere Zahlen nur mit Geldeinheit direkt dahinter ("1,1 ct/kvarh").
+                   + "|" + NUMBER + r",\d(?=\s*(?:ct|cent|€|eur))", re.IGNORECASE)
 # Höchstsätze der Konzessionsabgabenverordnung, netto und brutto.
 CONCESSION = {"0,11", "0,61", "1,32", "1,59", "1,99", "2,39", "0,13", "0,131", "0,73", "0,726",
               "1,57", "1,571", "1,89", "1,892", "2,37", "2,368", "2,84", "2,844", "0,00"}

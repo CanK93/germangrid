@@ -14,6 +14,7 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import RLock, get_ident
 
 import openpyxl
 import pymupdf
@@ -73,6 +74,7 @@ class Data:
     def __init__(self, root=".", cache=None):
         self.root = Path(root) / "data"
         self.cache = Path(cache or os.getenv("GERMANGRID_CACHE") or Path(root) / "cache")
+        self.lock = RLock()
 
     # --- Register und Quellen -------------------------------------------------
     def operators(self):
@@ -99,23 +101,25 @@ class Data:
     def add_source(self, operator_id, year, url, official_page="", origin="manual"):
         if operator_id not in self.operators():
             raise ValueError(f"Unbekannte Betriebsnummer {operator_id}")
-        rows = self.sources()
-        if any((r["operator_id"], int(r["year"]), r["url"]) == (operator_id, year, url) for r in rows):
-            return False
-        rows.append(dict(operator_id=operator_id, year=year, url=url, official_page=official_page, origin=origin))
-        write_csv(self.root / "sources.csv", SOURCES, sorted(rows, key=lambda r: (r["operator_id"], str(r["year"]))))
-        return True
+        with self.lock:
+            rows = self.sources()
+            if any((r["operator_id"], int(r["year"]), r["url"]) == (operator_id, year, url) for r in rows):
+                return False
+            rows.append(dict(operator_id=operator_id, year=year, url=url, official_page=official_page, origin=origin))
+            write_csv(self.root / "sources.csv", SOURCES, sorted(rows, key=lambda r: (r["operator_id"], str(r["year"]))))
+            return True
 
     # --- Beschaffungsstand und Dokumente --------------------------------------
     def acquisition(self):
         return {(r["operator_id"], int(r["year"]), r["url"]): r for r in read_csv(self.root / "acquisition.csv")}
 
     def record(self, **row):
-        table = self.acquisition()
-        k = (row["operator_id"], int(row["year"]), row["url"])
-        table[k] = table.get(k, {}) | {"checked_at": now()} | row
-        write_csv(self.root / "acquisition.csv", ACQUISITION,
-                  sorted(table.values(), key=lambda r: (r["operator_id"], str(r["year"]), r["url"])))
+        with self.lock:
+            table = self.acquisition()
+            k = (row["operator_id"], int(row["year"]), row["url"])
+            table[k] = table.get(k, {}) | {"checked_at": now()} | row
+            write_csv(self.root / "acquisition.csv", ACQUISITION,
+                      sorted(table.values(), key=lambda r: (r["operator_id"], str(r["year"]), r["url"])))
 
     def document(self, sha):
         return self.cache / "documents" / f"{sha}.pdf"
@@ -126,7 +130,7 @@ class Data:
         path = self.document(sha)
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists():
-            temp = path.with_suffix(".tmp")
+            temp = path.with_suffix(f".{get_ident()}.tmp")
             temp.write_bytes(data)
             os.replace(temp, path)
         return sha, pages

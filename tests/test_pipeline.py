@@ -14,7 +14,7 @@ from germangrid.api import create_app
 from germangrid.cli import check_reference, main, pending, run_extract, summary
 from germangrid.data import OPERATORS, Data, write_csv
 from germangrid.models import Candidate, ChunkResult, Discovery
-from germangrid.providers import Gemini, OpenAI, ProviderError, QuotaExhausted, Truncated
+from germangrid.providers import Gemini, Models, OpenAI, ProviderError, QuotaExhausted, Truncated, Unavailable
 from tests.fakes import FakeModel, ewe_rows, make_pdf
 
 EWE, URL = "10001846", "https://ewe.example/2026/preisblatt-strom-2027.pdf"
@@ -199,6 +199,19 @@ class ProviderTest(unittest.TestCase):
             with self.assertRaises(error) as caught:
                 self.gemini(response).generate(ChunkResult, "x", b"%PDF-")
             self.assertNotIn("geheim", str(caught.exception))
+
+    def test_fallback_and_resume(self):
+        first, second = self.gemini(*[httpx.Response(503)] * 3), self.gemini(self.ok(), self.ok())
+        second.model = "ersatz"
+        with tempfile.TemporaryDirectory() as folder:
+            models = Models([first, second], folder)
+            for prompt in ("a", "b", "a"):  # das überlastete Modell pausiert, die dritte Anfrage kommt von Platte
+                models.generate(ChunkResult, prompt, b"%PDF-")
+            self.assertEqual((first.calls, second.calls, models.used), (3, 2, {"ersatz"}))
+        with self.assertRaises(Unavailable):
+            Models([self.gemini(*[httpx.Response(503)] * 9)]).generate(ChunkResult, "a", b"%PDF-")
+        with self.assertRaises(QuotaExhausted):
+            Models([self.gemini(httpx.Response(403))]).generate(ChunkResult, "a", b"%PDF-")
 
     def test_openai(self):
         seen = []
