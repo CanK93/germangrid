@@ -2,8 +2,8 @@
  "operator_id": "10001757",
  "operator": "SWS Netze Solingen GmbH",
  "year": 2027,
- "extractor": "2.0",
- "extracted_at": "2026-12-21T20:26:41+00:00",
+ "extractor": "2.1",
+ "extracted_at": "2026-12-21T21:12:11+00:00",
  "document": {
   "url": "https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2026_10_15_VORLAEUFIGE_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2027.pdf",
   "sha256": "db3c14ff296aa5d0fe3bb391463917810c79be1df09c702af36bf92d6eaf332b",
@@ -604,7 +604,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 7.08,
    "amount_std": 7.08,
    "unit_std": "ct/kWh",
@@ -625,7 +625,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 8.43,
    "amount_std": 8.43,
    "unit_std": "ct/kWh",
@@ -646,7 +646,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 85.0,
    "amount_std": 85.0,
    "unit_std": "EUR/year",
@@ -667,7 +667,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 101.15,
    "amount_std": 101.15,
    "unit_std": "EUR/year",
@@ -688,7 +688,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": -120.33,
    "amount_std": -120.33,
    "unit_std": "EUR/year",
@@ -709,7 +709,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": -143.19,
    "amount_std": -143.19,
    "unit_std": "EUR/year",
@@ -719,7 +719,7 @@
    "page": 3,
    "value": "28,06",
    "unit": "€/kWa",
-   "label": "Modul 1 Entnahme mit Leistungsmessung NS Leistungspreis <= 2500 h/a",
+   "label": "Modul 1 Entnahme mit Leistungsmessung (NS) Leistungspreis <= 2500 h/a",
    "category": "section14a",
    "voltage": "NS",
    "element": "capacity_price",
@@ -730,7 +730,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 28.06,
    "amount_std": 28.06,
    "unit_std": "EUR/kW/year",
@@ -740,7 +740,7 @@
    "page": 3,
    "value": "7,46",
    "unit": "ct/kWh",
-   "label": "Modul 1 Entnahme mit Leistungsmessung NS Arbeitspreis <= 2500 h/a",
+   "label": "Modul 1 Entnahme mit Leistungsmessung (NS) Arbeitspreis <= 2500 h/a",
    "category": "section14a",
    "voltage": "NS",
    "element": "energy_price",
@@ -751,7 +751,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 7.46,
    "amount_std": 7.46,
    "unit_std": "ct/kWh",
@@ -761,7 +761,7 @@
    "page": 3,
    "value": "168,43",
    "unit": "€/kWa",
-   "label": "Modul 1 Entnahme mit Leistungsmessung NS Leistungspreis > 2500 h/a",
+   "label": "Modul 1 Entnahme mit Leistungsmessung (NS) Leistungspreis > 2500 h/a",
    "category": "section14a",
    "voltage": "NS",
    "element": "capacity_price",
@@ -772,7 +772,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 168.43,
    "amount_std": 168.43,
    "unit_std": "EUR/kW/year",
@@ -782,7 +782,7 @@
    "page": 3,
    "value": "1,85",
    "unit": "ct/kWh",
-   "label": "Modul 1 Entnahme mit Leistungsmessung NS Arbeitspreis > 2500 h/a",
+   "label": "Modul 1 Entnahme mit Leistungsmessung (NS) Arbeitspreis > 2500 h/a",
    "category": "section14a",
    "voltage": "NS",
    "element": "energy_price",
@@ -793,7 +793,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 1.85,
    "amount_std": 1.85,
    "unit_std": "ct/kWh",
@@ -803,7 +803,7 @@
    "page": 3,
    "value": "-120,33",
    "unit": "€/a",
-   "label": "Modul 1 Entnahme mit Leistungsmessung NS Netzentgeltreduzierung netto",
+   "label": "Modul 1 Entnahme mit Leistungsmessung (NS) Netzentgeltreduzierung netto",
    "category": "section14a",
    "voltage": "NS",
    "element": "lump_sum",
@@ -814,7 +814,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": -120.33,
    "amount_std": -120.33,
    "unit_std": "EUR/year",
@@ -824,7 +824,7 @@
    "page": 3,
    "value": "-143,19",
    "unit": "€/a",
-   "label": "Modul 1 Entnahme mit Leistungsmessung NS Netzentgeltreduzierung brutto",
+   "label": "Modul 1 Entnahme mit Leistungsmessung (NS) Netzentgeltreduzierung brutto",
    "category": "section14a",
    "voltage": "NS",
    "element": "lump_sum",
@@ -835,7 +835,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": -143.19,
    "amount_std": -143.19,
    "unit_std": "EUR/year",
@@ -856,7 +856,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 2.83,
    "amount_std": 2.83,
    "unit_std": "ct/kWh",
@@ -877,7 +877,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 3.37,
    "amount_std": 3.37,
    "unit_std": "ct/kWh",
@@ -898,7 +898,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 0.0,
    "amount_std": 0.0,
    "unit_std": "EUR/year",
@@ -919,7 +919,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "ab dem 01.01.2024 in Betrieb genommen",
+   "conditions": "Inbetriebnahme ab 01.01.2024",
    "amount": 0.0,
    "amount_std": 0.0,
    "unit_std": "EUR/year",
@@ -940,7 +940,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 7.86,
    "amount_std": 7.86,
    "unit_std": "ct/kWh",
@@ -961,7 +961,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 9.35,
    "amount_std": 9.35,
    "unit_std": "ct/kWh",
@@ -982,7 +982,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 7.08,
    "amount_std": 7.08,
    "unit_std": "ct/kWh",
@@ -1003,7 +1003,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 8.43,
    "amount_std": 8.43,
    "unit_std": "ct/kWh",
@@ -1024,7 +1024,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 85.0,
    "amount_std": 85.0,
    "unit_std": "EUR/year",
@@ -1045,7 +1045,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 101.15,
    "amount_std": 101.15,
    "unit_std": "EUR/year",
@@ -1053,7 +1053,7 @@
   },
   {
    "page": 4,
-   "value": "-120,33",
+   "value": "120,33",
    "unit": "€/a",
    "label": "Entnahme ohne Leistungsmessung Netzentgeltreduzierung netto",
    "category": "section14a",
@@ -1066,15 +1066,15 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
-   "amount": -120.33,
-   "amount_std": -120.33,
+   "conditions": "",
+   "amount": 120.33,
+   "amount_std": 120.33,
    "unit_std": "EUR/year",
    "converted": false
   },
   {
    "page": 4,
-   "value": "-143,19",
+   "value": "143,19",
    "unit": "€/a",
    "label": "Entnahme ohne Leistungsmessung Netzentgeltreduzierung brutto",
    "category": "section14a",
@@ -1087,9 +1087,9 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
-   "amount": -143.19,
-   "amount_std": -143.19,
+   "conditions": "",
+   "amount": 143.19,
+   "amount_std": 143.19,
    "unit_std": "EUR/year",
    "converted": false
   },
@@ -1108,7 +1108,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 2.62,
    "amount_std": 2.62,
    "unit_std": "ct/kWh",
@@ -1129,7 +1129,7 @@
    "net_gross": "gross",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Modul 3",
+   "conditions": "",
    "amount": 3.11,
    "amount_std": 3.11,
    "unit_std": "ct/kWh",
@@ -1142,11 +1142,11 @@
    "label": "Tarifkunden",
    "category": "concession",
    "voltage": "none",
-   "element": "energy_price",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
-   "customer": "none",
+   "customer": "general",
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
@@ -1163,11 +1163,11 @@
    "label": "Schwachlastbereich",
    "category": "concession",
    "voltage": "none",
-   "element": "energy_price",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
-   "customer": "none",
+   "customer": "storage_heating",
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
@@ -1184,11 +1184,11 @@
    "label": "Sondervertragskunden",
    "category": "concession",
    "voltage": "none",
-   "element": "energy_price",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
-   "customer": "none",
+   "customer": "other",
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
@@ -1205,7 +1205,7 @@
    "label": "Mittelspannungslastgangzählung",
    "category": "metering",
    "voltage": "MS",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1213,7 +1213,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme mit Lastgangzählung",
+   "conditions": "",
    "amount": 268.88,
    "amount_std": 268.88,
    "unit_std": "EUR/year",
@@ -1226,7 +1226,7 @@
    "label": "Niederspannungslastgangzählung",
    "category": "metering",
    "voltage": "NS",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1234,7 +1234,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme mit Lastgangzählung",
+   "conditions": "",
    "amount": 268.88,
    "amount_std": 268.88,
    "unit_std": "EUR/year",
@@ -1247,7 +1247,7 @@
    "label": "Eintarifzähler Jährliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1255,7 +1255,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Jährliche Ablesung",
+   "conditions": "Jährliche Ablesung",
    "amount": 10.04,
    "amount_std": 10.04,
    "unit_std": "EUR/year",
@@ -1268,7 +1268,7 @@
    "label": "Eintarifzähler Halbjährliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1276,7 +1276,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Halbjährliche Ablesung",
+   "conditions": "Halbjährliche Ablesung",
    "amount": 30.11,
    "amount_std": 30.11,
    "unit_std": "EUR/year",
@@ -1289,7 +1289,7 @@
    "label": "Eintarifzähler Vierteljährliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1297,7 +1297,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Vierteljährliche Ablesung",
+   "conditions": "Vierteljährliche Ablesung",
    "amount": 75.28,
    "amount_std": 75.28,
    "unit_std": "EUR/year",
@@ -1310,7 +1310,7 @@
    "label": "Eintarifzähler Monatliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1318,7 +1318,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Monatliche Ablesung",
+   "conditions": "Monatliche Ablesung",
    "amount": 150.56,
    "amount_std": 150.56,
    "unit_std": "EUR/year",
@@ -1331,7 +1331,7 @@
    "label": "Zweitarifzähler Jährliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1339,7 +1339,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Jährliche Ablesung",
+   "conditions": "Jährliche Ablesung",
    "amount": 19.16,
    "amount_std": 19.16,
    "unit_std": "EUR/year",
@@ -1352,7 +1352,7 @@
    "label": "Zweitarifzähler Halbjährliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1360,7 +1360,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Halbjährliche Ablesung",
+   "conditions": "Halbjährliche Ablesung",
    "amount": 57.48,
    "amount_std": 57.48,
    "unit_std": "EUR/year",
@@ -1373,7 +1373,7 @@
    "label": "Zweitarifzähler Vierteljährliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1381,7 +1381,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Vierteljährliche Ablesung",
+   "conditions": "Vierteljährliche Ablesung",
    "amount": 95.8,
    "amount_std": 95.8,
    "unit_std": "EUR/year",
@@ -1394,7 +1394,7 @@
    "label": "Zweitarifzähler Monatliche Ablesung",
    "category": "metering",
    "voltage": "none",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1402,7 +1402,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Entnahme ohne Lastgangzählung, Monatliche Ablesung",
+   "conditions": "Monatliche Ablesung",
    "amount": 191.6,
    "amount_std": 191.6,
    "unit_std": "EUR/year",
@@ -1415,7 +1415,7 @@
    "label": "Wandlersatz MS",
    "category": "metering",
    "voltage": "MS",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1423,7 +1423,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Individuelle Leistungen",
+   "conditions": "",
    "amount": 435.0,
    "amount_std": 435.0,
    "unit_std": "EUR/year",
@@ -1436,7 +1436,7 @@
    "label": "Wandlersatz NS",
    "category": "metering",
    "voltage": "NS",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1444,7 +1444,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Individuelle Leistungen",
+   "conditions": "",
    "amount": 87.0,
    "amount_std": 87.0,
    "unit_std": "EUR/year",
@@ -1457,7 +1457,7 @@
    "label": "Schaltgerät od. Rundsteuerempfänger NS",
    "category": "metering",
    "voltage": "NS",
-   "element": "lump_sum",
+   "element": "other",
    "band": "none",
    "module": "none",
    "tariff_level": "none",
@@ -1465,7 +1465,7 @@
    "net_gross": "net",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Individuelle Leistungen",
+   "conditions": "",
    "amount": 15.0,
    "amount_std": 15.0,
    "unit_std": "EUR/year",
@@ -1475,393 +1475,7 @@
  "models": [
   "gemini-3.5-flash-lite"
  ],
- "not_prices": [
-  {
-   "page": 1,
-   "value": "2027",
-   "reason": "year"
-  },
-  {
-   "page": 1,
-   "value": "01.01.2027",
-   "reason": "date"
-  },
-  {
-   "page": 1,
-   "value": "20",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 1,
-   "value": "1",
-   "reason": "paragraph subsection"
-  },
-  {
-   "page": 1,
-   "value": "1",
-   "reason": "sentence number"
-  },
-  {
-   "page": 1,
-   "value": "20",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 1,
-   "value": "1",
-   "reason": "paragraph subsection"
-  },
-  {
-   "page": 1,
-   "value": "2",
-   "reason": "sentence number"
-  },
-  {
-   "page": 1,
-   "value": "2027",
-   "reason": "year"
-  },
-  {
-   "page": 1,
-   "value": "01.01.2027",
-   "reason": "date"
-  },
-  {
-   "page": 1,
-   "value": "2500",
-   "reason": "hours per year limit"
-  },
-  {
-   "page": 1,
-   "value": "2500",
-   "reason": "hours per year limit"
-  },
-  {
-   "page": 1,
-   "value": "19",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 1,
-   "value": "2",
-   "reason": "paragraph subsection"
-  },
-  {
-   "page": 1,
-   "value": "17",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 1,
-   "value": "19",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 1,
-   "value": "1",
-   "reason": "paragraph subsection"
-  },
-  {
-   "page": 1,
-   "value": "2500",
-   "reason": "hours per year limit"
-  },
-  {
-   "page": 1,
-   "value": "15.10.2026",
-   "reason": "date"
-  },
-  {
-   "page": 1,
-   "value": "1",
-   "reason": "page number"
-  },
-  {
-   "page": 1,
-   "value": "7",
-   "reason": "total page count"
-  },
-  {
-   "page": 2,
-   "value": "01.01.2027",
-   "reason": "date"
-  },
-  {
-   "page": 2,
-   "value": "19",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 2,
-   "value": "2",
-   "reason": "paragraph subsection"
-  },
-  {
-   "page": 2,
-   "value": "17",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 2,
-   "value": "01.01.2027",
-   "reason": "date"
-  },
-  {
-   "page": 2,
-   "value": "15.10.2026",
-   "reason": "date"
-  },
-  {
-   "page": 2,
-   "value": "2",
-   "reason": "page number"
-  },
-  {
-   "page": 2,
-   "value": "7",
-   "reason": "total page count"
-  },
-  {
-   "page": 3,
-   "value": "01.01.2027",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "14",
-   "reason": "paragraph number"
-  },
-  {
-   "page": 3,
-   "value": "01.01.2024",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "8",
-   "reason": "decision chamber number"
-  },
-  {
-   "page": 3,
-   "value": "23.11.2023",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "1",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "2",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "01.01.2024",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "3",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "1",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "01.01.2025",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "1",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "3",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "01.04.2025",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "6",
-   "reason": "network level"
-  },
-  {
-   "page": 3,
-   "value": "7",
-   "reason": "network level"
-  },
-  {
-   "page": 3,
-   "value": "1",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "01.01.2024",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "1",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "2500",
-   "reason": "hours per year limit"
-  },
-  {
-   "page": 3,
-   "value": "2500",
-   "reason": "hours per year limit"
-  },
-  {
-   "page": 3,
-   "value": "0",
-   "reason": "currency limit"
-  },
-  {
-   "page": 3,
-   "value": "2",
-   "reason": "module number"
-  },
-  {
-   "page": 3,
-   "value": "01.01.2027",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "15.10.2026",
-   "reason": "date"
-  },
-  {
-   "page": 3,
-   "value": "3",
-   "reason": "page number"
-  },
-  {
-   "page": 3,
-   "value": "7",
-   "reason": "total page count"
-  },
-  {
-   "page": 4,
-   "value": "01.01.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "31.03.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "01.04.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "30.06.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "01.07.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "30.09.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "01.10.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "31.12.",
-   "reason": "Datum"
-  },
-  {
-   "page": 4,
-   "value": "15:15",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "19:45",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "0:00",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "2:15",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "4:45",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "15:15",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "19:45",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "00:00",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "2:15",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "4:45",
-   "reason": "Uhrzeit"
-  },
-  {
-   "page": 4,
-   "value": "4:30 h",
-   "reason": "Dauer"
-  },
-  {
-   "page": 4,
-   "value": "17:00 h",
-   "reason": "Dauer"
-  },
-  {
-   "page": 4,
-   "value": "2:30 h",
-   "reason": "Dauer"
-  }
- ],
+ "not_prices": [],
  "values_on_pages": 66,
  "skipped_pages": []
 }
