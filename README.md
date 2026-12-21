@@ -86,3 +86,20 @@ python -m unittest discover -s tests -v
 ### Vorübergehende Gemini-Fehler
 
 Bei HTTP 429/500/502/503/504 wartet die Pipeline und wiederholt den Aufruf; bei weiterem Ausfall wechselt sie zwischen den drei bekannten Free-Tier-Modellen. Das tatsächlich erfolgreiche Modell und alle API-Versuche werden erfasst. Andere HTTP-Fehler werden ohne automatischen Modellwechsel gemeldet. Ein Push mit Commit-Marker `[gemini-live]` auf main kann genauso wie ein manueller Workflow-Start einen einzelnen Live-Test auslösen. Normale Pushes und Pull Requests führen ausschließlich Offline-Tests aus.
+
+### Pilot: 13 Netzbetreiber, Tarifjahr 2027
+
+Der Workflow **GermanGrid pilot** verarbeitet die 13 direkt geprüften Originalpreisblätter
+in `data/pilot/sources.csv` ausschließlich mit Gemini 3.5 Flash-Lite.
+Je Dokument sind vier unabhängig am Original erfasste RLM-Referenzpreise
+(Mittelspannung, netto, unter/ab 2.500 h, Leistungs- und Arbeitspreis)
+sowie PDF-Seiten und SHA-256 hinterlegt. Die Referenzen gehen nicht in den Modellprompt.
+Sechs lokal nicht abrufbare Kandidaten stehen separat in
+`data/pilot/unavailable_sources.csv`.
+
+Start über Actions > GermanGrid pilot > Run workflow oder Commit-Marker
+`[gemini-pilot]`. Erfordert das Repository-Secret `GEMINI_API_KEY`.
+Ergebnisse: `report.json`, `summary.csv`, `netzentgelte.csv`, SQLite und archivierte PDFs
+im Actions-Artifact. Teilresultate bleiben auch bei fehlgeschlagenen Prüfungen erhalten.
+Vier Referenzpreise je Dokument prüfen eine Stichprobe, nicht alle extrahierten Komponenten.
+Vorläufige und endgültige Netzentgelte sind getrennt gekennzeichnet.

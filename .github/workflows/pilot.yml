@@ -1,0 +1,33 @@
+name: GermanGrid pilot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[gemini-pilot]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - run: python -m unittest discover -s tests -v
+      - name: Extract and validate 13 official tariff sheets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "::error::GEMINI_API_KEY missing"; exit 1; }
+          python -u scripts/pilot_gemini.py
+      - name: Upload tariff data, database and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: germangrid-pilot-2027
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
