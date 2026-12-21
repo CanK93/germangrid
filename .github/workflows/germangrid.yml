@@ -17,6 +17,11 @@ on:
       operator:
         description: Nur diese Betriebsnummer
         default: ''
+      provider:
+        description: KI für die Auswertung (openai ist kostenpflichtig)
+        type: choice
+        options: [gemini, openai]
+        default: gemini
   push:
 permissions:
   contents: write
@@ -35,6 +40,7 @@ jobs:
       DISCOVER: ${{ inputs.discover || (github.event_name == 'schedule' && '25') || '0' }}
       MINUTES: ${{ inputs.minutes || '60' }}
       BRANCH: ${{ github.ref_name }}
+      GERMANGRID_PROVIDER: ${{ inputs.provider || 'gemini' }}
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v5
