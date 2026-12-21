@@ -18,6 +18,8 @@ Der Workflow **GermanGrid** läuft täglich. Beschaffung und Auswertung sind get
 3. `extract` wertet neue PDFs aus (braucht `GEMINI_API_KEY`). Jedes Dokument wird nur einmal bezahlt.
 4. `build` erzeugt CSV und SQLite.
 
+Ein Preisblatt braucht etwa fünf bis zehn KI-Aufrufe. Im kostenlosen Gemini-Tarif ist das Tageskontingent nach einigen Dutzend Dokumenten erreicht. Der Lauf hört dann sauber auf und macht am nächsten Tag weiter. Schneller geht es mit bezahltem Gemini-Zugang oder über `Run workflow` mit `provider: openai`.
+
 ## Wie Fehler auffallen
 
 - **Vollständigkeit:** Vor dem KI-Aufruf wird jede Preiszahl im PDF-Text gezählt. Was danach fehlt, wird gezielt nachgefordert und sonst als Fehler gemeldet.

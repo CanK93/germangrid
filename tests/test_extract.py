@@ -152,6 +152,12 @@ class ExtractTest(unittest.TestCase):
         self.assertTrue(module1_fits(141.71, 7.69) and module1_fits(136.31, 6.97))  # Schorndorf, Fellbach: Basis 100 EUR
         self.assertFalse(module1_fits(127.76, 7.69))
 
+    def test_municipal_discount_and_reference_price(self):
+        """EG Röthenbach: Gemeinderabatt nach § 3 KAV und der volle Arbeitspreis neben Modul 2."""
+        rows = self.rows + [row(8, "3,13", "Ct/kWh", "Abnahmestellen der Gemeinde gem. §3 KAV", "slp", "NS", "energy_price", customer="general"),
+                            row(8, "3,48", "Ct/kWh", "Modul 2 Referenz", "section14a", "NS", "energy_price", module="module2")]
+        self.assertCore(extract(make_pdf(rows, 12), NAME, 2027, FakeModel(rows)))
+
     def test_excuse_text_fragment_only_if_invisible(self):
         truth = [r for r in self.rows if r.value != "5,52"]
         model = FakeModel(truth)

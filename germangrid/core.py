@@ -1,4 +1,5 @@
 """Kerntarife: aus allen Preiszeilen eine einheitliche Tabelle je Betreiber und Spannungsebene."""
+import re
 from collections import defaultdict
 
 from .models import Issue
@@ -11,6 +12,9 @@ UNITS = {"lp_unter_2500": "EUR/kW/year", "lp_ab_2500": "EUR/kW/year", "lp_monat"
          "slp_grundpreis": "EUR/year", "modul1_reduzierung": "EUR/year"}
 
 
+MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|gemeinderabatt|kommunalrabatt|abnahmestellen der gemeinde", re.I)
+
+
 def locate(p):
     """Zu welcher Zelle der Kerntabelle gehört dieser Preis? -> (Spannung, Feld) oder None."""
     if p.scenario != "applicable" or p.net_gross == "gross":
@@ -21,7 +25,7 @@ def locate(p):
         field = f"{kind}_{'unter' if p.band == 'below_2500' else 'ab'}_2500"
     elif p.category == "rlm_monthly" and kind:
         field = f"{kind}_monat"
-    elif p.category == "slp" and p.customer == "general":
+    elif p.category == "slp" and p.customer == "general" and not MUNICIPAL.search(p.label):
         field = {"base_price": "slp_grundpreis", "energy_price": "slp_arbeitspreis"}.get(p.element)
         voltage = "NS"
     elif p.category == "section14a":
@@ -74,6 +78,9 @@ def build_core(prices):
         values = {round(abs(p.amount_std) if field == "modul1_reduzierung" else p.amount_std, 4): p for p in found}
         if field == "modul1_reduzierung" and len(values) > 1:
             values = settle_module1(values, cells.get((area, "NS", "slp_arbeitspreis"), []))
+        if field == "modul2_arbeitspreis" and len(values) > 1:  # daneben steht oft der volle Arbeitspreis als Bezug
+            energy = cells.get((area, "NS", "slp_arbeitspreis"), [])
+            values = {v: p for v, p in values.items() if any(abs(v - 0.4 * e.amount_std) < 0.011 for e in energy)} or values
         row = rows.setdefault((area, voltage), {"area": area, "voltage": voltage, **dict.fromkeys(FIELDS), "pages": []})
         row["pages"] = sorted(set(row["pages"]) | {p.page for p in values.values()})
         if len(values) == 1:
