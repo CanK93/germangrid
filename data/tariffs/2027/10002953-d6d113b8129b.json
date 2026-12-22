@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -49,10 +49,10 @@
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": 42.0,
-   "slp_arbeitspreis": null,
+   "slp_arbeitspreis": 6.9,
    "modul1_reduzierung": 118.98,
    "modul2_arbeitspreis": 2.76,
-   "modul3_standard": null,
+   "modul3_standard": 6.9,
    "modul3_hoch": 10.35,
    "modul3_niedrig": 2.63,
    "pages": [
@@ -66,24 +66,6 @@
    "severity": "hint",
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 1,19 (Rechenfaktor im Ausdruck zur Modul-1-Nachlassberechnung, kei)",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 6.6, 6.9",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 6.6, 6.9",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 1
   }
  ],

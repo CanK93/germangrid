@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -68,8 +68,8 @@
    "ap_ab_2500": 2.43,
    "lp_monat": 32.84,
    "ap_monat": 2.43,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_grundpreis": 40.0,
+   "slp_arbeitspreis": 9.51,
    "modul1_reduzierung": 138.55,
    "modul2_arbeitspreis": 3.8,
    "modul3_standard": 9.51,
@@ -80,26 +80,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_grundpreis: widersprüchliche Werte 36.0, 40.0",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 8.56, 9.51",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

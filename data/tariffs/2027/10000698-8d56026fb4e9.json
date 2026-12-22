@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -26,7 +26,7 @@
    "ap_unter_2500": 4.57,
    "lp_ab_2500": 126.11,
    "ap_ab_2500": 0.05,
-   "lp_monat": 0.2102,
+   "lp_monat": 21.02,
    "ap_monat": 0.05,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -46,7 +46,7 @@
    "ap_unter_2500": 6.02,
    "lp_ab_2500": 161.33,
    "ap_ab_2500": 0.22,
-   "lp_monat": 0.2689,
+   "lp_monat": 26.89,
    "ap_monat": 0.22,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -66,7 +66,7 @@
    "ap_unter_2500": 6.22,
    "lp_ab_2500": 143.61,
    "ap_ab_2500": 1.16,
-   "lp_monat": 0.2394,
+   "lp_monat": 23.94,
    "ap_monat": 1.16,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -86,7 +86,7 @@
    "ap_unter_2500": 6.67,
    "lp_ab_2500": 150.99,
    "ap_ab_2500": 1.4,
-   "lp_monat": 0.2517,
+   "lp_monat": 25.17,
    "ap_monat": 1.4,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -106,7 +106,7 @@
    "ap_unter_2500": 6.75,
    "lp_ab_2500": 123.54,
    "ap_ab_2500": 2.67,
-   "lp_monat": 0.2059,
+   "lp_monat": 20.59,
    "ap_monat": 2.67,
    "slp_grundpreis": 25.0,
    "slp_arbeitspreis": 7.74,
@@ -121,38 +121,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "HS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "HS_MS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "MS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "MS_NS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "NS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

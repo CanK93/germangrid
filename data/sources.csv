@@ -171,6 +171,7 @@ operator_id,year,url,official_page,origin
 10000410,2027,https://www.stadtwerke-amberg.de/stromnetz?file=files/cto_layout/content/netze/strom/tab/Stadtwerke_Amberg_vorlaeufiges_Preisblatt_Netznutzungsentgelte_Strom_2027.pdf&cid=132573,https://www.stadtwerke-amberg.de/stromnetz,official_page
 10000414,2027,https://www.albwerk.de/de/Metanavigation/Stromnetz/Albwerk-Netze/Stromnetz/Preisblatt-Netzentgelte-ab-2027-vorlaeufig-N045.pdf,https://www.albwerk.de/netzzugang-entgelte,search
 10000415,2027,https://netze.stadtwerke-glauchau.de/featureGips/Gips%3Bjsessionid%3D41AD51699B733A94FA1D7FAAA607FDFE?Anwendung=EnWGKnotenAnzeigen&Mandantkuerzel=sw_glauchau&Navigation=J&PrimaryId=433723&SessionMandant=sw_glauchau,https://netze.stadtwerke-glauchau.de/featureGips/Gips%3Bjsessionid%3D41AD51699B733A94FA1D7FAAA607FDFE?Anwendung=EnWGKnotenAnzeigen&Mandantkuerzel=sw_glauchau&Navigation=J&PrimaryId=433723&SessionMandant=sw_glauchau,search
+10000415,2027,https://www.gipsprojekt.de/featureGips/sw-glauchau/EnWGTool/Stromnetz/Netzzugang__Entgelte/Aenderung_der_Netzentgelte/vorlaeufiges-Preisblatt-Netznutzung-Strom-2027.pdf,https://www.stadtwerke-glauchau.de/,manual
 10000417,2027,https://www.swpan.de/fileadmin/user_upload/Strom/Netz/2027__NNE_Strom_vorl%C3%A4ufig.pdf,https://www.swpan.de/strom/netz/netzentgelte,search
 10000421,2027,https://www.swg-gun.de/Netze/Strom/Veroeffentlichungen/Preisliste-Netznutzungsentgelte-NNE,https://www.swg-gun.de/Netze/Strom/Veroeffentlichungen/Preisliste-Netznutzungsentgelte-NNE,search
 10000421,2027,https://www.swg-gun.de/content/download/4126/20773/file/Preisblatt Netznutzung Strom 01.01.2027 endgültig.pdf,https://www.swg-gun.de/Netze/Strom/Veroeffentlichungen/Preisliste-Netznutzungsentgelte-NNE,official_page
@@ -358,6 +359,7 @@ operator_id,year,url,official_page,origin
 10000803,2027,https://stadtwerke-uelzen.netzveroeffentlichung.com/fileadmin/Stadtwerke_Uelzen/Stromnetz/Netzzugang_und_Entgelte/Entgelte/01_SWUE_NNE_e_SN_27_PB.pdf,https://stadtwerke-uelzen.netzveroeffentlichung.com/stromnetz/netzzugang-und-entgelte/entgelte/,search
 10000806,2027,https://www.stadtwerke-wertheim.de/de/Fussnavigation/Netze/Stromnetz/Netzzugang-Entgelte/NNE-Strom-2027-endgueltig.pdf,https://www.stadtwerke-wertheim.de/de/Fussnavigation/Netze/Stromnetz/Netzzugang-Entgelte.html,search
 10000808,2027,https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte,https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte,search
+10000808,2027,https://www.stadtwerke-plattling.de/upload/strom/strom_netzentgelte/Netznutzungsentgelte/Preisblatt%20Netzentgelte%20ab%2001.01.2027%20(vorl%C3%A4ufig).pdf,https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte,manual
 10000812,2027,https://www.cramermuehle.de/images/pdf/Preisblatt_NNE_vorl%C3%A4ufig_ab_01.01.2027.pdf,https://www.cramermuehle.de/strom/stromtarife-und-informationen,search
 10000812,2027,https://www.cramermuehle.de/images/pdf/Preisblatt_NNE_vorläufig_ab_01.01.2027.pdf,https://www.cramermuehle.de/strom/stromtarife-und-informationen,official_page
 10000813,2027,https://www.oekostrom-bayern.de/fileadmin/user_upload/PDFs_Stromnetz/NN_Preisblatt_2027.pdf,https://www.oekostrom-bayern.de/stromnetz/gesetzliche-regelungen-des-netzbetreibers,search
@@ -407,6 +409,7 @@ operator_id,year,url,official_page,origin
 10000927,2027,https://www.stadtwerke-vilshofen.de/wp-content/uploads/2026/10/Preisblatt_Stromnetz_vorlaeufig_20261013.pdf,https://www.stadtwerke-vilshofen.de/netze/stromnetz/netzentgelte/,search
 10000927,2027,https://www.stadtwerke-vilshofen.de/wp-content/uploads/2026/12/Preisblatt-Stromnetz-endgueltig-01.01.2027.pdf,https://www.stadtwerke-vilshofen.de/netze/stromnetz/netzentgelte/,official_page
 10000929,2027,https://www.gemeindewerke-georgensgmuend.de/fileadmin/Dateien/Dateien/Gemeindewerke/GW_Georgensgm%C3%BCnd_Netznutzungsentgelte_Strom_2027.pdf,https://www.gemeindewerke-georgensgmuend.de/de/strom/netz,search
+10000930,2027,https://www.stadtwerke-norderstedt.de/fileadmin/user_upload/Dokumente/Energiewirtschaftsgesetz/Strom/Lieferantenrahmenvertrag_Strom/270101_Preisblatt_Strom.pdf,https://www.stadtwerke-norderstedt.de/,manual
 10000933,2027,https://www.stadtwerke-bayreuth.de/fileadmin/user_upload/netz/Netzentgelte___Preise/preisblaetter-fuer-die-netznutzung-2027-endgueltig.pdf,https://www.stadtwerke-bayreuth.de/unternehmen/netz/netzentgelte-preise,search
 10000934,2027,https://www.enwg-veroeffentlichungen.de/bautzen2/Netze/Stromnetz/Netzzugang-Entgelte/voraussichtliches-Preisblatt-NNE-Strom-2027-15.10.2026.pdf,https://www.ewbautzen.de/netz/,search
 10000936,2027,https://www.ewa-altenburg.de/files/1A13A93F95B/vorl%C3%A4ufig_2027_PreisblattEwaKundenmit1-4-h-Leistungsmessung.pdf,https://netze.ewa-altenburg.de/strom/netzentgelte/,search
@@ -463,6 +466,7 @@ operator_id,year,url,official_page,origin
 10001057,2027,https://www.stadtwerke-sigmaringen.de/de/Kopfnavigation/Netze/Stromnetz1/Netzzugang-Entgelte.html,https://www.stadtwerke-sigmaringen.de/de/Kopfnavigation/Netze/Stromnetz1/Netzzugang-Entgelte.html,search
 10001057,2027,https://www.stadtwerke-sigmaringen.de/de/Kopfnavigation/Netze/Stromnetz1/Netzzugang-Entgelte/Vorlaeufige-Netznutzungsentgelte-Strom-ab-01.01.2027.pdf,https://www.stadtwerke-sigmaringen.de/de/Kopfnavigation/Netze/Stromnetz1/Netzzugang-Entgelte.html,official_page
 10001064,2027,https://www.stadtwerke-konstanz.de/netze/infocenter/,https://www.stadtwerke-konstanz.de/netze/infocenter/,search
+10001064,2027,https://www.enwg-veroeffentlichungen.de/konstanz/Netze/Stromnetz/Netzzugang-Entgelte/SWK-NNE-Strom-2027-end-gesch.xlsx,https://www.stadtwerke-konstanz.de/legal/veroeffentlichungspflichten/,manual
 10001066,2027,https://www.wennenmuehle.de/netzentgelte.html,https://www.wennenmuehle.de/netzentgelte.html,search
 10001066,2027,https://www.wennenmuehle.de/netzentgelte.html?file=files/download/netzentgelte/Vorl%C3%A4ufige_Netznutzungsentgelte_2027.pdf,https://www.wennenmuehle.de/netzentgelte.html,official_page
 10001070,2027,https://www.kbg-homberg.de/fileadmin/user_upload/Downloads/Netznutzung/KBG_NNE_e_SN_27_PB.pdf,https://www.kbg-homberg.de/netzbetrieb,search
@@ -516,6 +520,7 @@ operator_id,year,url,official_page,origin
 10001177,2027,https://www.lew-verteilnetz.de/media/r30neyj5/20261203-lvn_netzentgelte-strom-ab-01012027.pdf,https://www.lew-verteilnetz.de/netzkunden/energie-service/kosten-netznutzung/netzentgelte,search
 10001180,2027,https://www.halberstadtwerke.de/_Resources/Persistent/d/c/a/b/dcab7955dfb590896ecfbdadbe77d8901996c477/Netzentgelte%20Strom%20Halberstadt%202027.pdf,https://www.halberstadtwerke.de/netze/stromnetz/netzinformationen-strom/netzentgelte-strom.html,search
 10001183,2027,https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte,https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte,search
+10001183,2027,https://www.stadtwerke-soest.de/file/6333/download?token=-LSPg_h0,https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte,manual
 10001185,2027,https://www.stadtwerke-schramberg.de/ceasy/resource/?download=1&id=3914,https://www.stadtwerke-schramberg.de/de/Netze/Strom/Netznutzung/Netzzugang-Netzentgelte/Geltende-Netzentgelte,search
 10001188,2027,https://www.sw-schifferstadt.de/de/Kopfnavigation/Netz/Stromnetz/Netzzugang-Entgelte/Preisblatt-2027-vorlaeufig-Korrektur.pdf,https://www.sw-schifferstadt.de/de/Kopfnavigation/Netz/,search
 10001189,2027,https://www.vwg-energie.de/portfolio/netz-strom/,https://www.vwg-energie.de/portfolio/netz-strom/,search

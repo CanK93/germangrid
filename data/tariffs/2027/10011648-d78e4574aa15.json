@@ -17,8 +17,109 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
- "core": [],
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "HS",
+   "lp_unter_2500": 6.28,
+   "ap_unter_2500": 3.65,
+   "lp_ab_2500": 86.34,
+   "ap_ab_2500": 0.45,
+   "lp_monat": 14.39,
+   "ap_monat": 0.45,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "HS_MS",
+   "lp_unter_2500": 9.66,
+   "ap_unter_2500": 3.77,
+   "lp_ab_2500": 68.39,
+   "ap_ab_2500": 1.42,
+   "lp_monat": 11.4,
+   "ap_monat": 1.42,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 43.7,
+   "ap_unter_2500": 2.63,
+   "lp_ab_2500": 65.93,
+   "ap_ab_2500": 1.74,
+   "lp_monat": 10.99,
+   "ap_monat": 1.74,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 46.87,
+   "ap_unter_2500": 3.94,
+   "lp_ab_2500": 109.83,
+   "ap_ab_2500": 1.42,
+   "lp_monat": 18.3,
+   "ap_monat": 1.42,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 50.75,
+   "ap_unter_2500": 5.57,
+   "lp_ab_2500": 164.67,
+   "ap_ab_2500": 1.02,
+   "lp_monat": 27.44,
+   "ap_monat": 1.02,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": 829.75,
+   "modul2_arbeitspreis": 0.41,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
  "issues": [
   {
    "severity": "hint",
@@ -801,16 +902,22 @@
    "page": 4
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
    "page": null
   },
   {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
+   "severity": "hint",
+   "code": "implausible",
+   "message": "NS modul1_reduzierung: 829.75 liegt außerhalb des üblichen Bereichs 70 bis 230 (mit dem Original verglichen)",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt (mit dem Original verglichen)",
+   "page": 1
   }
  ],
  "prices": [

@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -27,7 +27,7 @@
    "lp_ab_2500": 99.45,
    "ap_ab_2500": 4.47,
    "lp_monat": 16.58,
-   "ap_monat": 447.0,
+   "ap_monat": 4.47,
    "slp_grundpreis": 96.0,
    "slp_arbeitspreis": 7.62,
    "modul1_reduzierung": 124.45,
@@ -40,20 +40,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "NS ap_monat: 447.0 liegt außerhalb des üblichen Bereichs 0 bis 12",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "monthly_energy",
-   "message": "NS: Monats-Arbeitspreis weicht vom Preis ab 2.500 h ab",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

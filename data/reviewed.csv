@@ -19,15 +19,24 @@ operator_id,sha256,cell,value,note
 10000173,780497f375c9,MS_NS.lp_monat,22.15,am Bild des Originals abgelesen
 10000173,780497f375c9,MS_NS.ap_monat,1.93,am Bild des Originals abgelesen
 10000191,05258fae8664,,,wie gedruckt
+10000217,06e55ff74e3e,NS.slp_grundpreis,40,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
+10000217,06e55ff74e3e,NS.slp_arbeitspreis,9.51,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
 10000275,877f12b16ebd,,,wie gedruckt
 10000346,e73b98a417ee,,,wie gedruckt
 10000417,32f927c54f0f,,,wie gedruckt
 10000441,cafecaa203cb,,,wie gedruckt
 10000497,e651eff64657,,,wie gedruckt
 10000530,c238a935f42b,,,wie gedruckt
+10000534,ce4bcecf420f,,,im Blatt so gedruckt
 10000577,f5c0ac4ba58a,,,wie gedruckt
+10000698,8d56026fb4e9,HS.lp_monat,21.02,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,HS_MS.lp_monat,26.89,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,MS.lp_monat,23.94,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,MS_NS.lp_monat,25.17,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,NS.lp_monat,20.59,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
 10000712,b0a0d214cb6e,,,wie gedruckt
 10000729,2711d095ed4f,operator,,ab 01.01.2027 ist ThügaNETZE Netzbetreiber in Bad Saulgau
+10000734,0aae7f5f5290,operator,,ab 01.01.2027 ist die Stadtwerke Bad Dürkheim GmbH Netzbetreiber (Fusion)
 10000761,ac1391466763,MS.lp_unter_2500,21.20,am Bild des Originals abgelesen
 10000761,ac1391466763,MS.ap_unter_2500,2.60,am Bild des Originals abgelesen
 10000761,ac1391466763,MS.lp_ab_2500,78.04,am Bild des Originals abgelesen
@@ -55,6 +64,7 @@ operator_id,sha256,cell,value,note
 10000871,68126e7dfc0a,,,wie gedruckt
 10000900,481f906b4330,,,wie gedruckt
 10000929,c5fe8dce179a,,,wie gedruckt
+10001002,1cb1212e9aa9,,,"3,09 ist ein loser Rest im Tabellenkopf"
 10001094,1757f7b8620c,,,wie gedruckt
 10001103,c935dc19298f,,,HS/MS unter 2.500 h nicht im Blatt
 10001107,bdca16d454d2,NS.slp_grundpreis,87.6,Seite 8
@@ -90,6 +100,27 @@ operator_id,sha256,cell,value,note
 10001135,a0c8cb2a161a,,,wie gedruckt
 10001164,e8c6e7b892fe,MS_NS.lp_unter_2500,33.36,Seite 1
 10001164,e8c6e7b892fe,MS_NS.ap_unter_2500,8.64,Seite 1
+10001189,1ce320c97383,MS.lp_unter_2500,15.89,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS.ap_unter_2500,5.24,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS.lp_ab_2500,141.97,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS.ap_ab_2500,0.19,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.lp_unter_2500,14.03,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.ap_unter_2500,6.00,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.lp_ab_2500,159.48,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.ap_ab_2500,0.18,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.lp_unter_2500,12.93,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.ap_unter_2500,6.34,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.lp_ab_2500,110.66,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.ap_ab_2500,2.43,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.slp_grundpreis,78,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.slp_arbeitspreis,5.93,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul1_reduzierung,111.69,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul2_arbeitspreis,2.37,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul3_standard,5.93,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul3_hoch,8.07,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul3_niedrig,1.19,am Bild des Originals abgelesen
+10001189,1ce320c97383,windows.high,"1,4 17:00-21:00",am Bild des Originals abgelesen
+10001189,1ce320c97383,windows.low,"1,4 00:00-06:00",am Bild des Originals abgelesen
 10001194,58821181b6d7,HS_MS.lp_unter_2500,12.76,am Bild des Originals abgelesen
 10001194,58821181b6d7,HS_MS.ap_unter_2500,5.23,am Bild des Originals abgelesen
 10001194,58821181b6d7,HS_MS.lp_ab_2500,137.10,am Bild des Originals abgelesen
@@ -145,6 +176,7 @@ operator_id,sha256,cell,value,note
 10001402,e0e5a20917c7,NS.modul3_niedrig,4.41,"4,41 und 23,77 sind Modul 3"
 10001405,b3bd7a2dd624,windows.high,"1,2,3,4 17:00-22:00","Seite 2, alle Quartale"
 10001405,b3bd7a2dd624,windows.low,"1,2,3,4 10:00-14:00","Seite 2, alle Quartale"
+10001406,1905d2b44b5f,,,im Blatt so gedruckt
 10001454,2d6786edd1d6,,,wie gedruckt
 10001465,aa27dea8bc61,MS.ap_unter_2500,7.05,Spalte im Blatt als Grundpreis überschrieben
 10001465,aa27dea8bc61,MS_NS.ap_unter_2500,9.12,Spalte im Blatt als Grundpreis überschrieben
@@ -185,14 +217,17 @@ operator_id,sha256,cell,value,note
 10001553,7b474461b18d,NS.modul3_standard,7.76,Seite 3
 10001553,7b474461b18d,NS.modul3_hoch,10.26,Seite 3
 10001553,7b474461b18d,NS.modul3_niedrig,3.07,Seite 3
+10001596,0aae7f5f5290,operator,,ab 01.01.2027 ist die Stadtwerke Bad Dürkheim GmbH Netzbetreiber (Fusion)
 10001598,ac4f3f9ea913,,,PDF-Text verwürfelt; Rechenproben der Preise stimmen
 10001611,6e204d895538,,,wie gedruckt
+10001623,873693e2a8e4,operator,,netzplus pachtet und betreibt das Netz ab 01.01.2027 (Hinweis auf eg-oesterweg.de)
 10001667,2903beec5d19,NS.lp_ab_2500,173.39,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001667,2903beec5d19,NS.ap_ab_2500,2.26,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001667,2903beec5d19,NS.slp_grundpreis,80,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001667,2903beec5d19,NS.slp_arbeitspreis,8.82,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001677,2c38d97c76f6,,,wie gedruckt
 10001705,a29af333efbe,,,wie gedruckt
+10001714,0a6d563eb44b,NS.ap_monat,4.47,"Tippfehler im Original: 447 statt 4,47 ct/kWh"
 10001725,247a4c6a7b81,,,am Bild des Originals abgelesen
 10001813,88dafe386a16,MS_NS.lp_unter_2500,3.56,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
 10001813,88dafe386a16,MS_NS.ap_unter_2500,4.95,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
@@ -221,6 +256,13 @@ operator_id,sha256,cell,value,note
 10001870,e2b29753db1a,NS.slp_grundpreis,88,bei jährlicher Rechnung
 10001877,506c3e814088,,,wie gedruckt
 10001910,a85e6abc0449,,,wie gedruckt
+10002953,d6d113b8129b,NS.slp_grundpreis,42,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.slp_arbeitspreis,6.90,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul1_reduzierung,118.98,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul2_arbeitspreis,2.76,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul3_standard,6.90,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul3_hoch,10.35,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul3_niedrig,2.63,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
 10002977,0e4963307ead,,,wie gedruckt
 10003005,8ae5c4c249ec,,,wie gedruckt
 10003013,eda7656864fc,MS.lp_ab_2500,98.28,Preisblatt 1; die anderen Werte gelten für Sonderfälle
@@ -230,6 +272,8 @@ operator_id,sha256,cell,value,note
 10003013,eda7656864fc,NS.lp_ab_2500,106.51,Preisblatt 1; die anderen Werte gelten für Sonderfälle
 10003013,eda7656864fc,NS.ap_ab_2500,1.94,Preisblatt 1; die anderen Werte gelten für Sonderfälle
 10003090,17bb40a157de,,,wie gedruckt
+10003096,a0f0ab6cb46a,windows.high,"1,4 11:30-13:30",am Bild des Originals abgelesen
+10003096,a0f0ab6cb46a,windows.low,"1,4 00:00-04:30",am Bild des Originals abgelesen
 10003099,642bb8bf973c,,,wie gedruckt
 10003168,ca57c4d50ca6,,,HS/MS unter 2.500 h im Blatt mit Strich
 10003172,a2eb4bd6f3fd,,,Monatspreis ist im Blatt so hoch wie der Jahrespreis unter 2.500 h
@@ -241,6 +285,7 @@ operator_id,sha256,cell,value,note
 10003426,a62b257f9f3d,MS.ap_ab_2500,0.69,"im PDF als 0,6 9 gesetzt"
 10003426,a62b257f9f3d,MS.ap_monat,0.69,"im PDF als 0,6 9 gesetzt"
 10003619,3db56b437101,,,wie gedruckt
+10003707,09a2527872d8,,,im Blatt so gedruckt
 10006795,9ec05cd7e959,,,wie gedruckt
 10006808,6bb94e6e34a0,NS.ap_ab_2500,3.61,"6,3307 ist der Preis für Straßenbeleuchtung"
 10007071,dfcf167ce06a,,,wie gedruckt
@@ -248,5 +293,37 @@ operator_id,sha256,cell,value,note
 10011049,2ada0c9761b0,NS.slp_grundpreis,80,"0,00 gilt für Modul 2"
 10011049,2ada0c9761b0,NS.slp_arbeitspreis,5.48,"0,00 gilt für Modul 2"
 10011288,f06bc0a5f07e,,,Hoch- und Niedertarif im Blatt gleich dem Arbeitspreis
+10011648,d78e4574aa15,HS.lp_unter_2500,6.28,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.ap_unter_2500,3.65,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.lp_ab_2500,86.34,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.ap_ab_2500,0.45,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.lp_monat,14.39,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.ap_monat,0.45,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.lp_unter_2500,9.66,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.ap_unter_2500,3.77,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.lp_ab_2500,68.39,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.ap_ab_2500,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.lp_monat,11.40,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.ap_monat,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.lp_unter_2500,43.70,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.ap_unter_2500,2.63,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.lp_ab_2500,65.93,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.ap_ab_2500,1.74,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.lp_monat,10.99,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.ap_monat,1.74,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.lp_unter_2500,46.87,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.ap_unter_2500,3.94,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.lp_ab_2500,109.83,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.ap_ab_2500,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.lp_monat,18.30,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.ap_monat,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.lp_unter_2500,50.75,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.ap_unter_2500,5.57,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.lp_ab_2500,164.67,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.ap_ab_2500,1.02,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.lp_monat,27.44,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.ap_monat,1.02,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.modul1_reduzierung,829.75,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.modul2_arbeitspreis,0.41,am Bild des Originals abgelesen
 10012048,d5d4d9459832,NS.ap_ab_2500,2.14,"10,07 ist der Preis für Straßenbeleuchtung"
 10012181,4b7f7c0a4cd3,,,wie gedruckt

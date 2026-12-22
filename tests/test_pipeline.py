@@ -408,6 +408,17 @@ class ProviderTest(unittest.TestCase):
         page = read_pages(excel_to_pdf(out.getvalue()))[0]
         assert "Niederspannung | 12,50 | 0,0375 | 2027" in " ".join(page.text.split())
 
+    def test_fetch_completes_missing_intermediate_once(self):
+        def broken(request):
+            raise httpx.ConnectError("certificate verify failed: unable to get local issuer certificate")
+        good = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, content=b"%PDF-1")))
+        bad = lambda: httpx.Client(transport=httpx.MockTransport(broken))
+        with patch("germangrid.acquire.complete_chain", return_value=good) as chain:
+            self.assertEqual(acq.fetch(bad(), "https://a.de/x.pdf", attempts=1).body, b"%PDF-1")
+        with patch("germangrid.acquire.complete_chain", side_effect=lambda url: bad()) as chain:
+            self.assertEqual(acq.fetch(bad(), "https://a.de/x.pdf", attempts=1).state, "unavailable")
+            chain.assert_called_once()
+
     def test_review_corrects_values_and_survives_recheck(self):
         from germangrid.core import FIELDS
         from germangrid.data import CONFIRMED, REVIEWED, Data, write_csv

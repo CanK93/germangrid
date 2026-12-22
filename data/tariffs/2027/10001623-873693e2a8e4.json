@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -106,9 +106,9 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "wrong_operator",
-   "message": "Dokument nennt 'netzplus GmbH & Co. KG' statt 'EG Oesterweg e.G.'",
+   "message": "Dokument nennt 'netzplus GmbH & Co. KG' statt 'EG Oesterweg e.G.' (mit dem Original verglichen)",
    "page": null
   },
   {

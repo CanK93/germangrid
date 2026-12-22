@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -83,9 +83,9 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "wrong_operator",
-   "message": "Dokument nennt 'Stadtwerke Bad Dürkheim GmbH' statt 'Stadtwerke Wachenheim'",
+   "message": "Dokument nennt 'Stadtwerke Bad Dürkheim GmbH' statt 'Stadtwerke Wachenheim' (mit dem Original verglichen)",
    "page": null
   }
  ],

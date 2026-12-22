@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -112,9 +112,9 @@
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
    "page": null
   },
   {
@@ -130,9 +130,9 @@
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module1",
-   "message": "NS: Modul 1 113.15 passt nicht zum Arbeitspreis 5.89",
+   "message": "NS: Modul 1 113.15 passt nicht zum Arbeitspreis 5.89 (mit dem Original verglichen)",
    "page": 1
   }
  ],
@@ -1404,7 +1404,28 @@
  "not_prices": [],
  "values_on_pages": 0,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "11:30",
+   "end": "13:30"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "04:30"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 2,

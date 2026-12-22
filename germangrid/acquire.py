@@ -14,6 +14,8 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
 import httpx
+from aia_chaser import AiaChaser
+from aia_chaser.exceptions import AiaChaserError
 
 from .data import now
 from .providers import ProviderError, QuotaExhausted
@@ -36,11 +38,16 @@ class Response:
     url: str = ""
 
 
-def client():
-    return httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": AGENT, "Accept-Language": "de"})
+def client(verify=True):
+    return httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": AGENT, "Accept-Language": "de"}, verify=verify)
 
 
-def fetch(http, url, etag="", last_modified="", attempts=3):
+def complete_chain(url):
+    """Manche Server liefern ihr Zwischenzertifikat nicht mit. Wie ein Browser nachladen und dann voll prüfen."""
+    return client(AiaChaser().make_ssl_context_for_url(url))
+
+
+def fetch(http, url, etag="", last_modified="", attempts=3, chain=True):
     if urlsplit(url).scheme != "https":
         return Response("unavailable", detail="nur HTTPS")
     headers = {k: v for k, v in {"If-None-Match": etag, "If-Modified-Since": last_modified}.items() if v}
@@ -72,6 +79,12 @@ def fetch(http, url, etag="", last_modified="", attempts=3):
                                 last_modified=r.headers.get("last-modified", ""), url=str(r.url))
         except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             detail = type(exc).__name__
+            if "unable to get local issuer" in str(exc) and chain:
+                try:
+                    with complete_chain(url) as chained:
+                        return fetch(chained, url, etag, last_modified, attempts, chain=False)
+                except (AiaChaserError, OSError, ValueError):
+                    return Response("unavailable", detail="Zertifikat des Servers nicht prüfbar")
     return Response("unavailable", status, detail=f"{detail} nach {attempts} Versuchen")
 
 
