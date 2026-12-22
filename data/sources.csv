@@ -737,7 +737,7 @@ operator_id,year,url,official_page,origin
 10001815,2027,https://www.elektra-pinzberg.de/,https://www.elektra-pinzberg.de/,search
 10001815,2027,https://www.elektra-pinzberg.de/Preisblatt_2027_Pinzberg_20260923_extern,https://www.elektra-pinzberg.de/,official_page
 10001817,2027,https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/,https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/,search
-10001817,2027,https://web.cdn.rheinnetz.de/cms/dokumente/netzentgelte-strom/hypothetisches-preisblatt-rheinnetz-ab-dem-01.01.2027.pdf,https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/,official_page
+10001817,2027,https://web.cdn.rheinnetz.de/cms/dokumente/netzentgelte-strom/netzentgelte-strom-rheinnetz-ab-dem-01.01.2027.pdf,https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/,official_page
 10001821,2027,https://enwg-weimar.de/fileadmin/user_upload/Enwg/Formularpool/2_Netzkunden_Lieferanten/ENWG_FEX0501_Aktuelles_PB_Strom.pdf,https://enwg-weimar.de/marktpartner/netzkunden-lieferanten-strom/netzentgelte/,search
 10001822,2027,https://www.swgeldern-netz.de/media/files/Preisblaetter_vorlaeufige-NNE-Strom-2027-SWGN.pdf,https://www.swgeldern-netz.de/service/informationen/netznutzung/,search
 10001824,2027,https://www.nordhausen-netz.de/de/Preisblaetter/Preisblaetter/Preisblatt-Netznutzungsentgelte-Strom-ab-01.01.2027.pdf,https://www.nordhausen-netz.de/de/Preisblaetter/Preisblaetter.html,search
@@ -879,7 +879,7 @@ operator_id,year,url,official_page,origin
 10003667,2027,https://stromkontor.net/wp-content/uploads/2026/10/SKN_Strom_Preisblatt_2027_20261015.pdf,https://stromkontor.net/entgelte,search
 10003671,2027,https://www.energiequelle.de/wp-feldheim,https://www.energiequelle.de/wp-feldheim,search
 10003699,2027,https://www.gw-energienetze.de/fileadmin/gw-energienetze/30_marktpartner/30.2_netznutzungsentgelte/2026-10-15_preisblatt_gwn_strom_2027_vorl%C3%A4ufig.pdf,https://www.gw-energienetze.de/marktpartner/netznutzungsentgelte,search
-10003707,2027,https://www.stadtwerk-am-see.de/de/Netz1/Stromnetz/Netzzugang-Entgelte/202-SWSee-Preisblatt-Netznutzung-Stromnetz-fuer-das-Jahr-2027-fiktiv.pdf,https://www.stadtwerk-am-see.de/de/Netz1/Stromnetz/Netzzugang-Entgelte.html,search
+10003707,2027,https://www.stadtwerk-am-see.de/de/Netz1/Stromnetz/Netzzugang-Entgelte.html,https://www.stadtwerk-am-see.de/de/Netz1/Stromnetz/Netzzugang-Entgelte.html,official_page
 10003719,2027,https://www.stadtwerke-hettstedt-netz.de/download/stromnetz/netzzugang/netzentgelte/20270101_vorl.preisblatt_strom.pdf,https://stadtwerke-hettstedt-netz.de/stromnetz/netzzugang/netzentgelte/,search
 10003729,2027,https://www.ev-guben.de/images/Netzbetreiber/Netznutzungsentgelte/2027/Preisblatt%20Strom%20EVG%20fur%20Kunden%20ohne%20Leistungsmessung%20gultig%20ab%2001.01.2027.pdf,https://www.ev-guben.de/netzbetreiber/strom/netznutzungsentgelte,search
 10003729,2027,https://www.ev-guben.de/images/Netzbetreiber/Netznutzungsentgelte/2027/Preisblatt%20Strom%20EVG%20fur%20Kunden%20mit%20Leistungsmessung%20gultig%20ab%2001.01.2027.pdf,https://www.ev-guben.de/netzbetreiber/strom/netznutzungsentgelte,search
@@ -944,7 +944,8 @@ operator_id,year,url,official_page,origin
 10010880,2027,https://www.n-hl.de/files/downloads/pdf/netznutzung_strom/preisblaetter/NHL_Preisblaetter_Strom_vorl%C3%A4ufig_2027.pdf,https://www.n-hl.de/index.php/netznutzung/preisblaetter.html,search
 10010889,2027,https://stadtwerke-barmstedt.de/fileadmin/user_upload/SWB_12_Preisblatt_StromnetzNutzung_161226.pdf,https://www.stadtwerke-barmstedt.de/ueber-uns/informationen-fuer-marktpartner/stromnetz/,search
 10010973,2027,https://weilerwaerme.de/wp-content/uploads/2026/10/pdf24_zusammengefuegt.pdf,https://weilerwaerme.de/downloads/,search
-10011049,2027,https://www.swst.de/medien/stromnetz/schattenpreisblatt_nne_strom_2027_ohne_bundeszuschuss.pdf/@@download/file/Schattenpreisblatt_NNE_Strom_2027_ohne_Bundeszuschuss.pdf,https://www.swst.de/netze-marktkommunikation,search
+10011049,2027,https://www.swst.de/netze-marktkommunikation,https://www.swst.de/netze-marktkommunikation,official_page
+10011049,2027,https://www.swst.de/medien/stromnetz/vorlaeufiges_preisblatt_strom_2027_sw-steinfurt.pdf,https://www.swst.de/netze-marktkommunikation,official_page
 10011102,2027,https://www.stadtwerke-vlotho-stromnetz.de/wp-content/uploads/2026/12/SVS_Preisblatt_NN_Strom_2027_18.12.2026.pdf,https://www.stadtwerke-vlotho-stromnetz.de/stromnetz/netzentgelte/,search
 10011251,2027,https://www.stauferwerk.de/de/Metanavigation/Stromnetz1/Stauferwerk-Netze/Stromnetz/Stauferwerk-GmbH-Co.-KG-Netzentgelte-2027-vorlaeufig.pdf,https://www.stauferwerk.de/netzzugang-entgelte,search
 10011287,2027,https://assets.stromnetz-pullach.de/media/downloads/2026/12/17/20261214_Stromnetz_Pullach_GmbH_Preisblatt_NE_2027.pdf,https://www.stromnetz-pullach.de/strom/netzzugang/netzentgelte/,search
