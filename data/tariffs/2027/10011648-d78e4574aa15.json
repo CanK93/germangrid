@@ -1,0 +1,854 @@
+{
+ "operator_id": "10011648",
+ "operator": "CPM Netz GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T16:53:38+00:00",
+ "document": {
+  "url": "https://cpm-netz.evonik.de/de/stromnetz-veroeffentlichungspflichten/attachment/505917?rev=e3e6e06c717adb8efae4e38a2e9f3035",
+  "sha256": "d78e4574aa1570a690c78a6aaa3f75ce5264851f6b0ff301998aeab47d3e8829",
+  "pages": "4",
+  "fetched_at": "2026-12-22T16:42:39+00:00"
+ },
+ "info": {
+  "operator_name": "CPM Netz GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,28' (Jahresleistungspreis, 3 – in Hochspannung (HS), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,65' (Jahresarbeitspreis, 3 – in Hochspannung (HS), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'86,34' (Jahresleistungspreis, 3 – in Hochspannung (HS), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,45' (Jahresarbeitspreis, 3 – in Hochspannung (HS), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'9,66' (Jahresleistungspreis, 4 – Umspannung HS/MS (MS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,77' (Jahresarbeitspreis, 4 – Umspannung HS/MS (MS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'68,39' (Jahresleistungspreis, 4 – Umspannung HS/MS (MS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,42' (Jahresarbeitspreis, 4 – Umspannung HS/MS (MS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'43,70' (Jahresleistungspreis, 5 – in Mittelspannung (MS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,63' (Jahresarbeitspreis, 5 – in Mittelspannung (MS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'65,93' (Jahresleistungspreis, 5 – in Mittelspannung (MS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,74' (Jahresarbeitspreis, 5 – in Mittelspannung (MS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'46,87' (Jahresleistungspreis, 6 – Umspannung MS/NS (NS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,94' (Jahresarbeitspreis, 6 – Umspannung MS/NS (NS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'109,83' (Jahresleistungspreis, 6 – Umspannung MS/NS (NS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,42' (Jahresarbeitspreis, 6 – Umspannung MS/NS (NS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'50,75' (Jahresleistungspreis, 7 – in Niederspannung (NS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,57' (Jahresarbeitspreis, 7 – in Niederspannung (NS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'164,67' (Jahresleistungspreis, 7 – in Niederspannung (NS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,02' (Jahresarbeitspreis, 7 – in Niederspannung (NS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,017201' (Tagesleistungspreis gem. PRICAT, 3 – in Hochspannung (HS), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,65' (Tagesarbeitspreis gem. PRICAT, 3 – in Hochspannung (HS), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,236540' (Tagesleistungspreis gem. PRICAT, 3 – in Hochspannung (HS), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,45' (Tagesarbeitspreis gem. PRICAT, 3 – in Hochspannung (HS), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,026463' (Tagesleistungspreis gem. PRICAT, 4 – Umspannung HS/MS (MS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,77' (Tagesarbeitspreis gem. PRICAT, 4 – Umspannung HS/MS (MS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,187372' (Tagesleistungspreis gem. PRICAT, 4 – Umspannung HS/MS (MS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,42' (Tagesarbeitspreis gem. PRICAT, 4 – Umspannung HS/MS (MS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,119721' (Tagesleistungspreis gem. PRICAT, 5 – in Mittelspannung (MS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,63' (Tagesarbeitspreis gem. PRICAT, 5 – in Mittelspannung (MS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,180622' (Tagesleistungspreis gem. PRICAT, 5 – in Mittelspannung (MS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,74' (Tagesarbeitspreis gem. PRICAT, 5 – in Mittelspannung (MS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,128409' (Tagesleistungspreis gem. PRICAT, 6 – Umspannung MS/NS (NS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,94' (Tagesarbeitspreis gem. PRICAT, 6 – Umspannung MS/NS (NS/S), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,300896' (Tagesleistungspreis gem. PRICAT, 6 – Umspannung MS/NS (NS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,42' (Tagesarbeitspreis gem. PRICAT, 6 – Umspannung MS/NS (NS/S), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,139030' (Tagesleistungspreis gem. PRICAT, 7 – in Niederspannung (NS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,57' (Tagesarbeitspreis gem. PRICAT, 7 – in Niederspannung (NS/N), < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,451143' (Tagesleistungspreis gem. PRICAT, 7 – in Niederspannung (NS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,02' (Tagesarbeitspreis gem. PRICAT, 7 – in Niederspannung (NS/N), ≥ 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'14,39' (HS, Leistungspreis, Monat) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'13,25' (HS, Leistungspreis, 28 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'13,72' (HS, Leistungspreis, 29 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'14,19' (HS, Leistungspreis, 30 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'14,67' (HS, Leistungspreis, 31 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,45' (HS, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'11,40' (HS/MS, Leistungspreis, Monat) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,49' (HS/MS, Leistungspreis, 28 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,87' (HS/MS, Leistungspreis, 29 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'11,24' (HS/MS, Leistungspreis, 30 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'11,62' (HS/MS, Leistungspreis, 31 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,42' (HS/MS, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,99' (MS, Leistungspreis, Monat) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,11' (MS, Leistungspreis, 28 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,48' (MS, Leistungspreis, 29 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,84' (MS, Leistungspreis, 30 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'11,20' (MS, Leistungspreis, 31 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,74' (MS, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'18,30' (MS/NS, Leistungspreis, Monat) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'16,85' (MS/NS, Leistungspreis, 28 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'17,45' (MS/NS, Leistungspreis, 29 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'18,05' (MS/NS, Leistungspreis, 30 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'18,66' (MS/NS, Leistungspreis, 31 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,42' (MS/NS, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'27,44' (NS, Leistungspreis, Monat) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,26' (NS, Leistungspreis, 28 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'26,17' (NS, Leistungspreis, 29 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'27,07' (NS, Leistungspreis, 30 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'27,97' (NS, Leistungspreis, 31 Tage) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,02' (NS, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,236540' (HS, Speicher-Leistungspreis, Tag) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'86,34' (HS, Speicher-Leistungspreis, Jahr) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,187372' (HS/MS, Speicher-Leistungspreis, Tag) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'68,39' (HS/MS, Speicher-Leistungspreis, Jahr) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,180622' (MS, Speicher-Leistungspreis, Tag) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'65,93' (MS, Speicher-Leistungspreis, Jahr) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,300896' (MS/NS, Speicher-Leistungspreis, Tag) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'109,83' (MS/NS, Speicher-Leistungspreis, Jahr) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,451143' (NS, Speicher-Leistungspreis, Tag) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'164,67' (NS, Speicher-Leistungspreis, Jahr) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'829,75' (Modul 1, pauschale Netzentgeltreduzierung (NS)) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,41' (Modul 2, prozentuale Reduzierung NNE AP >2500 h/a (NS)) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,41' (Modul 3, prozentuale Reduzierung NNE AP >2500 h/a (NS)) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,82' (Tarif 1.1, kME Hochspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2124,30' (Tarif 1.1, kME Hochspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,83' (Tarif 2.1, kME Mittelspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1032,95' (Tarif 2.1, kME Mittelspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,66' (Tarif 2.2, 2× kME Mittelspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2065,90' (Tarif 2.2, 2× kME Mittelspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,93' (Tarif 3.1, kME Niederspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'339,45' (Tarif 3.1, kME Niederspannung – Messstellenbetrieb) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,44' (Tarif 1-06-0-036 – Kommunikationsanschluss) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'160,60' (Tarif 1-06-0-036 – Kommunikationsanschluss) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,045629' (mME – Standardleistung) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'21,01' (mME – Standardleistung) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,00' (mME – Standardleistung) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'4,333233' (iMSys – > 100.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1581,63' (iMSys – > 100.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1.882,14' (iMSys – > 100.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,322329' (iMSys – > 50.000 bis ≤ 100.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'117,65' (iMSys – > 50.000 bis ≤ 100.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'140,00' (iMSys – > 50.000 bis ≤ 100.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,253260' (iMSys – > 20.000 bis ≤ 50.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'92,44' (iMSys – > 20.000 bis ≤ 50.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'110,00' (iMSys – > 20.000 bis ≤ 50.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,115123' (iMSys – > 10.000 bis ≤ 20.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'42,02' (iMSys – > 10.000 bis ≤ 20.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'50,00' (iMSys – > 10.000 bis ≤ 20.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,092082' (iMSys – > 6.000 bis ≤ 10.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'33,61' (iMSys – > 6.000 bis ≤ 10.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'40,00' (iMSys – > 6.000 bis ≤ 10.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,069068' (iMSys – > 3.000 bis ≤ 6.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,21' (iMSys – > 3.000 bis ≤ 6.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'30,00' (iMSys – > 3.000 bis ≤ 6.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,069068' (iMSys – ≤ 3.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,21' (iMSys – ≤ 3.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'30,00' (iMSys – ≤ 3.000 kWh/a) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,115123' (iMSys – Verbrauchseinrichtungen nach § 14a EnWG) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'42,02' (iMSys – Verbrauchseinrichtungen nach § 14a EnWG) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'50,00' (iMSys – Verbrauchseinrichtungen nach § 14a EnWG) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,446' (KWKG, verbrauchsabhängig, netto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,531' (KWKG, verbrauchsabhängig, brutto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,559' (§ 19 StromNEV-Umlage, erste 1.000.000 kWh, netto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,855' (§ 19 StromNEV-Umlage, erste 1.000.000 kWh, brutto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,050' (§ 19 StromNEV-Umlage, oberhalb von 1.000.000 kWh, netto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,060' (§ 19 StromNEV-Umlage, oberhalb von 1.000.000 kWh, brutto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,025' (§ 19 StromNEV-Umlage, oberhalb von 1.000.000 kWh², netto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,030' (§ 19 StromNEV-Umlage, oberhalb von 1.000.000 kWh², brutto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,941' (Offshore-Haftungsumlage, verbrauchsabhängig, netto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,120' (Offshore-Haftungsumlage, verbrauchsabhängig, brutto) steht nicht auf der Seite; verworfen",
+   "page": 4
+  },
+  {
+   "severity": "error",
+   "code": "no_text",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  }
+ ],
+ "prices": [
+  {
+   "page": 3,
+   "value": "100",
+   "unit": "€ pro Ablesung",
+   "label": "Zusätzliche Ablesung",
+   "category": "metering",
+   "voltage": "none",
+   "element": "other",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 100.0,
+   "amount_std": 100.0,
+   "unit_std": "EUR",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 0,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 4,
+   "input": 30308,
+   "output": 14917,
+   "thinking": 3950
+  }
+ }
+}

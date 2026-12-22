@@ -1,0 +1,255 @@
+{
+ "operator_id": "10001189",
+ "operator": "Versorgungsbetrieb Waldbüttelbrunn GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T16:48:51+00:00",
+ "document": {
+  "url": "https://www.vwg-energie.de/wp-content/uploads/2026/10/Preisblatt_WBB_20261001_ohne_Seitenzahl_und_Bildabschnitt.pdf",
+  "sha256": "1ce320c973839fcff05d752884b4dce16a6be117d14cfdfc5ffcad1d2914b915",
+  "pages": "4",
+  "fetched_at": "2026-12-22T16:41:59+00:00"
+ },
+ "info": {
+  "operator_name": "Versorgungsbetrieb Waldbüttelbrunn GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2026-10-15"
+ },
+ "status": "review_required",
+ "core": [],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'15.89' (Mittelspannung Leistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5.24' (Mittelspannung Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'14.03' (Umspannung Leistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6.00' (Umspannung Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'12.93' (Niederspannung Leistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6.34' (Niederspannung Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'141.97' (Mittelspannung Leistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0.19' (Mittelspannung Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'159.48' (Umspannung Leistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0.18' (Umspannung Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'110.66' (Niederspannung Leistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2.43' (Niederspannung Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1.28' (Blindarbeit Nettopreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'78.00' (Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5.93' (Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0.00' (Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1.64' (Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'111.69' (Pauschale Netzentgeltreduzierung) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2.37' (Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5.93' (Standardtarif) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'8.07' (Hochtarif) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1.19' (Niedrigtarif) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'951.32' (Messstellenbetrieb, 1/4-h-Leistungsmessung, Mittelspannung) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'594.25' (Messstellenbetrieb, 1/4-h-Leistungsmessung, Umspannung) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'594.25' (Messstellenbetrieb, 1/4-h-Leistungsmessung, Niederspannung) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'15.00' (Messstellenbetrieb ohne 1/4-h-Leistungsmessung, Eintarifzähler) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'28.00' (Messstellenbetrieb ohne 1/4-h-Leistungsmessung, Mehrtarifzähler) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "error",
+   "code": "no_text",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  }
+ ],
+ "prices": [],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 0,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "21:00"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:00"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "06:00",
+   "end": "17:00"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "21:00",
+   "end": "24:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 5,
+   "input": 33050,
+   "output": 4855,
+   "thinking": 3902
+  }
+ }
+}
