@@ -22,6 +22,9 @@ ASIDE = re.compile(r"tagespreis|\b30\s*T\b|zuschlag|aufschlag|individuelle\w*\s+
 SHARED = re.compile(r"sonstige[rn]?\s+verbrauch", re.I)
 
 
+LEVEL = re.compile(r"netz(?:bereich|ebene)\s*[1-7]", re.I)
+
+
 def municipal(p):
     # Lange Bedingungen erklären nur, dass es den Rabatt gibt; der Preis daneben ist trotzdem der normale.
     return bool(MUNICIPAL.search(p.label) or (len(p.conditions) < 40 and MUNICIPAL.search(p.conditions)))
@@ -83,6 +86,8 @@ def settle_module1(values, energy):
 
 def build_core(prices):
     """-> (Zeilen je Gebiet und Spannung, Probleme). Widersprüche bleiben leer statt geraten."""
+    # "Netzbereich 7" ist die Nummer der Spannungsebene, kein eigenes Gebiet
+    prices = [p.model_copy(update={"area": ""}) if LEVEL.fullmatch(p.area.strip()) else p for p in prices]
     located = [(p, *cell) for p in prices if (cell := locate(p))]
     areas = {p.area.strip() for p, *_ in located} - {""}
     cells = defaultdict(list)

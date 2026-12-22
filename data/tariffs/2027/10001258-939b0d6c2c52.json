@@ -17,8 +17,69 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
- "core": [],
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 18.18,
+   "ap_unter_2500": 5.27,
+   "lp_ab_2500": 145.09,
+   "ap_ab_2500": 0.2,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 23.5,
+   "ap_unter_2500": 6.86,
+   "lp_ab_2500": 179.1,
+   "ap_ab_2500": 0.64,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 23.05,
+   "ap_unter_2500": 8.49,
+   "lp_ab_2500": 133.56,
+   "ap_ab_2500": 4.07,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
  "issues": [
   {
    "severity": "hint",
@@ -99,16 +160,16 @@
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
    "page": null
   },
   {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
+   "severity": "hint",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt (mit dem Original verglichen)",
+   "page": 1
   }
  ],
  "prices": [],

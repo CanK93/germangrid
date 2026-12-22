@@ -21,6 +21,7 @@ operator_id,sha256,cell,value,note
 10000191,05258fae8664,,,wie gedruckt
 10000217,06e55ff74e3e,NS.slp_grundpreis,40,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
 10000217,06e55ff74e3e,NS.slp_arbeitspreis,9.51,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
+10000221,9e428f38f59f,,,im Blatt so gedruckt
 10000275,877f12b16ebd,,,wie gedruckt
 10000346,e73b98a417ee,,,wie gedruckt
 10000406,4ba2b955a02e,NS.modul1_reduzierung,154.38,"im Blatt als Grundpreis beschriftet, entspricht der Formel 80/1,19 + 750 kWh x 11,62 ct"
@@ -28,6 +29,7 @@ operator_id,sha256,cell,value,note
 10000441,cafecaa203cb,,,wie gedruckt
 10000497,e651eff64657,,,wie gedruckt
 10000514,a6daf94aa5ab,NS.modul1_reduzierung,122.73,"42,02 + 25,21 + 55,50; brutto 146,05"
+10000514,a6daf94aa5ab,NS.modul3_hoch,11.69,"brutto 13,91"
 10000530,c238a935f42b,,,wie gedruckt
 10000534,ce4bcecf420f,,,im Blatt so gedruckt
 10000577,f5c0ac4ba58a,,,wie gedruckt
@@ -167,6 +169,36 @@ operator_id,sha256,cell,value,note
 10001248,a319cd52cce1,windows.low,"1,4 23:00-05:00",am Bild des Originals abgelesen
 10001252,ad21cd570db6,NS.slp_grundpreis,105,Preis ohne Kommunalrabatt
 10001252,ad21cd570db6,NS.slp_arbeitspreis,7.87,Preis ohne Kommunalrabatt
+10001258,51054eda305c,NS.slp_grundpreis,56,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.slp_arbeitspreis,9.87,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul1_reduzierung,141.26,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul2_arbeitspreis,3.95,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul3_standard,9.87,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul3_hoch,13.44,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul3_niedrig,1.97,am Bild des Originals abgelesen
+10001258,51054eda305c,windows.high,"1,4 17:00-21:00",am Bild des Originals abgelesen
+10001258,51054eda305c,windows.low,"1,4 00:00-06:00",am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.lp_unter_2500,18.18,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.ap_unter_2500,5.27,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.lp_ab_2500,145.09,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.ap_ab_2500,0.20,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.lp_unter_2500,23.50,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.ap_unter_2500,6.86,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.lp_ab_2500,179.10,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.ap_ab_2500,0.64,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.lp_unter_2500,23.05,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.ap_unter_2500,8.49,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.lp_ab_2500,133.56,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.ap_ab_2500,4.07,am Bild des Originals abgelesen
+10001294,b793b093ca78,NS.slp_grundpreis,39.9675,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.slp_arbeitspreis,9.45,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul1_reduzierung,138.116,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul2_arbeitspreis,3.78,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul3_standard,9.45,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul3_hoch,14.31,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul3_niedrig,3.78,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,windows.high,"1,4 17:15-20:00","Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,windows.low,"1,4 01:15-06:15","Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
 10001338,077f9fc1a187,,,wie gedruckt
 10001366,df6d0cc639fa,,,"Niedertarif im Blatt gleich dem Hochtarif, vermutlich Druckfehler des Betreibers"
 10001369,f08d4fbe4468,,,wie gedruckt
@@ -179,6 +211,7 @@ operator_id,sha256,cell,value,note
 10001405,b3bd7a2dd624,windows.high,"1,2,3,4 17:00-22:00","Seite 2, alle Quartale"
 10001405,b3bd7a2dd624,windows.low,"1,2,3,4 10:00-14:00","Seite 2, alle Quartale"
 10001406,1905d2b44b5f,,,im Blatt so gedruckt
+10001419,73da7545f5d8,,,im Blatt so gedruckt
 10001454,2d6786edd1d6,,,wie gedruckt
 10001465,aa27dea8bc61,MS.ap_unter_2500,7.05,Spalte im Blatt als Grundpreis überschrieben
 10001465,aa27dea8bc61,MS_NS.ap_unter_2500,9.12,Spalte im Blatt als Grundpreis überschrieben

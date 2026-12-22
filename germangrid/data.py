@@ -110,7 +110,8 @@ def merge(records, access=()):
         if not filled or consistency(core) - consistency(main["core"]):
             continue  # passt rechnerisch nicht zusammen, z. B. ein anderes Netzgebiet
         confirmed = {i["message"].removesuffix(CONFIRMED) for r in (main, other) for i in r["issues"] if i["message"].endswith(CONFIRMED)}
-        issues = [i for r in (main, other) for i in r["issues"] if i["code"] in FROM_DOCUMENT | {"rival_sheets"}] \
+        issues = [i for r in (main, other) for i in r["issues"] if i["code"] in FROM_DOCUMENT | {"rival_sheets"}
+                  and not (r is other and i["code"] == "wrong_kind")] \
             + [i.model_dump() | ({"severity": "hint", "message": i.message + CONFIRMED} if i.message in confirmed else {}) for i in check_core(core)]
         order = {v: n for n, v in enumerate(VOLTAGES)}
         main |= {"core": sorted(core, key=lambda r: (r["area"], order[r["voltage"]])), "issues": issues,

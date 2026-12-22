@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -29,12 +29,12 @@
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": 56.0,
-   "slp_arbeitspreis": null,
+   "slp_arbeitspreis": 9.87,
    "modul1_reduzierung": 141.26,
-   "modul2_arbeitspreis": null,
-   "modul3_standard": null,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
+   "modul2_arbeitspreis": 3.95,
+   "modul3_standard": 9.87,
+   "modul3_hoch": 13.44,
+   "modul3_niedrig": 1.97,
    "pages": [
     1
    ]
@@ -78,16 +78,10 @@
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
+   "message": "Keine Jahresleistungspreise erkannt (mit dem Original verglichen)",
    "page": null
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 1
   }
  ],
  "prices": [
@@ -161,7 +155,28 @@
  "not_prices": [],
  "values_on_pages": 3,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "21:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:00"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 1,

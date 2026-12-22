@@ -20,7 +20,7 @@
  "status": "review_required",
  "core": [
   {
-   "area": "Netzbereich 5",
+   "area": "",
    "voltage": "MS",
    "lp_unter_2500": null,
    "ap_unter_2500": null,
@@ -40,7 +40,7 @@
    ]
   },
   {
-   "area": "Netzbereich 6",
+   "area": "",
    "voltage": "MS_NS",
    "lp_unter_2500": null,
    "ap_unter_2500": null,
@@ -60,7 +60,7 @@
    ]
   },
   {
-   "area": "Netzbereich 7",
+   "area": "",
    "voltage": "NS",
    "lp_unter_2500": null,
    "ap_unter_2500": null,
@@ -90,25 +90,25 @@
   {
    "severity": "error",
    "code": "level_mismatch",
-   "message": "Netzbereich 5 MS: Monatspreise, aber keine Jahrespreise für diese Ebene",
+   "message": "MS: Monatspreise, aber keine Jahrespreise für diese Ebene",
    "page": 1
   },
   {
    "severity": "error",
    "code": "level_mismatch",
-   "message": "Netzbereich 6 MS_NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
+   "message": "MS_NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
    "page": 1
   },
   {
    "severity": "error",
    "code": "level_mismatch",
-   "message": "Netzbereich 7 NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
+   "message": "NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
    "page": 1
   },
   {
    "severity": "error",
    "code": "slp_incomplete",
-   "message": "Netzbereich 7 NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 1
   }
  ],

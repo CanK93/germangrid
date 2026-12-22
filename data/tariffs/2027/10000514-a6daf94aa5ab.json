@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -30,10 +30,10 @@
    "ap_monat": null,
    "slp_grundpreis": 75.0,
    "slp_arbeitspreis": 7.4,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 122.73,
    "modul2_arbeitspreis": 2.96,
    "modul3_standard": 7.4,
-   "modul3_hoch": null,
+   "modul3_hoch": 11.69,
    "modul3_niedrig": 2.96,
    "pages": [
     1,
@@ -69,22 +69,10 @@
    "page": 4
   },
   {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul1_reduzierung: widersprüchliche Werte 25.21, 42.02, 55.5",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
-  },
-  {
    "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt (mit dem Original verglichen)",
+   "page": null
   }
  ],
  "prices": [

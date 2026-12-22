@@ -20,7 +20,7 @@
  "status": "review_required",
  "core": [
   {
-   "area": "Netzbereich 5",
+   "area": "",
    "voltage": "MS",
    "lp_unter_2500": 10.84,
    "ap_unter_2500": 5.25,
@@ -40,7 +40,7 @@
    ]
   },
   {
-   "area": "Netzbereich 6",
+   "area": "",
    "voltage": "MS_NS",
    "lp_unter_2500": 13.14,
    "ap_unter_2500": 5.4,
@@ -60,7 +60,7 @@
    ]
   },
   {
-   "area": "Netzbereich 7",
+   "area": "",
    "voltage": "NS",
    "lp_unter_2500": 18.25,
    "ap_unter_2500": 7.44,
@@ -84,7 +84,7 @@
   {
    "severity": "error",
    "code": "slp_incomplete",
-   "message": "Netzbereich 7 NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 1
   }
  ],

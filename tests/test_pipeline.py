@@ -408,6 +408,14 @@ class ProviderTest(unittest.TestCase):
         page = read_pages(excel_to_pdf(out.getvalue()))[0]
         assert "Niederspannung | 12,50 | 0,0375 | 2027" in " ".join(page.text.split())
 
+    def test_module1_sum_and_units(self):
+        from types import SimpleNamespace as N
+        from germangrid.core import settle_module1
+        parts = {67.23: "a", 48.3: "b", 115.53: "summe"}
+        self.assertEqual(settle_module1(parts, []), {115.53: "summe"})
+        self.assertEqual(settle_module1(parts, [N(amount_std=6.44)]), {115.53: "summe"})
+        self.assertEqual(settle_module1({67.23: "a", 120.0: "b"}, []), {67.23: "a", 120.0: "b"})  # keine Summe: bleibt offen
+
     def test_fetch_completes_missing_intermediate_once(self):
         def broken(request):
             raise httpx.ConnectError("certificate verify failed: unable to get local issuer certificate")
