@@ -119,4 +119,8 @@ def build_core(prices):
             for page in sorted({p.page for p in values.values()}):
                 issues.append(Issue(severity="error", code="ambiguous", page=page, message=
                     f"{voltage} {field}: widersprüchliche Werte {', '.join(map(str, sorted(values)))}"))
+    for row in rows.values():
+        # Monatsleistungspreis als Jahreswert gedruckt ("€/kW*a", taggenau berechnet): das Doppelte des Jahrespreises, also 1/12.
+        if row["lp_monat"] and row["lp_ab_2500"] and abs(row["lp_monat"] / row["lp_ab_2500"] - 2) < 0.005:
+            row["lp_monat"] = round(row["lp_monat"] / 12, 2)
     return sorted(rows.values(), key=lambda r: (r["area"], VOLTAGES.index(r["voltage"]))), issues

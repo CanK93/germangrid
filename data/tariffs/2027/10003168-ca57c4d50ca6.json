@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -115,9 +115,9 @@
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "rlm_incomplete",
-   "message": "HS_MS: Leistungs- oder Arbeitspreis fehlt",
+   "message": "HS_MS: Leistungs- oder Arbeitspreis fehlt (mit dem Original verglichen)",
    "page": 1
   },
   {
@@ -127,9 +127,9 @@
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module3_low",
-   "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 %",
+   "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 % (mit dem Original verglichen)",
    "page": 1
   }
  ],

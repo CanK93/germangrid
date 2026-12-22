@@ -17,23 +17,63 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
-   "voltage": "NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
-   "lp_monat": null,
-   "ap_monat": null,
+   "voltage": "MS",
+   "lp_unter_2500": 18.13,
+   "ap_unter_2500": 7.28,
+   "lp_ab_2500": 170.2,
+   "ap_ab_2500": 1.19,
+   "lp_monat": 28.37,
+   "ap_monat": 1.19,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
    "modul1_reduzierung": null,
-   "modul2_arbeitspreis": 2.62,
+   "modul2_arbeitspreis": null,
    "modul3_standard": null,
    "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    3
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 21.02,
+   "ap_unter_2500": 7.83,
+   "lp_ab_2500": 186.58,
+   "ap_ab_2500": 1.2,
+   "lp_monat": 31.1,
+   "ap_monat": 1.2,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    3
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 22.87,
+   "ap_unter_2500": 8.47,
+   "lp_ab_2500": 145.54,
+   "ap_ab_2500": 3.56,
+   "lp_monat": 24.26,
+   "ap_monat": 3.56,
+   "slp_grundpreis": 72.0,
+   "slp_arbeitspreis": 6.56,
+   "modul1_reduzierung": 116.43,
+   "modul2_arbeitspreis": 2.62,
+   "modul3_standard": 6.56,
+   "modul3_hoch": 10.22,
    "modul3_niedrig": 2.62,
    "pages": [
     3
@@ -94,18 +134,6 @@
    "code": "windows_not_printed",
    "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
    "page": null
-  },
-  {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 3
   }
  ],
  "prices": [
@@ -284,7 +312,32 @@
  "not_prices": [],
  "values_on_pages": 4,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 3,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "17:00",
+   "end": "21:00"
+  },
+  {
+   "page": 3,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "11:00",
+   "end": "15:00"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 1,

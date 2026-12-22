@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -25,9 +25,9 @@
    "lp_unter_2500": 14.65,
    "ap_unter_2500": 5.72,
    "lp_ab_2500": 140.47,
-   "ap_ab_2500": null,
+   "ap_ab_2500": 0.69,
    "lp_monat": 23.41,
-   "ap_monat": null,
+   "ap_monat": 0.69,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
    "modul1_reduzierung": null,
@@ -122,12 +122,6 @@
    "code": "ungrounded",
    "message": "'0,025' (Letztverbrauchergruppe C – Endverbrauchskategorie C) steht nicht auf der Seite; verworfen",
    "page": 10
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 3
   }
  ],
  "prices": [

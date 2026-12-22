@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -64,12 +64,12 @@
    "voltage": "NS",
    "lp_unter_2500": 33.41,
    "ap_unter_2500": 7.86,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_ab_2500": 173.39,
+   "ap_ab_2500": 2.26,
    "lp_monat": null,
    "ap_monat": null,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_grundpreis": 80.0,
+   "slp_arbeitspreis": 8.82,
    "modul1_reduzierung": 133.38,
    "modul2_arbeitspreis": 3.53,
    "modul3_standard": 8.82,
@@ -87,42 +87,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 5,525 Milliarden Euro (Jährlicher Bundeszuschuss zur Finanzierung der Übertragungsn)",
    "page": 7
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_ab_2500: widersprüchliche Werte 156.05, 173.39",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 2.03, 2.26",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_grundpreis: widersprüchliche Werte 72.0, 80.0",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 7.94, 8.82",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 3
   }
  ],
  "prices": [

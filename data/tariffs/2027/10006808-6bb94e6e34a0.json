@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -105,7 +105,7 @@
    "lp_unter_2500": 12.67,
    "ap_unter_2500": 7.35,
    "lp_ab_2500": 106.18,
-   "ap_ab_2500": null,
+   "ap_ab_2500": 3.61,
    "lp_monat": 17.7,
    "ap_monat": 3.61,
    "slp_grundpreis": 120.45,
@@ -135,24 +135,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 3.902,65 (Angabe der Benutzungsdauer in Stunden pro Jahr); 3.902,65 (Bezugsgröße der Berechnung in Stunden pro Jahr, kein Preis)",
    "page": 9
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 3.61, 6.3307",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 3.61, 6.3307",
-   "page": 9
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
   }
  ],
  "prices": [

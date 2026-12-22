@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -136,9 +136,9 @@
    "page": 15
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "wrong_operator",
-   "message": "Dokument nennt 'RheinNetz GmbH' statt 'Rheinische NETZGesellschaft mbH'",
+   "message": "Dokument nennt 'RheinNetz GmbH' statt 'Rheinische NETZGesellschaft mbH' (mit dem Original verglichen)",
    "page": null
   }
  ],

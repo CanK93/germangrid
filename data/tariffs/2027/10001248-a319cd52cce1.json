@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -70,11 +70,11 @@
    "ap_monat": 3.14,
    "slp_grundpreis": 62.76,
    "slp_arbeitspreis": 5.59,
-   "modul1_reduzierung": null,
-   "modul2_arbeitspreis": null,
-   "modul3_standard": null,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
+   "modul1_reduzierung": 109.15,
+   "modul2_arbeitspreis": 2.24,
+   "modul3_standard": 5.59,
+   "modul3_hoch": 9.06,
+   "modul3_niedrig": 1.35,
    "pages": [
     1,
     2
@@ -203,16 +203,10 @@
    "page": 3
   },
   {
-   "severity": "error",
-   "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
-   "page": null
-  },
-  {
    "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
+   "code": "no_text",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
+   "page": null
   }
  ],
  "prices": [
@@ -1189,7 +1183,28 @@
  "not_prices": [],
  "values_on_pages": 0,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "16:00",
+   "end": "21:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "23:00",
+   "end": "05:00"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 6,

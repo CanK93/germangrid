@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -88,9 +88,9 @@
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "missing_values",
-   "message": "1 Zahlen nicht erfasst: 118,251",
+   "message": "1 Zahlen nicht erfasst: 118,251 (mit dem Original verglichen)",
    "page": 1
   }
  ],

@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -26,7 +26,7 @@
    "ap_unter_2500": 5.4,
    "lp_ab_2500": 129.56,
    "ap_ab_2500": 0.88,
-   "lp_monat": 259.12,
+   "lp_monat": 21.59,
    "ap_monat": 0.88,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -46,7 +46,7 @@
    "ap_unter_2500": 5.62,
    "lp_ab_2500": 132.08,
    "ap_ab_2500": 1.09,
-   "lp_monat": 264.16,
+   "lp_monat": 22.01,
    "ap_monat": 1.09,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -66,7 +66,7 @@
    "ap_unter_2500": 6.17,
    "lp_ab_2500": 145.63,
    "ap_ab_2500": 1.18,
-   "lp_monat": 291.26,
+   "lp_monat": 24.27,
    "ap_monat": 1.18,
    "slp_grundpreis": 74.0,
    "slp_arbeitspreis": 5.72,
@@ -90,42 +90,6 @@
    "code": "windows_ungrounded",
    "message": "Zeitfenster 17:15-20:00 steht nicht auf der Seite; verworfen",
    "page": 6
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "MS lp_monat: 259.12 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "MS_NS lp_monat: 264.16 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "NS lp_monat: 291.26 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "MS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "MS_NS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "NS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
   }
  ],
  "prices": [

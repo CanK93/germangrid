@@ -43,12 +43,6 @@
  "issues": [
   {
    "severity": "error",
-   "code": "wrong_operator",
-   "message": "Dokument nennt 'EVB Netze GmbH' statt 'EVB Netze GmbH Eisenach'",
-   "page": null
-  },
-  {
-   "severity": "error",
    "code": "no_rlm",
    "message": "Keine Jahresleistungspreise erkannt",
    "page": null

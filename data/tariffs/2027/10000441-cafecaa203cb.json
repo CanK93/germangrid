@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -86,9 +86,9 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module1",
-   "message": "NS: Modul 1 105.1 passt nicht zum Arbeitspreis 9.74",
+   "message": "NS: Modul 1 105.1 passt nicht zum Arbeitspreis 9.74 (mit dem Original verglichen)",
    "page": 1
   }
  ],

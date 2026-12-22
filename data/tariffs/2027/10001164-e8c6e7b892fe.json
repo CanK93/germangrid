@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -42,8 +42,8 @@
   {
    "area": "",
    "voltage": "MS_NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
+   "lp_unter_2500": 33.36,
+   "ap_unter_2500": 8.64,
    "lp_ab_2500": 215.74,
    "ap_ab_2500": 1.35,
    "lp_monat": 35.96,
@@ -97,12 +97,6 @@
    "severity": "hint",
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS_NS: Leistungs- oder Arbeitspreis fehlt",
    "page": 1
   }
  ],

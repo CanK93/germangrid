@@ -17,13 +17,13 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
    "voltage": "MS",
    "lp_unter_2500": 17.16,
-   "ap_unter_2500": null,
+   "ap_unter_2500": 7.05,
    "lp_ab_2500": 156.52,
    "ap_ab_2500": 1.48,
    "lp_monat": 26.09,
@@ -43,7 +43,7 @@
    "area": "",
    "voltage": "MS_NS",
    "lp_unter_2500": 16.1,
-   "ap_unter_2500": null,
+   "ap_unter_2500": 9.12,
    "lp_ab_2500": 234.27,
    "ap_ab_2500": 0.39,
    "lp_monat": 39.05,
@@ -63,7 +63,7 @@
    "area": "",
    "voltage": "NS",
    "lp_unter_2500": 18.74,
-   "ap_unter_2500": null,
+   "ap_unter_2500": 9.43,
    "lp_ab_2500": 169.03,
    "ap_ab_2500": 3.42,
    "lp_monat": 28.17,
@@ -87,24 +87,6 @@
    "severity": "hint",
    "code": "ungrounded",
    "message": "'2.91' (Speicherheizungskunden – Arbeitspreis) steht nicht auf der Seite; verworfen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS_NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "NS: Leistungs- oder Arbeitspreis fehlt",
    "page": 1
   }
  ],

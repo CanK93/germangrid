@@ -17,8 +17,69 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
- "core": [],
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 21.2,
+   "ap_unter_2500": 2.6,
+   "lp_ab_2500": 78.04,
+   "ap_ab_2500": 0.33,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 28.73,
+   "ap_unter_2500": 3.18,
+   "lp_ab_2500": 93.91,
+   "ap_ab_2500": 0.58,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 33.63,
+   "ap_unter_2500": 4.49,
+   "lp_ab_2500": 105.63,
+   "ap_ab_2500": 1.61,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 30.0,
+   "slp_arbeitspreis": 5.11,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
  "issues": [
   {
    "severity": "hint",
@@ -315,16 +376,16 @@
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
    "page": null
   },
   {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
+   "severity": "hint",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "page": 1
   }
  ],
  "prices": [],

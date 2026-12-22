@@ -17,15 +17,15 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
    "voltage": "MS",
    "lp_unter_2500": 15.48,
    "ap_unter_2500": 4.49,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_ab_2500": 98.28,
+   "ap_ab_2500": 1.18,
    "lp_monat": 16.38,
    "ap_monat": 1.18,
    "slp_grundpreis": null,
@@ -46,8 +46,8 @@
    "voltage": "MS_NS",
    "lp_unter_2500": 16.04,
    "ap_unter_2500": 5.19,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_ab_2500": 112.48,
+   "ap_ab_2500": 1.33,
    "lp_monat": 18.75,
    "ap_monat": 1.33,
    "slp_grundpreis": null,
@@ -68,8 +68,8 @@
    "voltage": "NS",
    "lp_unter_2500": 19.41,
    "ap_unter_2500": 5.45,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_ab_2500": 106.51,
+   "ap_ab_2500": 1.94,
    "lp_monat": 17.75,
    "ap_monat": 1.94,
    "slp_grundpreis": 75.0,
@@ -89,98 +89,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_ab_2500: widersprüchliche Werte 58.3, 98.28",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_ab_2500: widersprüchliche Werte 58.3, 98.28",
-   "page": 7
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_ab_2500: widersprüchliche Werte 0.08, 1.18",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_ab_2500: widersprüchliche Werte 0.08, 1.18",
-   "page": 7
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_ab_2500: widersprüchliche Werte 31.88, 112.48",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_ab_2500: widersprüchliche Werte 31.88, 112.48",
-   "page": 7
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS ap_ab_2500: widersprüchliche Werte 0.82, 1.33",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS ap_ab_2500: widersprüchliche Werte 0.82, 1.33",
-   "page": 7
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_ab_2500: widersprüchliche Werte 43.22, 106.51",
-   "page": 7
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_ab_2500: widersprüchliche Werte 43.22, 106.51",
-   "page": 17
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 0.83, 1.94",
-   "page": 7
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 0.83, 1.94",
-   "page": 17
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS_NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

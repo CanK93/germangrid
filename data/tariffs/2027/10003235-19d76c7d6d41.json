@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -82,21 +82,21 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "transition_2500",
-   "message": "MS: bei 2.500 h 41.73 statt 151.68 EUR/kW",
+   "message": "MS: bei 2.500 h 41.73 statt 151.68 EUR/kW (mit dem Original verglichen)",
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "transition_2500",
-   "message": "NS: bei 2.500 h 167.79 statt 179.77 EUR/kW",
+   "message": "NS: bei 2.500 h 167.79 statt 179.77 EUR/kW (mit dem Original verglichen)",
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module2",
-   "message": "NS: Modul 2 3.14 ist nicht 40 % von 6.06",
+   "message": "NS: Modul 2 3.14 ist nicht 40 % von 6.06 (mit dem Original verglichen)",
    "page": 1
   },
   {

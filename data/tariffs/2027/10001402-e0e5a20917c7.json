@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -69,12 +69,12 @@
    "lp_monat": 23.85,
    "ap_monat": 6.05,
    "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_arbeitspreis": 12.61,
    "modul1_reduzierung": 161.8,
    "modul2_arbeitspreis": 5.04,
-   "modul3_standard": null,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
+   "modul3_standard": 12.61,
+   "modul3_hoch": 23.77,
+   "modul3_niedrig": 4.41,
    "pages": [
     1
    ]
@@ -82,19 +82,13 @@
  ],
  "issues": [
   {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 4.41, 12.61, 23.77",
-   "page": 1
-  },
-  {
-   "severity": "error",
+   "severity": "hint",
    "code": "transition_2500",
-   "message": "MS_NS: bei 2.500 h 401.74 statt 398.49 EUR/kW",
+   "message": "MS_NS: bei 2.500 h 401.74 statt 398.49 EUR/kW (mit dem Original verglichen)",
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "slp_incomplete",
    "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 1

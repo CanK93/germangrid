@@ -18,7 +18,7 @@ import httpx
 from .data import now
 from .providers import ProviderError, QuotaExhausted
 from .validation import same_operator
-from .webpage import decode, to_pdf
+from .webpage import decode, excel_to_pdf, to_pdf
 
 AGENT = "GermanGrid/2.0 (+https://github.com/CanK93/germangrid)"
 LIMIT = 40 * 1024 * 1024
@@ -83,7 +83,11 @@ def acquire_one(data, http, source, known):
     row = base | {"state": r.state, "http_status": r.status, "detail": r.detail}
     if r.state == "ok":
         try:
-            body = to_pdf(decode(r.body), base["year"]) if source.get("origin") == "webpage" else r.body
+            body = r.body
+            if source.get("origin") == "webpage":
+                body = to_pdf(decode(body), base["year"])
+            elif source.get("origin") == "manual" and ".xlsx" in source["url"].casefold() and body.startswith(b"PK"):
+                body = excel_to_pdf(body)
             sha, pages = data.store_document(body)
         except ValueError as exc:
             return row | {"state": "not_pdf", "detail": str(exc)}
@@ -221,12 +225,12 @@ def score(url, text, year, page=""):
     s = re.sub(r"[\W_]+", " ", unquote(f"{parts.path} {parts.query} {text}")).casefold()
     name = re.sub(r"[\W_]+", " ", unquote(f"{url.rsplit('/', 1)[-1]} {text}")).casefold()
     if str(year) not in s or re.search(r"fikti|ohne (bundes)?zuschuss|hochlast|hlf|hlzf|konzession|"
-                                       r"messstellen|schattenpreis|abnahmef|stra(ß|ss)enbeleucht|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
+                                       r"messstellen|schattenpreis|zuschuss zu den|transparenzpreis|abnahmef|stra(ß|ss)enbeleucht|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
         return 0
     if re.search(r"\.(xlsx?|zip)$", parts.path.casefold()):
         return 0
     s = re.sub(r"\bpb\b", "preisblatt", s)
-    if re.search(r"\bgas|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
+    if re.search(r"\bgas|gas\b|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
         return 0
     points = 4 * bool(re.search(r"netz ?(zugangs)?entgelt|netznutzung|\bv?nne\b|\bnenu\b", s)) + 3 * ("preisbl" in s) + 2 * ("strom" in s)
     if "preisbl" in s and re.search(r"strom.{0,2}netz|netz(betreiber)?.{0,2}strom|netz.?(entgel[dt]|nutzung|zugang)", unquote(page).casefold()):

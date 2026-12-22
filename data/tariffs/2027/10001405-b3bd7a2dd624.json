@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -89,15 +89,15 @@
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "windows_missing",
-   "message": "Modul 3: keine Uhrzeiten zum Hochtarif erkannt",
+   "message": "Modul 3: keine Uhrzeiten zum Hochtarif erkannt (mit dem Original verglichen)",
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "windows_missing",
-   "message": "Modul 3: keine Uhrzeiten zum Niedertarif erkannt",
+   "message": "Modul 3: keine Uhrzeiten zum Niedertarif erkannt (mit dem Original verglichen)",
    "page": 2
   }
  ],
@@ -960,7 +960,32 @@
  ],
  "values_on_pages": 42,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "17:00",
+   "end": "22:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "10:00",
+   "end": "14:00"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 2,

@@ -379,25 +379,57 @@ class ProviderTest(unittest.TestCase):
                     walk(v)
         walk(all_required(ChunkResult.model_json_schema()))
 
+    def test_webpage_as_pdf(self):
+        from germangrid.pages import read_pages
+        from germangrid.webpage import decode, to_pdf
+        html = """<nav>Menü</nav><h2>Preisblatt gültig ab 1. Januar 2027</h2><table><tr><td><p>Niederspannung</p></td><td>4,12 €/kW</td></tr></table>
+                  <h2>Preisblatt gültig ab 1. Januar 2026</h2><table><tr><td>Niederspannung</td><td>9,99 €/kW</td></tr></table>"""
+        pdf = to_pdf(html, 2027)
+        assert pdf == to_pdf(html, 2027)
+        page = read_pages(pdf)[0]
+        assert page.values == ["4,12"] and "Niederspannung | 4,12 €/kW" in " ".join(page.text.split()) and "Menü" not in page.text
+        assert read_pages(to_pdf(html, 2026))[0].values == ["9,99"]
+        assert decode("gültig".encode("cp1252")) == decode("gültig".encode()) == "gültig"
+
+    def test_acronym_in_address_identifies_operator(self):
+        from germangrid.validation import same_operator
+        assert same_operator("EVB Netze GmbH Eisenach", "EVB Netze GmbH", "", "https://www.evb-netze.de/x.pdf")
+        assert not same_operator("EVB Netze GmbH Eisenach", "EVB Netze GmbH", "", "https://www.example.de/x.pdf")
+
+    def test_excel_sheet_as_pdf(self):
+        import io
+        import openpyxl
+        from germangrid.pages import read_pages
+        from germangrid.webpage import excel_to_pdf
+        book = openpyxl.Workbook()
+        book.active.append(["Niederspannung", 12.5, 0.0375, 2027])
+        out = io.BytesIO()
+        book.save(out)
+        page = read_pages(excel_to_pdf(out.getvalue()))[0]
+        assert "Niederspannung | 12,50 | 0,0375 | 2027" in " ".join(page.text.split())
+
+    def test_review_corrects_values_and_survives_recheck(self):
+        from germangrid.core import FIELDS
+        from germangrid.data import CONFIRMED, REVIEWED, Data, write_csv
+        data = Data(tempfile.mkdtemp())
+        write_csv(data.root / "reviewed.csv", REVIEWED, [
+            {"operator_id": "1", "sha256": "abc", "cell": "NS.slp_arbeitspreis", "value": "8", "note": ""},
+            {"operator_id": "1", "sha256": "abc", "cell": "windows.high", "value": "1,4 17:00-22:00", "note": ""}])
+        ns = {"area": "", "voltage": "NS", **dict.fromkeys(FIELDS), "pages": [2], "lp_unter_2500": 10.0, "ap_unter_2500": 5.0,
+              "lp_ab_2500": 100.0, "ap_ab_2500": 1.0, "slp_grundpreis": 50.0}
+        issue = {"severity": "error", "code": "ambiguous", "message": "NS slp_arbeitspreis: widersprüchliche Werte", "page": 2}
+        record = {"operator_id": "1", "document": {"sha256": "abcdef"}, "core": [ns], "issues": [issue], "status": "review_required"}
+        new = data.review(record)
+        assert new["core"][0]["slp_arbeitspreis"] == 8 and new["status"] == "auto_checked"
+        assert [i["code"] for i in new["issues"] if i["message"].endswith(CONFIRMED)] == ["transition_2500"]
+        assert new["windows"][0]["quarters"] == [1, 4]
+        assert data.review(new) == new
+        assert data.review(record | {"operator_id": "2"})["status"] == "review_required"
+        wrong = record | {"issues": [issue | {"code": "wrong_operator"}]}
+        assert data.review(wrong)["status"] == "review_required"  # Werte bestätigt, Name nicht
+        write_csv(data.root / "reviewed.csv", REVIEWED, [{"operator_id": "1", "sha256": "abc", "cell": "operator", "value": "", "note": "umbenannt"}])
+        assert data.review(wrong)["status"] == "auto_checked"
+
 
 if __name__ == "__main__":
     unittest.main()
-
-
-def test_webpage_as_pdf():
-    from germangrid.pages import read_pages
-    from germangrid.webpage import decode, to_pdf
-    html = """<nav>Menü</nav><h2>Preisblatt gültig ab 1. Januar 2027</h2><table><tr><td><p>Niederspannung</p></td><td>4,12 €/kW</td></tr></table>
-              <h2>Preisblatt gültig ab 1. Januar 2026</h2><table><tr><td>Niederspannung</td><td>9,99 €/kW</td></tr></table>"""
-    pdf = to_pdf(html, 2027)
-    assert pdf == to_pdf(html, 2027)
-    page = read_pages(pdf)[0]
-    assert page.values == ["4,12"] and "Niederspannung | 4,12 €/kW" in " ".join(page.text.split()) and "Menü" not in page.text
-    assert read_pages(to_pdf(html, 2026))[0].values == ["9,99"]
-    assert decode("gültig".encode("cp1252")) == decode("gültig".encode()) == "gültig"
-
-
-def test_acronym_in_address_identifies_operator():
-    from germangrid.validation import same_operator
-    assert same_operator("EVB Netze GmbH Eisenach", "EVB Netze GmbH", "", "https://www.evb-netze.de/x.pdf")
-    assert not same_operator("EVB Netze GmbH Eisenach", "EVB Netze GmbH", "", "https://www.example.de/x.pdf")

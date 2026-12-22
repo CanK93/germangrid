@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -70,8 +70,8 @@
    "ap_ab_2500": 1.4,
    "lp_monat": 21.46,
    "ap_monat": 1.4,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_grundpreis": 87.6,
+   "slp_arbeitspreis": 5.87,
    "modul1_reduzierung": 111.25,
    "modul2_arbeitspreis": 2.35,
    "modul3_standard": 5.87,
@@ -117,12 +117,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 0,00 (Genannte Mindestgrenze des Netzentgelts, kein Tabellenpreis.)",
    "page": 12
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 3
   }
  ],
  "prices": [

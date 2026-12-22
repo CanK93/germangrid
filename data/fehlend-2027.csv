@@ -16,8 +16,6 @@ operator_id,operator,reason,page
 10000734,Stadtwerke Deidesheim,Link existiert nicht mehr,https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/
 10011648,CPM Netz GmbH,"PDF vorhanden, aber nicht verwertbar",https://cpm-netz.evonik.de/de/stromnetz-veroeffentlichungspflichten
 10001623,EG Oesterweg e.G.,"PDF vorhanden, aber nicht verwertbar",https://www.netz.plus/strom
-10001851,EVB Netze GmbH Eisenach,"PDF vorhanden, aber nicht verwertbar",https://www.evb-netze.de/veroeffentlichungen/netzdaten
-10001505,Elektrizitätswerk Goldbach-Hösbach GmbH & Co. KG,"PDF vorhanden, aber nicht verwertbar",https://www.enwg-veroeffentlichungen.de/goldbach/Netze/Stromnetz/Netzzugang-Entgelte.html
 10001385,Raiffeisenbank Altmühl-Jura eG,"PDF vorhanden, aber nicht verwertbar",https://stromversorgung-greding.de/netz/netzentgelte/
 10001817,Rheinische NETZGesellschaft mbH,"PDF vorhanden, aber nicht verwertbar",https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/
 10000729,Stadtwerke Bad Saulgau,"PDF vorhanden, aber nicht verwertbar",https://www.thuega-netze.de/marktpartner/
@@ -73,8 +71,12 @@ operator_id,operator,reason,page
 10001285,Stadtwerke Trier Versorgungs-GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.swt.de/
 10007066,swa Netze GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.swa-netze.de/sparten/strom/netzzugang-strom/
 10000546,Elektrizitäts-Werk Ottersberg,Seite nicht erreichbar: Link existiert nicht mehr,https://www.ewerk-ottersberg.de/
-10001915,N-ERGIE Netz GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.n-ergie-netz.de/n-ergie-netz/veroeffentlichungen/netzentgelte/%21ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_QIMPd29gg18_X1c3AzMTBxDDE3DHL3N3cz1C7IdFQGJhrpx/
+10001915,N-ERGIE Netz GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.n-ergie-netz.de/de/Unser-Netz/Strom/Netzentgelte
 10000052,EwR - Elektrizitätswerke Rohmund GmbH,kein Preisblatt gefunden,
 10000930,Stadtwerke Norderstedt,kein Preisblatt gefunden,
 10000192,Stadtwerke Roth,kein Preisblatt gefunden,
 10000096,Stadtwerke Sulzbach Saar GmbH,kein Preisblatt gefunden,
+10001650,EVU Späth e.K.,noch nicht gesucht,https://evu-spaeth.de/
+10001223,Elektrizitätsgenossenschaft Tacherting-Feichten eG,noch nicht gesucht,https://www.egtf.de/downloads/strom-netz.html
+10001294,NRM Netzdienste Rhein-Main GmbH,noch nicht gesucht,https://www.nrm-netzdienste.de/de/netzzugang/netzzugang-strom
+10001419,Stadtwerke Wittenberge GmbH,noch nicht gesucht,https://stadtwerke-wittenberge.de/netzbetrieb/marktkommunikation/

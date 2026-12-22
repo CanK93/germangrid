@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -112,7 +112,7 @@
    "ap_ab_2500": 3.48,
    "lp_monat": 23.51,
    "ap_monat": 3.48,
-   "slp_grundpreis": null,
+   "slp_grundpreis": 88.0,
    "slp_arbeitspreis": 6.83,
    "modul1_reduzierung": 118.45,
    "modul2_arbeitspreis": 2.73,
@@ -132,18 +132,6 @@
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
    "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_grundpreis: widersprüchliche Werte 88.0, 94.12, 106.36, 155.32",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 1
   }
  ],
  "prices": [

@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -63,6 +63,26 @@
   },
   {
    "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 3.56,
+   "ap_unter_2500": 4.95,
+   "lp_ab_2500": 107.12,
+   "ap_ab_2500": 0.81,
+   "lp_monat": 17.85,
+   "ap_monat": 0.81,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
    "voltage": "NS",
    "lp_unter_2500": 7.24,
    "ap_unter_2500": 6.75,
@@ -84,44 +104,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "4,95 ct/kWh (Umspannung, Arbeitspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "3,56 €/kW a (Umspannung, Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "0,81 ct/kWh (Umspannung, Arbeitspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "107,12 €/kW a (Umspannung, Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "0,81 ct/kWh (Umspannung, Arbeitspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "17,85 €/(kW Monat) (Umspannung, Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 2
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

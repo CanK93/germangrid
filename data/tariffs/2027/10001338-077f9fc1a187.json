@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -81,44 +81,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "31,10 €/kW/Monat (Elektro-Speicherheizung, Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "1,08 ct/kWh (Elektro-Speicherheizung, Arbeitspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "28,95 €/kW/Monat (Elektro-Wärmepumpe, Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "2,13 ct/kWh (Elektro-Wärmepumpe, Arbeitspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "25,78 €/kW/Monat (Elektro-Mobilität, Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "3,00 ct/kWh (Elektro-Mobilität, Arbeitspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 4
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 2,

@@ -83,12 +83,6 @@
  "issues": [
   {
    "severity": "error",
-   "code": "wrong_operator",
-   "message": "Dokument nennt 'EVB Netze GmbH' statt 'EVB Netze GmbH Eisenach'",
-   "page": null
-  },
-  {
-   "severity": "error",
    "code": "slp_incomplete",
    "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 1

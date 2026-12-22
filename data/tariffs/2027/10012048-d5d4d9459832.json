@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -65,7 +65,7 @@
    "lp_unter_2500": 51.67,
    "ap_unter_2500": 13.25,
    "lp_ab_2500": 329.39,
-   "ap_ab_2500": null,
+   "ap_ab_2500": 2.14,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": 40.0,
@@ -81,20 +81,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 2.14, 10.07",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

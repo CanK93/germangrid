@@ -1,10 +1,12 @@
-"""Betreiber, die Netzentgelte nur als Webseite veröffentlichen: Text und Tabellen als PDF ablegen.
+"""Betreiber, die Netzentgelte nur als Webseite oder Excel-Datei veröffentlichen: Text und Tabellen als PDF ablegen.
 
 Gleicher Inhalt ergibt dasselbe PDF, damit unveränderte Seiten nicht täglich neu ausgewertet werden.
 """
+import io
 import re
 from html.parser import HTMLParser
 
+import openpyxl
 import pymupdf
 
 SKIP = {"script", "style", "nav", "header", "footer", "noscript", "template", "svg", "select", "button"}
@@ -73,9 +75,37 @@ def decode(body):
         return body.decode("cp1252", "replace")
 
 
+def lines_of_excel(body):
+    """Zahlen so, wie Excel sie anzeigt: deutsches Komma, zwei bis vier Nachkommastellen."""
+    def text(cell):
+        if isinstance(cell.value, float) or (isinstance(cell.value, int) and "0.0" in cell.number_format):
+            shown = f"{cell.value:.4f}"
+            return (shown[:-2] if shown.endswith("00") else shown).replace(".", ",")
+        return "" if cell.value is None else " ".join(str(cell.value).split())
+
+    book = openpyxl.load_workbook(io.BytesIO(body), data_only=True)
+    out = []
+    for sheet in book.worksheets:
+        if sheet.sheet_state == "visible":
+            out.append(sheet.title)
+            for row in sheet.iter_rows():
+                cells = [t for c in row if (t := text(c))]
+                if cells:
+                    out.append(" | ".join(cells))
+    return out
+
+
 def to_pdf(html, year):
+    return write(of_year(lines_of(html), year))
+
+
+def excel_to_pdf(body):
+    return write(lines_of_excel(body))
+
+
+def write(lines):
     font, out, y, writer = pymupdf.Font("helv"), pymupdf.open(), HEIGHT, None
-    for line in of_year(lines_of(html), year):
+    for line in lines:
         rows, row = [], ""
         for word in line.split(" "):
             if row and font.text_length(f"{row} {word}", SIZE) > WIDTH - 2 * MARGIN:
@@ -92,7 +122,7 @@ def to_pdf(html, year):
                 writer, y = pymupdf.TextWriter(page.rect), MARGIN + SIZE
             writer.append((MARGIN, y), text, font=font, fontsize=SIZE)
     if not writer:
-        raise ValueError("Webseite ohne Text")
+        raise ValueError("ohne Text")
     writer.write_text(out[-1])
     out.set_metadata({})
     return out.tobytes(garbage=3, deflate=True, no_new_id=True)

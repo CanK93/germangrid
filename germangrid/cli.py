@@ -227,6 +227,7 @@ def main(argv=None):
         changed = Counter()
         for old in list(data.tariffs(a.year)):
             new = recheck(old)
+            new = data.review(new)
             if new != old:
                 data.save_tariff(new)
                 changed[f"{old['status']} -> {new['status']}"] += 1

@@ -17,15 +17,35 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
    "voltage": "HS_MS",
    "lp_unter_2500": 12.76,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "ap_unter_2500": 5.23,
+   "lp_ab_2500": 137.1,
+   "ap_ab_2500": 0.26,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 16.49,
+   "ap_unter_2500": 6.58,
+   "lp_ab_2500": 170.94,
+   "ap_ab_2500": 0.4,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": null,
@@ -43,9 +63,9 @@
    "area": "",
    "voltage": "MS_NS",
    "lp_unter_2500": 20.51,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "ap_unter_2500": 7.15,
+   "lp_ab_2500": 176.54,
+   "ap_ab_2500": 0.91,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": null,
@@ -62,19 +82,19 @@
   {
    "area": "",
    "voltage": "NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 25.54,
+   "ap_unter_2500": 7.84,
+   "lp_ab_2500": 182.64,
+   "ap_ab_2500": 1.56,
    "lp_monat": null,
    "ap_monat": null,
-   "slp_grundpreis": null,
+   "slp_grundpreis": 65.0,
    "slp_arbeitspreis": 7.43,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 122.95,
    "modul2_arbeitspreis": 2.97,
    "modul3_standard": 7.43,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
+   "modul3_hoch": 9.96,
+   "modul3_niedrig": 1.03,
    "pages": [
     1,
     3
@@ -263,9 +283,9 @@
    "page": 3
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "missing_values",
-   "message": "1 Zahlen nicht erfasst: 009,96",
+   "message": "1 Zahlen nicht erfasst: 009,96 (mit dem Original verglichen)",
    "page": 3
   },
   {
@@ -273,30 +293,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 2,95 (Diese Zahl ist auf der Seite nicht gedruckt; der Modul-2-Arb)",
    "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "HS_MS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS_NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
   }
  ],
  "prices": [
@@ -691,7 +687,44 @@
  ],
  "values_on_pages": 19,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "06:00",
+   "end": "10:00"
+  },
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "17:00",
+   "end": "24:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:00"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 3,

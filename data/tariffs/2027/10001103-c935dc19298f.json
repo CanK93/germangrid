@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -113,9 +113,9 @@
    "page": 3
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "rlm_incomplete",
-   "message": "HS_MS: Leistungs- oder Arbeitspreis fehlt",
+   "message": "HS_MS: Leistungs- oder Arbeitspreis fehlt (mit dem Original verglichen)",
    "page": 1
   }
  ],

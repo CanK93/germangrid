@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -88,9 +88,9 @@
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "implausible",
-   "message": "NS lp_ab_2500: 481.82 liegt außerhalb des üblichen Bereichs 0 bis 450",
+   "message": "NS lp_ab_2500: 481.82 liegt außerhalb des üblichen Bereichs 0 bis 450 (mit dem Original verglichen)",
    "page": 1
   }
  ],

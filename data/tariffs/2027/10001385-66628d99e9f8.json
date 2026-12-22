@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -82,9 +82,9 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "wrong_operator",
-   "message": "Dokument nennt 'Stromversorgung Greding' statt 'Raiffeisenbank Altmühl-Jura eG'",
+   "message": "Dokument nennt 'Stromversorgung Greding' statt 'Raiffeisenbank Altmühl-Jura eG' (mit dem Original verglichen)",
    "page": null
   }
  ],

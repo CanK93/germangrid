@@ -17,48 +17,8 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
-  {
-   "area": "",
-   "voltage": "HS",
-   "lp_unter_2500": 0.0,
-   "ap_unter_2500": 0.0,
-   "lp_ab_2500": 0.0,
-   "ap_ab_2500": 0.0,
-   "lp_monat": 0.0,
-   "ap_monat": 0.0,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
-   "modul1_reduzierung": null,
-   "modul2_arbeitspreis": null,
-   "modul3_standard": null,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
-   "pages": [
-    3
-   ]
-  },
-  {
-   "area": "",
-   "voltage": "HS_MS",
-   "lp_unter_2500": 0.0,
-   "ap_unter_2500": 0.0,
-   "lp_ab_2500": 0.0,
-   "ap_ab_2500": 0.0,
-   "lp_monat": 0.0,
-   "ap_monat": 0.0,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
-   "modul1_reduzierung": null,
-   "modul2_arbeitspreis": null,
-   "modul3_standard": null,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
-   "pages": [
-    3
-   ]
-  },
   {
    "area": "",
    "voltage": "MS",
@@ -84,7 +44,7 @@
    "voltage": "MS_NS",
    "lp_unter_2500": 36.21,
    "ap_unter_2500": 5.79,
-   "lp_ab_2500": null,
+   "lp_ab_2500": 132.88,
    "ap_ab_2500": 1.93,
    "lp_monat": 22.15,
    "ap_monat": 1.93,
@@ -123,9 +83,9 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
    "page": null
   },
   {
@@ -133,24 +93,6 @@
    "code": "windows_not_printed",
    "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
    "page": null
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_ab_2500: widersprüchliche Werte 132.86, 132.88",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_ab_2500: widersprüchliche Werte 132.86, 132.88",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS_NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 3
   }
  ],
  "prices": [

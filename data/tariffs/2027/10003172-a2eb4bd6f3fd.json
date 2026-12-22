@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -83,21 +83,21 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "monthly_capacity",
-   "message": "MS: Monatsleistungspreis passt nicht zum Jahrespreis",
+   "message": "MS: Monatsleistungspreis passt nicht zum Jahrespreis (mit dem Original verglichen)",
    "page": 3
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "monthly_capacity",
-   "message": "MS_NS: Monatsleistungspreis passt nicht zum Jahrespreis",
+   "message": "MS_NS: Monatsleistungspreis passt nicht zum Jahrespreis (mit dem Original verglichen)",
    "page": 3
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "monthly_capacity",
-   "message": "NS: Monatsleistungspreis passt nicht zum Jahrespreis",
+   "message": "NS: Monatsleistungspreis passt nicht zum Jahrespreis (mit dem Original verglichen)",
    "page": 2
   },
   {

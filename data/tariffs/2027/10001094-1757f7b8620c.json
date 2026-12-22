@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -94,9 +94,9 @@
    "page": null
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module3_low",
-   "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 %",
+   "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 % (mit dem Original verglichen)",
    "page": 1
   }
  ],

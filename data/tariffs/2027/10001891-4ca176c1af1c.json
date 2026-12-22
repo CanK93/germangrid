@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -26,7 +26,7 @@
    "ap_unter_2500": 4.22,
    "lp_ab_2500": 110.19,
    "ap_ab_2500": 0.04,
-   "lp_monat": 220.38,
+   "lp_monat": 18.36,
    "ap_monat": 0.04,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -46,7 +46,7 @@
    "ap_unter_2500": 6.38,
    "lp_ab_2500": 163.92,
    "ap_ab_2500": 0.03,
-   "lp_monat": 327.84,
+   "lp_monat": 27.32,
    "ap_monat": 0.03,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -66,7 +66,7 @@
    "ap_unter_2500": 7.61,
    "lp_ab_2500": 152.2,
    "ap_ab_2500": 1.67,
-   "lp_monat": 304.4,
+   "lp_monat": 25.37,
    "ap_monat": 1.67,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -86,7 +86,7 @@
    "ap_unter_2500": 8.15,
    "lp_ab_2500": 166.4,
    "ap_ab_2500": 1.63,
-   "lp_monat": 332.8,
+   "lp_monat": 27.73,
    "ap_monat": 1.63,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -106,7 +106,7 @@
    "ap_unter_2500": 8.28,
    "lp_ab_2500": 108.24,
    "ap_ab_2500": 4.1,
-   "lp_monat": 216.48,
+   "lp_monat": 18.04,
    "ap_monat": 4.1,
    "slp_grundpreis": 100.0,
    "slp_arbeitspreis": 4.38,
@@ -127,66 +127,6 @@
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
    "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "HS lp_monat: 220.38 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "HS_MS lp_monat: 327.84 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "MS lp_monat: 304.4 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "MS_NS lp_monat: 332.8 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "implausible",
-   "message": "NS lp_monat: 216.48 liegt außerhalb des üblichen Bereichs 0 bis 90",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "HS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "HS_MS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "MS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "MS_NS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "monthly_capacity",
-   "message": "NS: Monatsleistungspreis passt nicht zum Jahrespreis",
-   "page": 1
   }
  ],
  "prices": [

@@ -17,8 +17,69 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
- "core": [],
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 17.33,
+   "ap_unter_2500": 5.38,
+   "lp_ab_2500": 143.4,
+   "ap_ab_2500": 0.34,
+   "lp_monat": 23.9,
+   "ap_monat": 0.34,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 18.36,
+   "ap_unter_2500": 5.88,
+   "lp_ab_2500": 149.77,
+   "ap_ab_2500": 0.62,
+   "lp_monat": 24.96,
+   "ap_monat": 0.62,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 18.78,
+   "ap_unter_2500": 6.36,
+   "lp_ab_2500": 155.15,
+   "ap_ab_2500": 0.91,
+   "lp_monat": 25.86,
+   "ap_monat": 0.91,
+   "slp_grundpreis": 70.0,
+   "slp_arbeitspreis": 5.64,
+   "modul1_reduzierung": 109.53,
+   "modul2_arbeitspreis": 2.25,
+   "modul3_standard": 5.64,
+   "modul3_hoch": 9.02,
+   "modul3_niedrig": 1.83,
+   "pages": [
+    1
+   ]
+  }
+ ],
  "issues": [
   {
    "severity": "hint",
@@ -339,15 +400,9 @@
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
-   "page": null
-  },
-  {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
    "page": null
   }
  ],
@@ -358,7 +413,38 @@
  "not_prices": [],
  "values_on_pages": 0,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "07:00",
+   "end": "09:00"
+  },
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "22:00",
+   "end": "06:00"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 2,

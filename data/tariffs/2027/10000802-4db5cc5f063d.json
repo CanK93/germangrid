@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -89,15 +89,15 @@
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module1",
-   "message": "NS: Modul 1 117.4 passt nicht zum Arbeitspreis 6.37",
+   "message": "NS: Modul 1 117.4 passt nicht zum Arbeitspreis 6.37 (mit dem Original verglichen)",
    "page": 2
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module2",
-   "message": "NS: Modul 2 2.68 ist nicht 40 % von 6.37",
+   "message": "NS: Modul 2 2.68 ist nicht 40 % von 6.37 (mit dem Original verglichen)",
    "page": 2
   }
  ],

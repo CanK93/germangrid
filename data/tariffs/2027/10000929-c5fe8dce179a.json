@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -85,9 +85,9 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "transition_2500",
-   "message": "NS: bei 2.500 h 223.86 statt 210.89 EUR/kW",
+   "message": "NS: bei 2.500 h 223.86 statt 210.89 EUR/kW (mit dem Original verglichen)",
    "page": 1
   }
  ],

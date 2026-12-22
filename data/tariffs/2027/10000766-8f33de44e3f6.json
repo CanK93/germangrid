@@ -17,28 +17,8 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
-  {
-   "area": "",
-   "voltage": "HS_MS",
-   "lp_unter_2500": 20.25,
-   "ap_unter_2500": 5.71,
-   "lp_ab_2500": 147.33,
-   "ap_ab_2500": 0.63,
-   "lp_monat": null,
-   "ap_monat": null,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
-   "modul1_reduzierung": null,
-   "modul2_arbeitspreis": null,
-   "modul3_standard": null,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
-   "pages": [
-    1
-   ]
-  },
   {
    "area": "",
    "voltage": "MS",
@@ -63,10 +43,10 @@
   {
    "area": "",
    "voltage": "MS_NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 20.25,
+   "ap_unter_2500": 5.71,
+   "lp_ab_2500": 147.33,
+   "ap_ab_2500": 0.63,
    "lp_monat": 24.56,
    "ap_monat": 0.63,
    "slp_grundpreis": null,
@@ -104,14 +84,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "level_mismatch",
-   "message": "MS_NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
-   "page": 2
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

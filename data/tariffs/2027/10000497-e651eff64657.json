@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -85,9 +85,9 @@
  ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "module2",
-   "message": "NS: Modul 2 2.58 ist nicht 40 % von 6.65",
+   "message": "NS: Modul 2 2.58 ist nicht 40 % von 6.65 (mit dem Original verglichen)",
    "page": 3
   },
   {

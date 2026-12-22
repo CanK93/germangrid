@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -114,9 +114,9 @@
    "page": 6
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "missing_values",
-   "message": "1 Zahlen nicht erfasst: 316,079",
+   "message": "1 Zahlen nicht erfasst: 316,079 (mit dem Original verglichen)",
    "page": 5
   },
   {
@@ -126,9 +126,9 @@
    "page": 1
   },
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "transition_2500",
-   "message": "MS: bei 2.500 h 165.57 statt 176.47 EUR/kW",
+   "message": "MS: bei 2.500 h 165.57 statt 176.47 EUR/kW (mit dem Original verglichen)",
    "page": 1
   }
  ],

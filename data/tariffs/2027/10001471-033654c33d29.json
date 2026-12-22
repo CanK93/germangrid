@@ -17,15 +17,15 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
    "voltage": "MS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 14.35,
+   "ap_unter_2500": 5.0,
+   "lp_ab_2500": 131.42,
+   "ap_ab_2500": 0.32,
    "lp_monat": 21.9,
    "ap_monat": 0.32,
    "slp_grundpreis": null,
@@ -88,62 +88,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_unter_2500: widersprüchliche Werte 12.91, 14.35",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_unter_2500: widersprüchliche Werte 12.91, 14.35",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_unter_2500: widersprüchliche Werte 4.5, 5.0",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_unter_2500: widersprüchliche Werte 4.5, 5.0",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_ab_2500: widersprüchliche Werte 118.27, 131.42",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_ab_2500: widersprüchliche Werte 118.27, 131.42",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_ab_2500: widersprüchliche Werte 0.29, 0.32",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_ab_2500: widersprüchliche Werte 0.29, 0.32",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "level_mismatch",
-   "message": "MS: Monatspreise, aber keine Jahrespreise für diese Ebene",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,
