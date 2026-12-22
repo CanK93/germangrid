@@ -253,7 +253,7 @@ class RuleTest(unittest.TestCase):
         self.assertEqual(locate(price), ("NS", "slp_arbeitspreis"))
 
     def test_implausible_values_need_review(self):
-        rows = [r.model_copy(update={"value": "34,22"}) if r.value == "3,48" and r.category == "slp" else r for r in self.rows]
+        rows = [r.model_copy(update={"value": "34,22"}) if r.value == "3,48" and r.category == "slp" else r for r in ewe_rows()]
         self.assertIn("implausible", errors(extract(make_pdf(rows, 12), NAME, 2027, FakeModel(rows))))
 
     def test_numbers(self):
