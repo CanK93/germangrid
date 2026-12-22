@@ -84,6 +84,7 @@ operator_id,year,url,official_page,origin
 10000269,2027,https://www.e-werk-simbach.de/veroeffentlichungen,https://www.e-werk-simbach.de/veroeffentlichungen,search
 10000270,2027,https://www.swhdl.de/cdn/user_upload/preisblatt_2027_netznutzung_strom_final_2027.pdf,https://www.swhdl.de/netz/strom/netznutzung/,search
 10000272,2027,https://www.dvv-dessau.de/netze/,https://www.dvv-dessau.de/netze/,search
+10000272,2027,https://www.dvv-dessau.de/wp-content/uploads/2026/10/Preisblaetter-NNE-Strom-ab-01.01.2027-1.pdf,https://www.dvv-dessau.de/netze/,official_page
 10000275,2027,https://www.neustadtwerke.de/netzentgelte-strom.html,https://www.neustadtwerke.de/netzentgelte-strom.html,search
 10000279,2027,https://stadtwerke-luebz.de/netz/strom/,https://stadtwerke-luebz.de/netz/strom/,search
 10000279,2027,https://stadtwerke-luebz.de/wp-content/uploads/2026/10/Strom_Netzentgelte_vorlaeufig.pdf,https://stadtwerke-luebz.de/netz/strom/,official_page
@@ -110,6 +111,7 @@ operator_id,year,url,official_page,origin
 10000314,2027,https://www.zev-energie.de/download.php?download=vorlPreisblatt_SLP_Strom_27.pdf,https://www.zev-energie.de/netzentgelte-strom.php,search
 10000316,2027,https://www.bhag.de/stromnetz/,https://www.bhag.de/stromnetz/,search
 10000319,2027,https://www.stadtwerke-lemgo.de/privatkundenbereich/netze/netzzugang-strom,https://www.stadtwerke-lemgo.de/privatkundenbereich/netze/netzzugang-strom,search
+10000319,2027,https://www.stadtwerke-lemgo.de/fileadmin/user_upload/08_Netze/Docs/Netzzugang_Strom/SW_LE_Preisblatt_NN_Strom_2027.pdf,https://www.stadtwerke-lemgo.de/privatkundenbereich/netze/netzzugang-strom,official_page
 10000321,2027,https://sw-meerane.de/_Resources/Persistent/d/0/d/6/d0d6ce5a121c6db4f598911d3ba4df90ea86c11a/20261214_STROM_01_Netznutzungsentgelte_2027_SWM.pdf,https://sw-meerane.de/netze/stromnetz/netzentgelte-strom.html,search
 10000324,2027,https://www.eg-karlstein.de/wp-content/uploads/2026/10/Netzentgelte-2027-vorlaeufig.pdf,https://www.eg-karlstein.de/index.php/netzentgelte/,search
 10000326,2027,https://www.stadtwerke-luenen.de/fileadmin/dokumente/strom/SWL_Netznutzung_Strom_Preisblatt_2027_vorl%C3%A4ufig.pdf,https://www.stadtwerke-luenen.de/netze/netznutzung,search
@@ -117,6 +119,7 @@ operator_id,year,url,official_page,origin
 10000330,2027,https://www.stadtwerke-buchen.de/netze/strom,https://www.stadtwerke-buchen.de/netze/strom,search
 10000332,2027,https://www.stadtwerke-olbernhau.de/sites/default/files/downloads/2026-10/Preisblatt_NNE_Strom-SWO_vorl%C3%A4ufig_g%C3%BCltig_010127.pdf,https://www.stadtwerke-olbernhau.de/netzzugang,search
 10000341,2027,https://netze.stadtwerke-passau.de/strom/netzzugang,https://netze.stadtwerke-passau.de/strom/netzzugang,search
+10000341,2027,https://netze.stadtwerke-passau.de/files/dateien/netze/daten/strom/Netzzugang/Netzentgelte/2027/Preisblatt Netznutzung SWP Strom endgültig 01.01.2027 Stand 17.12.2026.pdf,https://netze.stadtwerke-passau.de/strom/netzzugang,official_page
 10000344,2027,https://www.stadtwerke-schwarzenberg.de/alle-kategorien/send/2-unkategorisiert/195-vorlaeufigen-netzentgelte-gueltig-ab-01-01-2027-strom.html,https://www.stadtwerke-schwarzenberg.de/netze/strom/netzzugang/netzentgelte.html,search
 10000346,2027,https://stadtwerke-muehlacker.de/sw-wAssets/docs/download/01Strom/12Netznutzungsentgelte/01-a-Preisblatt-swm-nne-strom-2027.pdf,https://stadtwerke-muehlacker.de/sw/service/download.php,search
 10000349,2027,https://stadtwerke-hall.de/fileadmin/files/Downloads/Netzdaten_Strom/4_Netzentgelte/4Preisblatt_NNE_Strom_2027.pdf,https://stadtwerke-hall.de/tarife-angebote/service/downloadcenter/netze,search
@@ -138,6 +141,7 @@ operator_id,year,url,official_page,origin
 10000393,2027,https://stadtwerke.pappenheim.eu/stromnetz/netzentgelte,https://stadtwerke.pappenheim.eu/stromnetz/netzentgelte,search
 10000393,2027,https://stadtwerke.pappenheim.eu/fileadmin/redaktion/pdf/VNNE_SWP_FINAL_Preisblatt_2027_V1-1_Stand_2026-10-19_.pdf,https://stadtwerke.pappenheim.eu/stromnetz/netzentgelte,official_page
 10000398,2027,https://www.herzowerke.de/de/netz/stromnetz/,https://www.herzowerke.de/de/netz/stromnetz/,search
+10000398,2027,https://www.herzowerke.de/files/user_upload/herzowerke.de/Aktuell%20Bilder%20Bereichsmenue/Strom%20Dateien%20und%20Formulare/Strom_Netzentegelte_2027.pdf,https://www.herzowerke.de/de/netz/stromnetz/,official_page
 10000406,2027,https://www.stadtwerke-ebermannstadt.de/netz-strom/,https://www.stadtwerke-ebermannstadt.de/netz-strom/,search
 10000406,2027,https://www.stadtwerke-ebermannstadt.de/media/downloads/netze/strom/preisblatt-netznutzung-strom-2027.pdf,https://www.stadtwerke-ebermannstadt.de/netz-strom/,official_page
 10000407,2027,https://netze.mega-monheim.de/fileadmin/SW-MEGA/user_upload/Downloads/2027-12-16_Preisblatt_Strom_2027.pdf,https://netze.mega-monheim.de/mehr-wissen/downloads,search
@@ -158,6 +162,7 @@ operator_id,year,url,official_page,origin
 10000440,2027,https://www.dettelbach-stadtwerke.de/wp-content/uploads/2026/10/Vorlaeufige-Netzentgelte-Strom-2027.pdf,https://www.dettelbach-stadtwerke.de/stromversorgung/,search
 10000440,2027,https://www.dettelbach-stadtwerke.de/wp-content/uploads/2026/12/Netzentgelte-Strom-2027.pdf,https://www.dettelbach-stadtwerke.de/stromversorgung/,official_page
 10000441,2027,https://www.stadtwerke-neuffen-ag.de/netz/veroeffentlichungspflichten/stromnetz/netzzugang-entgelte/,https://www.stadtwerke-neuffen-ag.de/netz/veroeffentlichungspflichten/stromnetz/netzzugang-entgelte/,search
+10000441,2027,https://www.stadtwerke-neuffen-ag.de/fileadmin/images/web/netz/stromnetz/Netzzugang-Entgelte/Preisblatt_Strom_2027_SWN_vorl%C3%A4ufig.pdf,https://www.stadtwerke-neuffen-ag.de/netz/veroeffentlichungspflichten/stromnetz/netzzugang-entgelte/,official_page
 10000443,2027,https://stadtwerke-ochtrup.de/wp-content/uploads/2026/12/2026_12_16_SW-Ochtrup-Preisblatt-Strom-2027_final-003.pdf,https://stadtwerke-ochtrup.de/netze/strom/netzzugang-netzentgelte/,search
 10000446,2027,https://netze.stadtwerke-wilster.de/wp-content/uploads/2026/12/Stadtwerke-Wilster-finale-Netzentgelte-Strom-2027.pdf,https://netze.stadtwerke-wilster.de/netzentgelte-strom/,search
 10000448,2027,https://netze.stadtwerke-witten.de/media/documents/STWW_NS_vorl_Netzentgelte_Strom_2027.pdf,https://netze.stadtwerke-witten.de/unser-netz/netzentgelte-strom,search
