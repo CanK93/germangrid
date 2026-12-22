@@ -25,6 +25,10 @@ on:
       show:
         description: Nur Originaltexte dieser Betriebsnummern ins Log schreiben (Stichprobe)
         default: ''
+      refresh:
+        description: Bekannte Quellen zuerst auf Änderungen prüfen (dauert rund 10 Minuten, ohne KI)
+        type: boolean
+        default: true
       force:
         description: Schon ausgewertete Dokumente neu auswerten (nur mit Betriebsnummer)
         type: boolean
@@ -84,7 +88,7 @@ jobs:
         continue-on-error: true
         run: python -m germangrid register
       - name: Preisblätter beschaffen
-        if: inputs.show == '' || inputs.show == null
+        if: (inputs.show == '' || inputs.show == null) && (github.event_name != 'workflow_dispatch' || inputs.refresh)
         continue-on-error: true
         run: |
           for id in ${OPERATOR:-all}; do
