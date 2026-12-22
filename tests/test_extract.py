@@ -252,6 +252,10 @@ class RuleTest(unittest.TestCase):
         price = to_price(row(1, "8,70", "ct/kWh", "Arbeitspreis Nettopreis", "slp", "NS", en), 1, 2027)
         self.assertEqual(locate(price), ("NS", "slp_arbeitspreis"))
 
+    def test_implausible_values_need_review(self):
+        rows = [r.model_copy(update={"value": "34,22"}) if r.value == "3,48" and r.category == "slp" else r for r in self.rows]
+        self.assertIn("implausible", errors(extract(make_pdf(rows, 12), NAME, 2027, FakeModel(rows))))
+
     def test_numbers(self):
         for text, value in {"16,52": 16.52, "1.051,37": 1051.37, "− 93,33": -93.33, "4.075": 4075, "18": 18,
                             "0,02816438": 0.02816438, "16.52": 16.52, "93,33-": -93.33}.items():

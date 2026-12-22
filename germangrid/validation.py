@@ -49,6 +49,11 @@ def validate(info, core, pages, name, year):
     return issues + check_core(core)
 
 
+# Weiter Rahmen um alle bisher geprüften Betreiber: fängt Stromtarife, Bruttopreise und falsche Einheiten ab.
+PLAUSIBLE = {"lp_unter_2500": (0, 150), "ap_unter_2500": (0, 20), "lp_ab_2500": (0, 450), "ap_ab_2500": (0, 12), "lp_monat": (0, 90),
+             "ap_monat": (0, 12), "slp_grundpreis": (0, 250), "slp_arbeitspreis": (1.5, 18), "modul1_reduzierung": (70, 230)}
+
+
 def check_core(core):
     """Vollständigkeit und Rechenproben der Kerntabelle. Braucht kein PDF und keine KI."""
     issues = []
@@ -60,6 +65,11 @@ def check_core(core):
               ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"))]
     if not annual:
         add("error", "no_rlm", "Keine Jahresleistungspreise erkannt")
+    for r in core:
+        for field, (low, high) in PLAUSIBLE.items():
+            if r[field] is not None and not low <= r[field] <= high:
+                add("error", "implausible", f"{r['voltage']} {field}: {r[field]} liegt außerhalb des üblichen Bereichs {low} bis {high}",
+                    (r["pages"] or [None])[0])
     ratios = {}
     for r in core:
         where, page = f"{r['area']} {r['voltage']}".strip(), (r["pages"] or [None])[0]

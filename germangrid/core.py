@@ -12,7 +12,7 @@ UNITS = {"lp_unter_2500": "EUR/kW/year", "lp_ab_2500": "EUR/kW/year", "lp_monat"
          "slp_grundpreis": "EUR/year", "modul1_reduzierung": "EUR/year"}
 
 
-MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|(?<!ohne )(?:gemeinderabatt|kommunalrabatt|kommunaler?\s+rabatt)|abnahmestellen der gemeinde", re.I)
+MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|(?<!ohne )(?:gemeinderabatt|kommunalrabatt|kommunaler?\s+rabatt)|abnahmestellen der gemeinde|\(kommunal\)|\bkommunal(?:tarif|kunden)", re.I)
 
 
 # Eigene Preissysteme und Zuschläge neben der Haupttabelle, ohne Spannungsebene oder Benutzungsdauer.
@@ -31,7 +31,7 @@ def locate(p):
         field = f"{kind}_{'unter' if p.band == 'below_2500' else 'ab'}_2500"
     elif p.category == "rlm_monthly" and kind:
         field = f"{kind}_monat"
-    elif p.category == "slp" and p.customer == "general":
+    elif p.category == "slp" and p.customer == "general" and not re.search(r"erhöhung|mehrpreis", p.label, re.I):
         field = {"base_price": "slp_grundpreis", "energy_price": "slp_arbeitspreis"}.get(p.element)
         voltage = "NS"
     elif p.category == "section14a":

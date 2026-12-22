@@ -24,6 +24,8 @@ from .validation import FROM_DOCUMENT, check_core
 from .windows import as_text
 
 REGISTER_URL = "https://www.netzentgelttransparenz.de/990270"
+# Übertragungsnetzbetreiber stehen im Register, gehören aber nicht in eine Datenbank der Verteilnetze.
+TRANSMISSION = {"10000260", "10000450", "10000502", "10000772"}  # TenneT, 50Hertz, TransnetBW, Amprion
 OPERATORS = ["operator_id", "name", "network_no", "registry_year"]
 SOURCES = ["operator_id", "year", "url", "official_page", "origin"]
 ACQUISITION = ["operator_id", "year", "url", "state", "http_status", "sha256", "pages", "etag",
@@ -130,7 +132,7 @@ class Data:
             raise ValueError("Unbekanntes Registerformat")
         found = {str(r[1]): {"operator_id": str(r[1]), "name": " ".join(str(r[0]).split()),
                              "network_no": r[2], "registry_year": r[6]}
-                 for r in rows[4:] if isinstance(r[1], int) and isinstance(r[6], int)}
+                 for r in rows[4:] if isinstance(r[1], int) and isinstance(r[6], int) and str(r[1]) not in TRANSMISSION}
         if not found:
             raise ValueError("Register enthält keine Betreiber")
         merged = self.operators() | found

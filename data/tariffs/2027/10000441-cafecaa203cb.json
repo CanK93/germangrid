@@ -70,8 +70,8 @@
    "ap_ab_2500": 1.14,
    "lp_monat": 30.91,
    "ap_monat": 1.14,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_grundpreis": 42.0,
+   "slp_arbeitspreis": 9.74,
    "modul1_reduzierung": 105.1,
    "modul2_arbeitspreis": 3.9,
    "modul3_standard": 9.74,
@@ -87,20 +87,8 @@
  "issues": [
   {
    "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 8.77, 9.74",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_grundpreis: widersprüchliche Werte 37.8, 42.0",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "code": "module1",
+   "message": "NS: Modul 1 105.1 passt nicht zum Arbeitspreis 9.74",
    "page": 1
   }
  ],
