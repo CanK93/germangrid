@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import acquire as acq
 from .data import REGISTER_URL, Data, now, read_csv
-from .extract import VERSION, extract
+from .extract import VERSION, extract, recheck
 from .providers import OpenAI, ProviderError, QuotaExhausted, make_models
 from .windows import add_windows
 
@@ -164,6 +164,7 @@ def main(argv=None):
     c.add_argument("year", type=int)
     c.add_argument("url", help="PDF-Link; oder die Seite des Betreibers, dann sucht acquire dort selbst")
     c.add_argument("--official-page", default="", help="Seite, auf der der Link steht")
+    command("recheck", "gespeicherte Preise nach den aktuellen Regeln neu prüfen, ohne KI", "year")
     command("build", "CSV und SQLite aus den Daten erzeugen")
     c = command("status", "Stand als Markdown", "year")
     c.add_argument("--strict", action="store_true", help="Fehlercode bei falschen Referenzwerten")
@@ -208,6 +209,14 @@ def main(argv=None):
         print("importiert", sha[:12])
     elif a.cmd == "add-source":
         print("eingetragen" if data.add_source(a.operator_id, a.year, a.url, a.official_page or ("" if ".pdf" in a.url.casefold() else a.url)) else "schon vorhanden")
+    elif a.cmd == "recheck":
+        changed = Counter()
+        for old in list(data.tariffs(a.year)):
+            new = recheck(old)
+            if new != old:
+                data.save_tariff(new)
+                changed[f"{old['status']} -> {new['status']}"] += 1
+        print(dict(changed))
     elif a.cmd == "build":
         print(data.build())
     elif a.cmd == "status":

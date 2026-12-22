@@ -80,6 +80,22 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(model.prompts, [])  # Preise werden nicht erneut bezahlt
         self.assertEqual(next(self.data.tariffs(2027))["windows"], [])
 
+    def test_two_sheets_of_one_operator_are_joined(self):
+        """Ratingen, Marburg, Zwickau: Kunden mit und ohne Leistungsmessung in getrennten PDFs."""
+        slp = [r for r in self.rows if r.category in ("slp", "section14a")]
+        rlm = [r for r in self.rows if r.category in ("rlm_annual", "rlm_monthly") and r.page < 8]
+        for name, rows in (("slp", slp), ("rlm", rlm)):
+            url = f"https://ewe.example/{name}-2027.pdf"
+            self.data.add_source(EWE, 2027, url)
+            acq.acquire(self.data, 2027, http=http({url: httpx.Response(200, content=make_pdf(rows, 9))}), report=QUIET)
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(run_extract(self.data, 2027, FakeModel(rows)), {"review_required": 1})  # jedes für sich unvollständig
+        record, = self.data.current(2027)
+        low = next(r for r in record["core"] if r["voltage"] == "NS")
+        self.assertEqual((low["lp_ab_2500"], low["slp_arbeitspreis"], low["modul2_arbeitspreis"]), (70.72, 3.48, 1.39))
+        self.assertEqual(record["status"], "auto_checked")
+        self.assertEqual(len({p["sha256"] for p in record["prices"]}), 2)
+
     def test_not_modified(self):
         self.data.add_source(EWE, 2027, URL)
         c = http({URL: lambda r: httpx.Response(304) if r.headers.get("if-none-match") == '"a"'

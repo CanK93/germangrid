@@ -39,6 +39,7 @@ Seiten mit Auffälligkeiten liest ein stärkeres Modell noch einmal. Übernommen
 python -m pip install -e .
 python -m germangrid status --year 2027
 python -m germangrid serve            # API: http://127.0.0.1:8000/docs
+python -m germangrid recheck --year 2027   # nach Regeländerungen neu prüfen, ohne KI
 ```
 
 Mit Schlüssel (siehe `.env.example`) lassen sich alle Schritte auch lokal ausführen.

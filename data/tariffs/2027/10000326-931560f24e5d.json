@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -82,10 +82,10 @@
   {
    "area": "",
    "voltage": "NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 48.68,
+   "ap_unter_2500": 6.99,
+   "lp_ab_2500": 118.42,
+   "ap_ab_2500": 4.21,
    "lp_monat": 19.74,
    "ap_monat": 4.21,
    "slp_grundpreis": 80.0,
@@ -101,62 +101,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "0,62 Euro/kW/m (Umspannung HS/MS – Tagespreissystem 30T Leistung) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "0,04 Ct/kWh (Umspannung HS/MS – Tagespreissystem 30T Arbeit) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "0,78 Euro/kW/m (Mittelspannung – Tagespreissystem 30T Leistung) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "1,79 Ct/kWh (Mittelspannung – Tagespreissystem 30T Arbeit) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_unter_2500: widersprüchliche Werte 43.81, 48.68",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_unter_2500: widersprüchliche Werte 6.29, 6.99",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_ab_2500: widersprüchliche Werte 106.58, 118.42",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 3.79, 4.21",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "level_mismatch",
-   "message": "NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

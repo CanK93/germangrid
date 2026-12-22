@@ -1022,38 +1022,6 @@
  "not_prices": [],
  "values_on_pages": 44,
  "skipped_pages": [],
- "windows": [
-  {
-   "page": 2,
-   "level": "high",
-   "quarters": [
-    1,
-    4
-   ],
-   "start": "14:45",
-   "end": "18:00"
-  },
-  {
-   "page": 2,
-   "level": "standard",
-   "quarters": [
-    1,
-    4
-   ],
-   "start": "06:00",
-   "end": "14:45"
-  },
-  {
-   "page": 2,
-   "level": "standard",
-   "quarters": [
-    1,
-    4
-   ],
-   "start": "18:00",
-   "end": "22:00"
-  }
- ],
  "usage": {
   "gpt-6-luna": {
    "requests": 2,

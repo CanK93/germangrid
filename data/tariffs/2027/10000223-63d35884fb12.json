@@ -62,10 +62,10 @@
   {
    "area": "",
    "voltage": "NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 20.27,
+   "ap_unter_2500": 8.05,
+   "lp_ab_2500": 192.6,
+   "ap_ab_2500": 1.16,
    "lp_monat": 32.1,
    "ap_monat": 1.16,
    "slp_grundpreis": null,
@@ -82,36 +82,6 @@
   }
  ],
  "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_unter_2500: widersprüchliche Werte 18.24, 20.27",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_unter_2500: widersprüchliche Werte 7.25, 8.05",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_ab_2500: widersprüchliche Werte 173.34, 192.6",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 1.04, 1.16",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "level_mismatch",
-   "message": "NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
-   "page": 1
-  },
   {
    "severity": "error",
    "code": "slp_incomplete",

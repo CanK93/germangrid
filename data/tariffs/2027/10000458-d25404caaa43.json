@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -25,7 +25,7 @@
    "lp_unter_2500": 13.98,
    "ap_unter_2500": 4.59,
    "lp_ab_2500": 100.47,
-   "ap_ab_2500": null,
+   "ap_ab_2500": 1.13,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": null,
@@ -45,7 +45,7 @@
    "lp_unter_2500": 15.94,
    "ap_unter_2500": 5.39,
    "lp_ab_2500": 119.87,
-   "ap_ab_2500": null,
+   "ap_ab_2500": 1.23,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": null,
@@ -65,7 +65,7 @@
    "lp_unter_2500": 22.0,
    "ap_unter_2500": 7.23,
    "lp_ab_2500": 158.14,
-   "ap_ab_2500": null,
+   "ap_ab_2500": 1.78,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": 85.0,
@@ -83,42 +83,6 @@
   }
  ],
  "issues": [
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "1,13 €/kWa (Arbeitspreis, ≥ 2.500 h/a) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "1,23 €/kWa (Arbeitspreis, ≥ 2.500 h/a) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "1,78 €/kWa (Arbeitspreis, ≥ 2.500 h/a) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS_NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "NS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  },
   {
    "severity": "hint",
    "code": "module_missing",
@@ -208,7 +172,7 @@
    "conditions": "",
    "amount": 1.13,
    "amount_std": 1.13,
-   "unit_std": "EUR/kW/year",
+   "unit_std": "ct/kWh",
    "converted": false
   },
   {
@@ -292,7 +256,7 @@
    "conditions": "",
    "amount": 1.23,
    "amount_std": 1.23,
-   "unit_std": "EUR/kW/year",
+   "unit_std": "ct/kWh",
    "converted": false
   },
   {
@@ -376,7 +340,7 @@
    "conditions": "",
    "amount": 1.78,
    "amount_std": 1.78,
-   "unit_std": "EUR/kW/year",
+   "unit_std": "ct/kWh",
    "converted": false
   },
   {

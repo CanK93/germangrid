@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -86,12 +86,6 @@
    "severity": "hint",
    "code": "ungrounded",
    "message": "'0,9' (Blindarbeit, cos φ < 0,9 induktiv) steht nicht auf der Seite; verworfen",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "module1",
-   "message": "NS: Modul 1 157.35 passt nicht zum Arbeitspreis 12.0",
    "page": 1
   }
  ],

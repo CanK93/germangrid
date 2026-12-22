@@ -24,6 +24,12 @@ def same_operator(name, found, text):
     return wanted in "".join(words(found)) or wanted in "".join(words(text))
 
 
+# Befunde aus dem Dokument selbst; alle anderen lassen sich aus den gespeicherten Preisen neu berechnen.
+FROM_DOCUMENT = {"missing_values", "repeated_values", "not_a_price", "ungrounded", "no_text", "not_escalated", "wrong_operator",
+                 "wrong_year", "wrong_kind", "status_unknown", "windows_not_printed", "windows_ungrounded", "windows_missing",
+                 "windows_overlap", "windows_quarters", "outdated"}
+
+
 def validate(info, core, pages, name, year):
     issues = []
 
@@ -39,6 +45,16 @@ def validate(info, core, pages, name, year):
         add("error", "wrong_kind", "Kein allgemeines Preisblatt")
     if info["publication_status"] == "unknown":
         add("hint", "status_unknown", "Weder vorläufig noch endgültig angegeben")
+
+    return issues + check_core(core)
+
+
+def check_core(core):
+    """Vollständigkeit und Rechenproben der Kerntabelle. Braucht kein PDF und keine KI."""
+    issues = []
+
+    def add(severity, code, message, page=None):
+        issues.append(Issue(severity=severity, code=code, message=message, page=page))
 
     annual = [r for r in core if any(r[f] is not None for f in
               ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"))]

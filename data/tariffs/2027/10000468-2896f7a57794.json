@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -82,14 +82,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "0,15 ct/kWh (Zuschlag Arbeitspreise Netznutzung) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

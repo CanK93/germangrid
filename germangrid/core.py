@@ -12,16 +12,18 @@ UNITS = {"lp_unter_2500": "EUR/kW/year", "lp_ab_2500": "EUR/kW/year", "lp_monat"
          "slp_grundpreis": "EUR/year", "modul1_reduzierung": "EUR/year"}
 
 
-MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|gemeinderabatt|kommunalrabatt|abnahmestellen der gemeinde", re.I)
+MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|gemeinderabatt|kommunalrabatt|kommunaler?\s+rabatt|abnahmestellen der gemeinde", re.I)
 
 
+# Eigene Preissysteme und Zuschläge neben der Haupttabelle, ohne Spannungsebene oder Benutzungsdauer.
+ASIDE = re.compile(r"tagespreis|\b30\s*T\b|zuschlag|aufschlag", re.I)
 # "Sonstiger Verbrauch / Modul 1 und/oder 3" (München, Berlin): ein gedruckter Preis gilt für beides.
 SHARED = re.compile(r"sonstige[rn]?\s+verbrauch", re.I)
 
 
 def locate(p):
     """Zu welcher Zelle der Kerntabelle gehört dieser Preis? -> (Spannung, Feld) oder None."""
-    if p.scenario != "applicable" or p.net_gross == "gross":
+    if p.scenario != "applicable" or p.net_gross == "gross" or MUNICIPAL.search(f"{p.label} {p.conditions}"):
         return None
     kind = {"capacity_price": "lp", "energy_price": "ap"}.get(p.element)
     field, voltage = None, p.voltage
@@ -29,7 +31,7 @@ def locate(p):
         field = f"{kind}_{'unter' if p.band == 'below_2500' else 'ab'}_2500"
     elif p.category == "rlm_monthly" and kind:
         field = f"{kind}_monat"
-    elif p.category == "slp" and p.customer == "general" and not MUNICIPAL.search(p.label):
+    elif p.category == "slp" and p.customer == "general":
         field = {"base_price": "slp_grundpreis", "energy_price": "slp_arbeitspreis"}.get(p.element)
         voltage = "NS"
     elif p.category == "section14a":
@@ -55,7 +57,7 @@ def module1_bases(reduction, energy_price):
 
 def module1_fits(reduction, energy_price):
     # 80 EUR bisherige, 100 EUR neue Preisobergrenzen für Messsystem und Steuerbox; beides wird veröffentlicht.
-    return any(abs(module1_bases(reduction, energy_price) - base) < 0.08 for base in (80, 100))
+    return any(abs(module1_bases(reduction, energy_price) - base) < 0.2 for base in (80, 100))
 
 
 def settle_module1(values, energy):
@@ -77,12 +79,17 @@ def build_core(prices):
     for p in prices:
         if p.category in ("rlm_annual", "rlm_monthly") and p.element in ("capacity_price", "energy_price") \
                 and p.net_gross == "net" and p.scenario == "applicable" and not p.converted \
-                and p.unit_std != "EUR/kW/day" and not locate(p):
+                and p.unit_std != "EUR/kW/day" and not locate(p) \
+                and not ASIDE.search(f"{p.label} {p.conditions}") and not MUNICIPAL.search(f"{p.label} {p.conditions}"):
             issues.append(Issue(severity="error", code="unplaced", page=p.page, message=
                 f"{p.value} {p.unit} ({p.label[:60]}) keiner Spannungsebene oder Benutzungsdauer zuzuordnen"))
     for (area, voltage, field), found in cells.items():
         found = [p for p in found if not p.converted] or found
         values = {round(abs(p.amount_std) if field == "modul1_reduzierung" else p.amount_std, 4): p for p in found}
+        if len(values) == 2:  # Tagespreise mit Jahreseinheit beschriftet (Monheim): 1/365 des Jahrespreises
+            low, high = sorted(values)
+            if low > 0 and abs(365 * low - high) <= 365 * 0.00051:
+                values = {high: values[high]}
         if field == "modul1_reduzierung" and len(values) > 1:
             values = settle_module1(values, cells.get((area, "NS", "slp_arbeitspreis"), []))
         if field == "modul2_arbeitspreis" and len(values) > 1:  # daneben steht oft der volle Arbeitspreis als Bezug

@@ -49,16 +49,16 @@
    "page": 2
   },
   {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
-  },
-  {
    "severity": "hint",
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
    "page": 2
+  },
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
   }
  ],
  "prices": [

@@ -17,15 +17,15 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
    "voltage": "MS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 21.08,
+   "ap_unter_2500": 4.89,
+   "lp_ab_2500": 116.45,
+   "ap_ab_2500": 1.08,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": null,
@@ -36,17 +36,16 @@
    "modul3_hoch": null,
    "modul3_niedrig": null,
    "pages": [
-    1,
-    3
+    1
    ]
   },
   {
    "area": "",
    "voltage": "MS_NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 35.74,
+   "ap_unter_2500": 5.07,
+   "lp_ab_2500": 108.32,
+   "ap_ab_2500": 2.16,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": null,
@@ -57,253 +56,41 @@
    "modul3_hoch": null,
    "modul3_niedrig": null,
    "pages": [
-    1,
-    3
+    1
    ]
   },
   {
    "area": "",
    "voltage": "NS",
-   "lp_unter_2500": null,
-   "ap_unter_2500": null,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
+   "lp_unter_2500": 28.7,
+   "ap_unter_2500": 7.39,
+   "lp_ab_2500": 163.88,
+   "ap_ab_2500": 1.98,
    "lp_monat": null,
    "ap_monat": null,
    "slp_grundpreis": 35.0,
-   "slp_arbeitspreis": null,
+   "slp_arbeitspreis": 10.58,
    "modul1_reduzierung": null,
-   "modul2_arbeitspreis": null,
-   "modul3_standard": null,
-   "modul3_hoch": null,
-   "modul3_niedrig": null,
+   "modul2_arbeitspreis": 4.23,
+   "modul3_standard": 10.58,
+   "modul3_hoch": 14.0,
+   "modul3_niedrig": 2.8,
    "pages": [
-    1,
-    3
+    1
    ]
   }
  ],
  "issues": [
   {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_unter_2500: widersprüchliche Werte 0.0577, 21.08",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_unter_2500: widersprüchliche Werte 0.0577, 21.08",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_unter_2500: widersprüchliche Werte 0.013, 4.89",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_unter_2500: widersprüchliche Werte 0.013, 4.89",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_ab_2500: widersprüchliche Werte 0.319, 116.45",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_ab_2500: widersprüchliche Werte 0.319, 116.45",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_ab_2500: widersprüchliche Werte 0.003, 1.08",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_ab_2500: widersprüchliche Werte 0.003, 1.08",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_unter_2500: widersprüchliche Werte 0.0979, 35.74",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_unter_2500: widersprüchliche Werte 0.0979, 35.74",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS ap_unter_2500: widersprüchliche Werte 0.014, 5.07",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS ap_unter_2500: widersprüchliche Werte 0.014, 5.07",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_ab_2500: widersprüchliche Werte 0.2968, 108.32",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_ab_2500: widersprüchliche Werte 0.2968, 108.32",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS ap_ab_2500: widersprüchliche Werte 0.006, 2.16",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS ap_ab_2500: widersprüchliche Werte 0.006, 2.16",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_unter_2500: widersprüchliche Werte 0.0786, 28.7",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_unter_2500: widersprüchliche Werte 0.0786, 28.7",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_unter_2500: widersprüchliche Werte 0.02, 7.39",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_unter_2500: widersprüchliche Werte 0.02, 7.39",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_ab_2500: widersprüchliche Werte 0.449, 163.88",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_ab_2500: widersprüchliche Werte 0.449, 163.88",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 0.005, 1.98",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 0.005, 1.98",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 0.029, 10.58",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 0.029, 10.58",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul2_arbeitspreis: widersprüchliche Werte 0.012, 4.23",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul2_arbeitspreis: widersprüchliche Werte 0.012, 4.23",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_niedrig: widersprüchliche Werte 0.008, 2.8",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_niedrig: widersprüchliche Werte 0.008, 2.8",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_hoch: widersprüchliche Werte 0.038, 14.0",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_hoch: widersprüchliche Werte 0.038, 14.0",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_standard: widersprüchliche Werte 0.029, 10.58",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_standard: widersprüchliche Werte 0.029, 10.58",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
    "page": 1
   },
   {
    "severity": "hint",
-   "code": "windows_quarters",
-   "message": "Modul 3: Quartale nicht angegeben",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
    "page": 1
   }
  ],

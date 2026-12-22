@@ -96,7 +96,9 @@ def acquire(data, year, operator=None, http=None, report=print):
     http = http or client()
     known = data.acquisition()
     # Solange nur vorläufige Entgelte vorliegen, auch nach dem endgültigen Preisblatt schauen.
-    preliminary = {r["document"]["url"] for r in data.current(year) if r["info"]["publication_status"] == "preliminary"}
+    # Dasselbe, wenn ein Teil fehlt, z. B. nur das Blatt ohne Leistungsmessung vorliegt.
+    preliminary = {r["document"]["url"] for r in data.current(year) if r["info"]["publication_status"] == "preliminary"
+                   or not any(row["lp_ab_2500"] is not None for row in r["core"])}
     by_host = defaultdict(list)
     for s in data.sources(year, operator):
         by_host[urlsplit(s["url"]).netloc].append(s)
@@ -105,18 +107,22 @@ def acquire(data, year, operator=None, http=None, report=print):
         oid, page = source["operator_id"], source["official_page"]
         have = {s["url"] for s in data.sources(year, oid)} - {page}
         links = find_links(http, page, year)
+        covered = set()
         for url in links:
             if url in have:
                 continue
             found = acquire_one(data, http, {**source, "url": url}, {})
-            if found["state"] == "ok" and not looks_like_price_sheet(read_text(data, found["sha256"]), year):
+            text = read_text(data, found["sha256"]) if found["state"] == "ok" else ""
+            if text and (not looks_like_price_sheet(text, year) or (covered and parts_of(text) <= covered)):
                 continue
-            if found["state"] == "ok" or (found["state"] == "blocked" and not have):
+            if found["state"] == "ok" or (found["state"] == "blocked" and not have and not covered):
                 data.add_source(oid, year, url, page, "official_page")
                 data.record(**found)
                 report(f"{found['state']:<12}{oid}  neu gefunden: {url[:100]}")
-                return
-        if source["url"] == page and not have:
+                covered |= parts_of(text) or {"rlm", "slp"}
+                if {"rlm", "slp"} <= covered:
+                    return
+        if source["url"] == page and not have and not covered:
             data.record(operator_id=oid, year=year, url="", state="not_found",
                         detail="Seite erreichbar, Preisblatt noch nicht online" if (r := fetch(http, page, attempts=2)).state == "ok"
                         else f"Seite nicht erreichbar: {r.detail}")
@@ -177,16 +183,18 @@ def parse_links(html, base):
     return out
 
 
-def score(url, text, year):
+def score(url, text, year, page=""):
     """Wie wahrscheinlich ist der Link das allgemeine Strom-Preisblatt des Jahres? 0 = nein."""
     s = re.sub(r"[\W_]+", " ", unquote(f"{urlsplit(url).path} {text}")).casefold()
     name = re.sub(r"[\W_]+", " ", unquote(f"{url.rsplit('/', 1)[-1]} {text}")).casefold()
     if str(year) not in s or re.search(r"fikti|ohne (bundes)?zuschuss|hochlast|hlf|hlzf|xlsx?\b|konzession|"
-                                       r"messstellen|schattenpreis|abnahmef|baukosten|vermieden|referenzpreis", name):
+                                       r"messstellen|schattenpreis|abnahmef|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
         return 0
     if re.search(r"\bgas|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
         return 0
-    points = 4 * bool(re.search(r"netz ?entgelt|netznutzung|\bnne\b|\bnenu\b", s)) + 3 * ("preisbl" in s) + 2 * ("strom" in s)
+    points = 4 * bool(re.search(r"netz ?entgelt|netznutzung|\bv?nne\b|\bnenu\b", s)) + 3 * ("preisbl" in s) + 2 * ("strom" in s)
+    if "preisbl" in s and re.search(r"strom.{0,2}netz|netz.{0,2}strom|netz.?(entgelt|nutzung|zugang)", unquote(page).casefold()):
+        points += 2  # "Preisblatt 2027" auf der Seite Stromnetz genügt
     if points < 4:
         return 0
     # Jahr der Veröffentlichung im Pfad (2026/12/...) zählt weniger als im Dateinamen.
@@ -222,7 +230,7 @@ def find_links(http, page, year, max_pages=12):
         for link, text in parse_links(r.body.decode("utf-8", "replace"), r.url or url):
             if urlsplit(link).scheme != "https":
                 continue
-            points = score(link, text, year)
+            points = score(link, text, year, url)
             if points and re.search(r"pdf|download", f"{link} {text}".casefold()):
                 found[link] = max(points, found.get(link, 0))
             elif depth < 3 and link not in seen and urlsplit(link).netloc.removeprefix("www.") == host:
@@ -232,7 +240,7 @@ def find_links(http, page, year, max_pages=12):
         if found and max(found.values()) >= 6 and not any(q[2] >= 4 for q in queue):
             break
         time.sleep(0.5)
-    return sorted(found, key=lambda u: -found[u])[:3]
+    return sorted(found, key=lambda u: -found[u])[:6]
 
 
 def read_text(data, sha):
@@ -242,7 +250,15 @@ def read_text(data, sha):
 
 def looks_like_price_sheet(text, year):
     t = text.casefold()
+    if re.search(r"vertriebskosten|beschaffungskosten|beschaffung (und|,) vertrieb|vertragslaufzeit|stromgvv", t) and "jahresleistung" not in t:
+        return False  # Stromtarif für Endkunden, nicht das Preisblatt des Netzes
     return str(year) in t and bool(re.search(r"netzentgelt|netznutzung", t)) and "arbeitspreis" in t and "kwh" in t
+
+
+def parts_of(text):
+    """Was deckt das Blatt ab? Manche Betreiber verteilen Kunden mit und ohne Leistungsmessung auf zwei PDFs."""
+    t = " ".join(text.casefold().split())
+    return {name for name, pattern in (("rlm", r"leistungspreis"), ("slp", r"grundpreis")) if re.search(pattern, t)}
 
 
 def discover(data, year, search, limit, http=None, report=print):
@@ -270,7 +286,7 @@ def discover(data, year, search, limit, http=None, report=print):
             for c in hits:
                 urls.append((c.url, c.official_page))
                 urls += [(u, c.official_page) for u in find_links(http, c.official_page, year)]
-        state, blocked = "not_found", None
+        state, blocked, covered = "not_found", None, set()
         for url, official in dict.fromkeys(urls):
             row = acquire_one(data, http, {"operator_id": oid, "year": year, "url": url}, {})
             if row["state"] == "blocked" and ".pdf" in url.casefold():
@@ -278,11 +294,14 @@ def discover(data, year, search, limit, http=None, report=print):
             if row["state"] != "ok":
                 continue
             text = read_text(data, row["sha256"])
-            if looks_like_price_sheet(text, year) and same_operator(operator["name"], "", text):
+            if looks_like_price_sheet(text, year) and same_operator(operator["name"], "", text) \
+                    and not (covered and parts_of(text) <= covered):
                 data.add_source(oid, year, url, official, "search")
                 data.record(**row)
                 state = "ok"
-                break
+                covered |= parts_of(text)
+                if {"rlm", "slp"} <= covered:
+                    break
         if state != "ok" and blocked:
             data.add_source(oid, year, blocked[0], blocked[1], "search")
             data.record(**blocked[2])

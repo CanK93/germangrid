@@ -4,7 +4,7 @@ from pathlib import Path
 import pymupdf
 
 from germangrid.data import read_csv
-from germangrid.core import locate, module1_fits
+from germangrid.core import build_core, locate, module1_fits
 from germangrid.extract import extract, to_price, voltage_from_label
 from germangrid.pages import PRICE, key, skip_reason
 from germangrid.providers import Unavailable
@@ -228,6 +228,24 @@ class RuleTest(unittest.TestCase):
         self.assertEqual(locate(to_price(r, 4, 2027)), ("NS", "slp_arbeitspreis"))
         r = row(4, "1,68", "ct/kWh", "Arbeitspreis steuerbare Speicherheizung", "section14a", "NS", "energy_price")
         self.assertIsNone(locate(to_price(r, 4, 2027)))
+
+    def test_patterns_from_the_first_hundred(self):
+        """Echte Fälle vom 22.12.2026."""
+        ns = lambda v, unit, element, band, label="Niederspannung", **kw: row(1, v, unit, label, "rlm_annual", "NS", element, band, **kw)
+        cap, en, lo, hi = "capacity_price", "energy_price", "below_2500", "from_2500"
+        base = [ns("20,27", "€/kW", cap, lo), ns("8,05", "ct/kWh", en, lo), ns("192,60", "€/kW", cap, hi), ns("1,16", "ct/kWh", en, hi)]
+        want = [20.27, 8.05, 192.6, 1.16]
+        rabatt = [ns("18,24", "€/kW", cap, lo, "Niederspannungsnetz (Kommunalrabatt)"), ns("7,25", "ct/kWh", en, lo, "Niederspannungsnetz (Kommunalrabatt)")]
+        aside = [row(1, "0,15", "ct/kWh", "Zuschlag Arbeitspreise Netznutzung", "rlm_annual", "MS", en),
+                 row(1, "0,04", "ct/kWh", "Umspannung HS/MS – Tagespreissystem 30T Arbeit", "rlm_annual", "HS_MS", en)]
+        daily = [ns("5,553", "ct/kW", cap, lo), ns("0,022", "ct/kWh", en, lo)]
+        wrong_unit = base[:3] + [ns("1,16", "€/kWa", en, hi)]
+        for rows in (base + rabatt, base + aside, base + daily, wrong_unit):
+            core, issues = build_core([to_price(r, 1, 2027) for r in rows])
+            self.assertEqual(([core[0][f] for f in ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500")], issues), (want, []))
+        self.assertTrue(module1_fits(157.35, 12.0))
+        price = to_price(row(1, "8,70", "ct/kWh", "Arbeitspreis Nettopreis", "slp", "NS", en), 1, 2027)
+        self.assertEqual(locate(price), ("NS", "slp_arbeitspreis"))
 
     def test_numbers(self):
         for text, value in {"16,52": 16.52, "1.051,37": 1051.37, "− 93,33": -93.33, "4.075": 4075, "18": 18,

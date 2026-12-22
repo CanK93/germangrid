@@ -8,7 +8,7 @@ import re
 from . import pages as pg
 from .models import Issue, WindowResult
 
-TOPIC = re.compile(r"modul\s*(?:3|iii)\b|zeitvariab|zeitlich\s+variab|hoch(?:last)?tarif|nieder(?:last)?tarif|niedriglast", re.I)
+TOPIC = re.compile(r"modul\s*(?:3|iii)\b|zeitvariab|zeitlich\s+variab|hoch(?:last)?tarif|nieder(?:last)?tarif|niedrig(?:last)?tarif|niedriglast", re.I)
 DASH = r"(?:bis|[-–—])"
 CLOCK = re.compile(r"(?<![\d.,:])([01]?\d|2[0-4]):([0-5]\d)(?!\d)")
 DOTTED = re.compile(rf"(?<![\d.,:])([01]?\d|2[0-4])\.([0-5]\d)(?=\s*(?:uhr|{DASH}))|"

@@ -16,7 +16,6 @@ operator_id,year,url,official_page,origin
 10000100,2027,https://likra.de/fileadmin/user_upload/netz/Veroeffentlichungen/2027/Preisblatt_Netznutzung_Strom_ab_01.01.2027.pdf,https://likra.de/,official_page
 10000109,2027,https://www.burgbernheim.de/,https://www.burgbernheim.de/,manual
 10000109,2027,https://www.burgbernheim.de/tools/downloads/?archiv=288,https://www.burgbernheim.de/,official_page
-10000109,2027,https://www.burgbernheim.de/tools/downloads/?archiv=297,https://www.burgbernheim.de/,official_page
 10000110,2027,https://stadtwerke-sw.de/_Resources/Persistent/3/a/5/8/3a582aa22169ea834c02661ea928cc377154ff5a/Preisblatt%20Netzentgelte%20Strom%202027.pdf,https://stadtwerke-sw.de/netze/stromnetz,search
 10000118,2027,https://eg-roethenbach.de/wp-content/uploads/2026/10/NNS_2027_1a-BR_Roethenbach_20251015_vl.pdf,https://eg-roethenbach.de/netznutzungsentgelt-2027/,search
 10000120,2027,https://www.stst.de/,https://www.stst.de/,manual
@@ -52,7 +51,6 @@ operator_id,year,url,official_page,origin
 10000184,2027,https://www.stwbs.de/fileadmin/Dokumente/Netz/Strom/LRV_Strom/SW_BS_Preisblatt_NN_Strom_2027.pdf,https://www.stwbs.de/netze-und-netzanschluss/stromnetz/netzentgelte-netzzugang,search
 10000185,2027,https://www.esm-selb.de/fileadmin/migrated/mobile/netz/strom/ESM_Preisblatt_Netznutzung_Strom_2027.pdf,https://www.esm-selb.de/leistungen/service/stromnetz,search
 10000191,2027,https://www.stadtwerke-rheine.de/de/Netze/Stromnetz/Preisblatt-Strom-2027-vorlaeufig.pdf,https://www.stadtwerke-rheine.de/Stromnetz/Netzzugang-Entgelte,search
-10000191,2027,https://www.stadtwerke-rheine.de/de/Energie/Strom/Rheine-Strom-fuer-Zuhause-01012027.pdf,https://www.stadtwerke-rheine.de/Stromnetz/Netzzugang-Entgelte,official_page
 10000195,2027,https://die-energie.de/fileadmin/netz/Netzinfo/Netzentgelte/Strom/ENERGIE_Strom_Preisblatt_2027_endg%C3%BCltig_20261215.pdf,https://die-energie.de/netz/marktpartner/,search
 10000200,2027,https://www.stadtwerke-schkeuditz.de/,https://www.stadtwerke-schkeuditz.de/,manual
 10000200,2027,https://www.stadtwerke-schkeuditz.de/fileadmin/user_upload/Dokumente/Strom/Preisblaetter/Preisblatt_Netznutzung_Strom_2027.pdf,https://www.stadtwerke-schkeuditz.de/,official_page

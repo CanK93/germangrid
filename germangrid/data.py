@@ -19,7 +19,8 @@ from threading import RLock, get_ident
 import openpyxl
 import pymupdf
 
-from .core import FIELDS
+from .core import FIELDS, VOLTAGES
+from .validation import FROM_DOCUMENT, check_core
 from .windows import as_text
 
 REGISTER_URL = "https://www.netzentgelttransparenz.de/990270"
@@ -27,6 +28,8 @@ OPERATORS = ["operator_id", "name", "network_no", "registry_year"]
 SOURCES = ["operator_id", "year", "url", "official_page", "origin"]
 ACQUISITION = ["operator_id", "year", "url", "state", "http_status", "sha256", "pages", "etag",
                "last_modified", "fetched_at", "checked_at", "detail"]
+GROUPS = (("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"), ("lp_monat", "ap_monat"), ("slp_grundpreis", "slp_arbeitspreis"),
+          ("modul1_reduzierung",), ("modul2_arbeitspreis",), ("modul3_standard", "modul3_hoch", "modul3_niedrig"))
 CORE = ["operator_id", "operator", "year", "area", "voltage", *FIELDS, "modul3_zeit_hoch", "modul3_zeit_niedrig", "publication_status", "valid_from",
         "quality", "source_url", "sha256", "fetched_at"]
 
@@ -69,6 +72,32 @@ def check_pdf(data):
             return len(doc)
     except pymupdf.FileDataError:
         raise ValueError("PDF beschädigt") from None
+
+
+def merge(records):
+    """Preise mit und ohne Leistungsmessung stehen manchmal in getrennten PDFs. Das zweite füllt nur leere Felder."""
+    main = {**records[0], "prices": [p | {"sha256": records[0]["document"]["sha256"]} for p in records[0]["prices"]]}
+    for other in records[1:]:
+        core, filled = [dict(row) for row in main["core"]], False
+        for row in other["core"]:
+            own = next((c for c in core if (c["area"], c["voltage"]) == (row["area"], row["voltage"])), None)
+            if own is None:
+                own = {k: None if k in FIELDS else v for k, v in row.items()} | {"pages": []}
+                core.append(own)
+            # Zusammengehörige Werte nie mischen: eine Gruppe wird nur übernommen, wenn sie ganz fehlt.
+            for group in GROUPS:
+                if all(own[f] is None for f in group) and any(row[f] is not None for f in group):
+                    own |= {f: row[f] for f in group}
+                    filled = True
+        if not filled:
+            continue
+        issues = [i for r in (main, other) for i in r["issues"] if i["code"] in FROM_DOCUMENT] + [i.model_dump() for i in check_core(core)]
+        order = {v: n for n, v in enumerate(VOLTAGES)}
+        main |= {"core": sorted(core, key=lambda r: (r["area"], order[r["voltage"]])), "issues": issues,
+                 "windows": main.get("windows") or other.get("windows", []),
+                 "prices": main["prices"] + [p | {"sha256": other["document"]["sha256"]} for p in other["prices"]],
+                 "status": "review_required" if any(i["severity"] == "error" for i in issues) else "auto_checked"}
+    return main
 
 
 class Data:
@@ -159,16 +188,15 @@ class Data:
             k = (r["operator_id"], r["year"], r["document"]["url"])
             if k not in newest or r["document"]["fetched_at"] > newest[k]["document"]["fetched_at"]:
                 newest[k] = r
-        access, best = self.acquisition(), {}
+        access, found = self.acquisition(), {}
         for k, r in newest.items():
             if not r["core"] or any(i["code"] in ("wrong_operator", "wrong_year", "wrong_kind") for i in r["issues"]):
                 continue
             rank = (any(row["lp_ab_2500"] is not None for row in r["core"]),
                     r["info"]["publication_status"] != "preliminary", access.get(k, {}).get("state") != "gone",
                     r["document"]["fetched_at"][:10], r["status"] == "auto_checked", r["document"]["url"])
-            if k[:2] not in best or rank > best[k[:2]][0]:
-                best[k[:2]] = (rank, r)
-        return [r for _, r in best.values()]
+            found.setdefault(k[:2], []).append((rank, r))
+        return [merge([r for _, r in sorted(rows, key=lambda x: x[0], reverse=True)]) for rows in found.values()]
 
     def core_rows(self, year=None):
         for r in self.current(year):
@@ -203,7 +231,7 @@ class Data:
                         "converted", "value", "unit", "label", "conditions"]
         chosen = self.current()
         table("prices", price_fields, [p | {"operator_id": r["operator_id"], "operator": r["operator"],
-              "year": r["year"], "sha256": r["document"]["sha256"]} for r in chosen for p in r["prices"]])
+              "year": r["year"]} for r in chosen for p in r["prices"]])
         table("windows", ["operator_id", "year", "sha256", "page", "level", "quarters", "start", "end"],
               [w | {"operator_id": r["operator_id"], "year": r["year"], "sha256": r["document"]["sha256"],
                     "quarters": ",".join(map(str, w["quarters"]))} for r in chosen for w in r.get("windows", [])])

@@ -9,10 +9,10 @@ from collections import Counter
 
 from . import pages as pg
 from .core import build_core
-from .models import ChunkResult, Issue, Price
+from .models import ChunkResult, Issue, Price, Row
 from .providers import ProviderError, Truncated
 from .units import parse_number, standard_unit
-from .validation import validate
+from .validation import FROM_DOCUMENT, check_core, validate
 
 VERSION = "2.2"
 
@@ -108,8 +108,8 @@ def ground(row, by_number, targets, left):
         page = by_number[n]
         if not page.text.strip():
             return True  # gescannte Seite: kein Textabgleich möglich
-        return wanted in page.values if "," in wanted else bool(
-            re.search(rf"(?<![\d.,]){re.escape(wanted)}(?![\d,]|\.\d)", page.text.replace(".", "")))
+        return wanted in page.values or bool(
+            re.search(rf"(?<![\d.,]){re.escape(wanted)}(?![\d,]|\.\d)", re.sub(r"(?<=\d)\.(?=\d{3})", "", page.text)))
 
     if not wanted:
         return None
@@ -141,6 +141,8 @@ def tidy(row, unit):
         named = [c for pattern, c in CUSTOMER if pattern.search(row.label)]
         if row.customer in ("none", "other") and len(named) == 1:
             out["customer"] = named[0]
+        elif row.customer == "none" and category == "slp" and not named:
+            out["customer"] = "general"
     if category == "section14a":
         modules = set(re.findall(r"modul\s*([123])\b", row.label, re.I))
         combined = re.search(r"modul\s*[123]\s*(?:\+|und|/|&|,|bis|-\s*[123])", row.label, re.I)  # "Modul 1 + 3"
@@ -157,6 +159,8 @@ def to_price(row, page, year):
     amount = parse_number(row.value)
     unit = standard_unit(row.unit, row.category, 366 if calendar.isleap(year) else 365)
     std, factor, converted = unit or ("unknown", 1.0, False)
+    if row.category == "rlm_annual" and row.element == "energy_price" and std == "EUR/kW/year":
+        std = "ct/kWh"  # Druckfehler in der Einheit (Erkrath); die Probe bei 2.500 h deckt echte Verwechslungen auf
     voltage = voltage_from_label(row.label, row.voltage) if row.category in ("rlm_annual", "rlm_monthly") else row.voltage
     return Price(**{**row.model_dump(), "page": page, "voltage": voltage, **tidy(row, std)}, amount=amount,
                  amount_std=round(amount * factor, 6), unit_std=std, converted=converted)
@@ -240,6 +244,15 @@ def coverage_issues(targets, by_number, prices, excused):
             issues.append(Issue(severity="hint", code="not_a_price", page=n,
                                 message="Vom Modell nicht als Preis gewertet: " + "; ".join(reasons[:8])))
     return issues
+
+
+def recheck(record):
+    """Gespeicherte Preise nach den aktuellen Regeln neu einordnen und prüfen, ohne PDF und ohne KI."""
+    prices = [to_price(Row(**{k: p[k] for k in Row.model_fields}), p["page"], record["year"]) for p in record["prices"]]
+    core, issues = build_core(prices)
+    issues = [i for i in record["issues"] if i["code"] in FROM_DOCUMENT] + [i.model_dump() for i in issues + check_core(core)]
+    return record | {"prices": [p.model_dump() for p in prices], "core": core, "issues": issues,
+                     "status": "review_required" if any(i["severity"] == "error" for i in issues) else "auto_checked"}
 
 
 def merge_info(infos):
