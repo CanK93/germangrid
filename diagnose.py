@@ -11,7 +11,7 @@ def dump(kv):
     except Exception as x: return "\n".join(out + [repr(x)])
     for n, p in enumerate(doc, 1):
         t = p.get_text(sort=True)
-        if len(t.strip()) < 100 and n < 5:
+        if n < 4:
             b = base64.b64encode(p.get_pixmap(dpi=100, colorspace=pymupdf.csGRAY).tobytes("jpeg", jpg_quality=45)).decode()
             out += [f"IMG {k} {n} {i:04d} {b[s:s+4000]}" for i, s in enumerate(range(0, len(b), 4000))]
         else: out += [f"-- S{n}", *(re.sub(r" {3,}", "  ", l) for l in t.splitlines() if l.strip())]
