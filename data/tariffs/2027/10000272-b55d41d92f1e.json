@@ -30,7 +30,7 @@
    "ap_monat": null,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 126.33,
    "modul2_arbeitspreis": null,
    "modul3_standard": null,
    "modul3_hoch": null,
@@ -52,12 +52,6 @@
    "code": "windows_not_printed",
    "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
    "page": null
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul1_reduzierung: widersprüchliche Werte 25.21, 42.02, 59.1, 126.33",
-   "page": 1
   },
   {
    "severity": "error",

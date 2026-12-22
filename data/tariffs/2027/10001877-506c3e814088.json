@@ -72,7 +72,7 @@
    "ap_monat": 5.01,
    "slp_grundpreis": 80.0,
    "slp_arbeitspreis": 7.88,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 126.33,
    "modul2_arbeitspreis": 3.15,
    "modul3_standard": 7.88,
    "modul3_hoch": 11.59,
@@ -95,12 +95,6 @@
    "severity": "hint",
    "code": "transition_2500",
    "message": "MS: bei 2.500 h 197.57 statt 195.29 EUR/kW (mit dem Original verglichen)",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
    "page": 1
   }
  ],

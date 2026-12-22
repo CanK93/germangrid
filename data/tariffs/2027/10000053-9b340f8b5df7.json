@@ -70,7 +70,7 @@
    "ap_monat": 1.66,
    "slp_grundpreis": 90.0,
    "slp_arbeitspreis": 8.19,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 128.65,
    "modul2_arbeitspreis": 3.28,
    "modul3_standard": 8.19,
    "modul3_hoch": 12.5,
@@ -87,12 +87,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 0,64 (Scanned artifact from layout overlay or OCR error, not a val); 1,18 (Scanned artifact from layout overlay or OCR error, not a val); 1,66 (Scanned artifact from layout overlay or OCR error, not a val); 128,95 (Scanned artifact from layout overlay or OCR error, not a val); 24,02 (Scanned artifact from layout overlay or OCR error, not a val); 24,04 (Scanned artifact from layout overlay or OCR error, not a val); 7,45 (Scanned artifact from layout overlay or OCR error, not a val); 8,11 (Scanned artifact from layout overlay or OCR error, not a val)",
    "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 2
   }
  ],
  "prices": [

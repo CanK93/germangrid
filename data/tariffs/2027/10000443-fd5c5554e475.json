@@ -72,7 +72,7 @@
    "ap_monat": 3.89,
    "slp_grundpreis": 91.25,
    "slp_arbeitspreis": 6.82,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 118.38,
    "modul2_arbeitspreis": 2.73,
    "modul3_standard": 6.82,
    "modul3_hoch": 12.41,
@@ -88,12 +88,6 @@
    "severity": "hint",
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
    "page": 1
   }
  ],

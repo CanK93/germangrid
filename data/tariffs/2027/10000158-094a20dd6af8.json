@@ -70,7 +70,7 @@
    "ap_monat": 2.07,
    "slp_grundpreis": 120.0,
    "slp_arbeitspreis": 6.76,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 117.93,
    "modul2_arbeitspreis": 2.7,
    "modul3_standard": 6.76,
    "modul3_hoch": 9.8,
@@ -88,12 +88,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 20,00 (Prozentsatz für das Mindestentgelt nach § 19 Abs. 4 StromNEV)",
    "page": 4
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
   }
  ],
  "prices": [

@@ -70,7 +70,7 @@
    "ap_monat": 3.36,
    "slp_grundpreis": 66.0,
    "slp_arbeitspreis": 5.42,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 107.88,
    "modul2_arbeitspreis": 2.17,
    "modul3_standard": 5.42,
    "modul3_hoch": 6.16,
@@ -100,12 +100,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 5,525 (Zuschusshöhe in Milliarden Euro, kein Netzentgeltpreis)",
    "page": 7
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
   }
  ],
  "prices": [

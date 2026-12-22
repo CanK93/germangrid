@@ -72,13 +72,14 @@
    "ap_monat": 4.0,
    "slp_grundpreis": 45.98,
    "slp_arbeitspreis": 8.19,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 128.65,
    "modul2_arbeitspreis": 3.28,
    "modul3_standard": 8.19,
    "modul3_hoch": 11.06,
    "modul3_niedrig": 3.25,
    "pages": [
     3,
+    4,
     5
    ]
   }
@@ -89,12 +90,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 26,28 (Verweis auf die §§ 26 und 28 KWKG, keine Preisangabe.)",
    "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 3
   }
  ],
  "prices": [

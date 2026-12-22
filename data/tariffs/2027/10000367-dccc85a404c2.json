@@ -70,7 +70,7 @@
    "ap_monat": 3.99,
    "slp_grundpreis": 65.0,
    "slp_arbeitspreis": 7.87,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 126.25,
    "modul2_arbeitspreis": 3.15,
    "modul3_standard": 7.87,
    "modul3_hoch": 14.21,
@@ -81,14 +81,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 2
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 2,

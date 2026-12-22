@@ -30,7 +30,7 @@
    "ap_monat": null,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 108.03,
    "modul2_arbeitspreis": 2.18,
    "modul3_standard": 5.44,
    "modul3_hoch": 6.63,
@@ -43,12 +43,6 @@
   }
  ],
  "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul1_reduzierung: widersprüchliche Werte 25.21, 40.8, 42.02, 108.03",
-   "page": 2
-  },
   {
    "severity": "error",
    "code": "no_rlm",

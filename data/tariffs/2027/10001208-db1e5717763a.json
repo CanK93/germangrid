@@ -70,7 +70,7 @@
    "ap_monat": 1.23,
    "slp_grundpreis": 80.0,
    "slp_arbeitspreis": 8.35,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 129.86,
    "modul2_arbeitspreis": 3.34,
    "modul3_standard": 8.35,
    "modul3_hoch": 10.8,
@@ -87,12 +87,6 @@
    "severity": "hint",
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 5,525 (Milliarden-Euro-Zuschuss an Übertragungsnetzbetreiber, kein )",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
    "page": 1
   }
  ],

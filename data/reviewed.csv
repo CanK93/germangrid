@@ -23,9 +23,11 @@ operator_id,sha256,cell,value,note
 10000217,06e55ff74e3e,NS.slp_arbeitspreis,9.51,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
 10000275,877f12b16ebd,,,wie gedruckt
 10000346,e73b98a417ee,,,wie gedruckt
+10000406,4ba2b955a02e,NS.modul1_reduzierung,154.38,"im Blatt als Grundpreis beschriftet, entspricht der Formel 80/1,19 + 750 kWh x 11,62 ct"
 10000417,32f927c54f0f,,,wie gedruckt
 10000441,cafecaa203cb,,,wie gedruckt
 10000497,e651eff64657,,,wie gedruckt
+10000514,a6daf94aa5ab,NS.modul1_reduzierung,122.73,"42,02 + 25,21 + 55,50; brutto 146,05"
 10000530,c238a935f42b,,,wie gedruckt
 10000534,ce4bcecf420f,,,im Blatt so gedruckt
 10000577,f5c0ac4ba58a,,,wie gedruckt

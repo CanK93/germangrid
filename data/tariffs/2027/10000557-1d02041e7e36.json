@@ -70,7 +70,7 @@
    "ap_monat": 3.28,
    "slp_grundpreis": 62.7,
    "slp_arbeitspreis": 7.3,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 121.98,
    "modul2_arbeitspreis": 2.92,
    "modul3_standard": 7.3,
    "modul3_hoch": 10.08,
@@ -94,12 +94,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 20,00 (Prozentangabe zum Mindestanteil bei atypischer Netznutzung, )",
    "page": 5
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
   }
  ],
  "prices": [

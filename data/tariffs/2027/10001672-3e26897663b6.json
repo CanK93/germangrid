@@ -70,7 +70,7 @@
    "ap_monat": 5.46,
    "slp_grundpreis": 85.0,
    "slp_arbeitspreis": 12.76,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 162.93,
    "modul2_arbeitspreis": 5.1,
    "modul3_standard": 12.76,
    "modul3_hoch": 14.93,
@@ -89,12 +89,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 20,00 (Prozentangabe: Mindestanteil des ermittelten Jahresleistungs)",
    "page": 4
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
   }
  ],
  "prices": [

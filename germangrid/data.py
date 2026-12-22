@@ -260,13 +260,17 @@ class Data:
                 newest[k] = r
         access, found = self.acquisition(), {}
         for k, r in newest.items():
-            if not r["core"] or any(i["severity"] == "error" and i["code"] in ("wrong_operator", "wrong_year", "wrong_kind") for i in r["issues"]):
+            wrong = {i["code"] for i in r["issues"] if i["severity"] == "error"} & {"wrong_operator", "wrong_year", "wrong_kind"}
+            # Ein eigenes Blatt nur für § 14a ist kein allgemeines Preisblatt, darf ein solches aber ergänzen.
+            extra = wrong == {"wrong_kind"} and any(row["modul1_reduzierung"] or row["modul2_arbeitspreis"] for row in r["core"])
+            if not r["core"] or wrong and not extra:
                 continue
-            rank = (any(row["lp_ab_2500"] is not None for row in r["core"]),
+            rank = (not extra, any(row["lp_ab_2500"] is not None for row in r["core"]),
                     r["info"]["publication_status"] != "preliminary", access.get(k, {}).get("state") != "gone",
                     r["document"]["fetched_at"][:10], r["status"] == "auto_checked", r["document"]["url"])
             found.setdefault(k[:2], []).append((rank, r))
-        return [merge([r for _, r in sorted(rows, key=lambda x: x[0], reverse=True)], access) for rows in found.values()]
+        return [merge([r for _, r in sorted(rows, key=lambda x: x[0], reverse=True)], access)
+                for rows in found.values() if any(rank[0] for rank, _ in rows)]
 
     def core_rows(self, year=None):
         for r in self.current(year):

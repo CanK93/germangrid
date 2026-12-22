@@ -30,7 +30,7 @@
    "ap_monat": null,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 115.53,
    "modul2_arbeitspreis": 2.58,
    "modul3_standard": 6.44,
    "modul3_hoch": 8.75,

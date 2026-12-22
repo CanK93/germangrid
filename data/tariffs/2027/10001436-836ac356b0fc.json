@@ -70,7 +70,7 @@
    "ap_monat": 2.5,
    "slp_grundpreis": 75.0,
    "slp_arbeitspreis": 7.2,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 121.25,
    "modul2_arbeitspreis": 2.88,
    "modul3_standard": null,
    "modul3_hoch": 12.96,
@@ -86,12 +86,6 @@
    "severity": "hint",
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 0,25 (Reduktionsfaktor der Reservenetzkapazität, kein Preis); 0,30 (Reduktionsfaktor der Reservenetzkapazität, kein Preis); 0,35 (Reduktionsfaktor der Reservenetzkapazität, kein Preis)",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
    "page": 1
   }
  ],
