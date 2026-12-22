@@ -83,6 +83,21 @@ jobs:
         if: env.DISCOVER != '0'
         continue-on-error: true
         run: python -m germangrid discover --year "$YEAR" --limit "$DISCOVER"
+      - name: Zeitangaben im PDF-Text (nur Test)
+        run: |
+          python - <<'PY'
+          import os
+          from germangrid.data import Data
+          from germangrid import pages as pg
+          from germangrid.windows import TOPIC, times
+          d = Data()
+          for r in d.acquisition().values():
+              if r["operator_id"] in os.environ["OPERATOR"].split() and r.get("sha256") and d.document(r["sha256"]).exists():
+                  for p in pg.read_pages(d.document(r["sha256"]).read_bytes()):
+                      if TOPIC.search(p.text) and times(p.text):
+                          for l in p.text.splitlines():
+                              if times(l) or "uartal" in l: print("ZEIT", r["operator_id"], p.number, " ".join(l.split()))
+          PY
       - name: Auswerten
         id: extract
         continue-on-error: true
