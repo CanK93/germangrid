@@ -1,9 +1,16 @@
 operator_id,operator,reason,page
 10010463,Bayernwerk Netz GmbH,Automatischer Abruf wird abgelehnt,https://www.bayernwerk-netz.de/
 10010465,E.DIS Netz GmbH,Automatischer Abruf wird abgelehnt,https://www.e-dis-netz.de/
+10003218,Energienetze Berlin GmbH,Automatischer Abruf wird abgelehnt,https://www.energienetze-berlin.de/download-service.html
+10010846,NordNetz GmbH,Automatischer Abruf wird abgelehnt,https://www.nordnetz.com/de/stromnetz/netznutzung-strom.html
+10003047,Oberhausener Netzgesellschaft mbH,Automatischer Abruf wird abgelehnt,https://www.ob-netz.de/strom/mustervertraege-und-entgelte
 10013923,Schleswig-Holstein Netz AG,Automatischer Abruf wird abgelehnt,https://www.sh-netz.com/
+10012372,Stadtwerke Olching Stromnetz GmbH & Co. KG,Automatischer Abruf wird abgelehnt,https://www.stromnetz-olching.de/strom/netzzugang/netzentgelte/
+10011287,Stromnetz Pullach GmbH,Automatischer Abruf wird abgelehnt,https://www.stromnetz-pullach.de/strom/netzzugang/netzentgelte/
+10012373,Stromnetz Weilheim GmbH & Co. KG,Automatischer Abruf wird abgelehnt,https://www.stromnetz-weilheim.de/strom/netzzugang/netzentgelte/
 10012047,Stuttgart Netze GmbH,Automatischer Abruf wird abgelehnt,https://www.stuttgart-netze.de/ueber-uns/services/veroffentlichungen-strom/
 10001495,Syna GmbH,Automatischer Abruf wird abgelehnt,https://www.syna.de/corp/ueber-syna/unser-netz/netzentgelte-strom
+10003104,Veolia Industriepark Deutschland GmbH,Automatischer Abruf wird abgelehnt,https://www.veolia.de/industriepark-netz
 10003764,Westnetz GmbH,Automatischer Abruf wird abgelehnt,https://www.westnetz.de/
 10001749,Elektrizitätswerk Mainbernheim Gesellschaft mit beschränkter Haftung,"PDF vorhanden, aber nicht verwertbar",https://www.ewerk-mainbernheim.de/veroeffentlichungspflichten.html
 10000509,"Licht-, Kraft- und Wasserwerke Kitzingen Gesellschaft mit beschränkter Haftung","PDF vorhanden, aber nicht verwertbar",https://netz.lkw-kitzingen.de/lieferanten?cid=9170
@@ -41,15 +48,25 @@ operator_id,operator,reason,page
 10000974,Stadtwerke Röthenbach a.d. Pegnitz GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.stadtwerke-roethenbach.de/stromnetz-netzentgelte.html
 10000814,Stadtwerke Stadtroda GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.sws-netze.de/strom/netzzugangentgelte/
 10000534,Stadtwerke Traunstein GmbH & Co. KG,Seite nicht erreichbar: Link existiert nicht mehr,https://www.sw-traunstein.de/de/Privatkunden/Netze1/
+10010461,Avacon Netz GmbH,kein Preisblatt gefunden,https://www.avacon-netz.de/de/avacon-netz/netzinformation/netzentgelte/netzentgelte-strom.html
+10014072,BASF Schwarzheide GmbH,kein Preisblatt gefunden,https://www.basf.com/global/de/who-we-are/organization/locations/europe/german-sites/Schwarzheide
+10003897,BIGGE ENERGIE GmbH & Co. KG,kein Preisblatt gefunden,https://bigge.enwg-veroeffentlichungen.de/bigge/Netze/Stromnetz/Netzzugang-Entgelte.html
+10002953,BTT Bauteam Tretzel GmbH,kein Preisblatt gefunden,https://www.btt-netz.de/nutzungsentgelte.html
 10001550,Bocholter Energie- und Wasserversorgung GmbH,kein Preisblatt gefunden,https://www.bew-bocholt.de/netze/stromnetz/netzzugang
+10011648,CPM Netz GmbH,kein Preisblatt gefunden,https://cpm-netz.evonik.de/de/stromnetz-veroeffentlichungspflichten
 10001248,Celle-Uelzen Netz GmbH,kein Preisblatt gefunden,https://www.svo-netz.de/netz/stromnetz/netzentgelte-strom
+10003780,Covestro Brunsbüttel Energie GmbH,kein Preisblatt gefunden,https://www.covestro.com/de/germany/sites/brunsbuettel/energy-gmbh
 10001627,Donau-Stadtwerke Dillingen-Lauingen,kein Preisblatt gefunden,https://www.dsdl.de/netze/stromnetz/technische-infos
 10001623,EG Oesterweg e.G.,kein Preisblatt gefunden,https://www.netz.plus/strom
+10003205,EGC Energie- und Gebäudetechnik Control GmbH & Co. KG,kein Preisblatt gefunden,https://www.fastr.energy/downloads
+10001826,ELE Verteilnetz GmbH,kein Preisblatt gefunden,https://www.evng.de/de.html
 10001683,ENRO Ludwigsfelde Netz GmbH,kein Preisblatt gefunden,https://www.enro-netz-ludwigsfelde.de/de/Stromnetz/Netzzugang-Entgelte.html
+10001851,EVB Netze GmbH Eisenach,kein Preisblatt gefunden,https://www.evb-netze.de/veroeffentlichungen/netzdaten
 10001367,EVD - Energie-Versorgung Donaustaufer Straße GmbH,kein Preisblatt gefunden,https://www.evd-regensburg.de/
 10001577,EVI Energieversrogung Hildesheim GmbH & Co. KG,kein Preisblatt gefunden,https://www.evi-netz.de/netz/Service/Netzinformationen/Stromnetz/Aktuelle-Netzentgelte-Strom.html
 10001543,EZV Energie- und Service GmbH & Co. KG Untermain,kein Preisblatt gefunden,https://ezv-energie.de/netz/stromnetz/
 10001575,Elektra-Genossenschaft Effeltrich eG,kein Preisblatt gefunden,https://www.elektra-effeltrich.de/notseite/index.html
+10001815,Elektra-Genossenschaft Pinzberg e.G.,kein Preisblatt gefunden,https://www.elektra-pinzberg.de/
 10001372,Elektrizitäts-Genossenschaft schonstett eG,kein Preisblatt gefunden,https://eg-schonstett.de/formulare-und-downloads/
 10001677,Elektrizitätsgenossenschaft Engelsberg eG,kein Preisblatt gefunden,https://www.eg-engelsberg.de/netz/veroeffentlichungen/
 10001737,Elektrizitätsgenossenschaft Nordhalben u. Umgebung e.G.,kein Preisblatt gefunden,https://www.eg-nordhalben.de/preise-und-leistungen/
@@ -60,32 +77,52 @@ operator_id,operator,reason,page
 10001505,Elektrizitätswerk Goldbach-Hösbach GmbH & Co. KG,kein Preisblatt gefunden,https://www.enwg-veroeffentlichungen.de/goldbach/Netze/Stromnetz/Netzzugang-Entgelte.html
 10001686,Elektrizitätswerk Max Peissker,kein Preisblatt gefunden,https://max-peissker.de/?page_id=103
 10001215,Elektrizitätswerk Oberwössen eG,kein Preisblatt gefunden,https://www.ew-oberwoessen.de/preisbl%C3%A4tter-tarife/netznutzung/
+10003004,Elektrizitätswerk Rohrdorf Josef Haimmerer,kein Preisblatt gefunden,https://www.e-werk-haimmerer.de/stromnetz
+10003233,Elektrizitätswerk Wörth a. d. Donau Rupert Heider & Co. KG,kein Preisblatt gefunden,https://www.heider-energie.de/elektrizitaetswerk/netznutzung/netznutzungsentgelte?layout=blog
 10001486,Elektrizitätswerk des Kantons Schaffhausen AG,kein Preisblatt gefunden,https://www.eks.ch/downloads
+10003087,Elektrizitätswerke Schönau Netze GmbH,kein Preisblatt gefunden,https://netze.ews-schoenau.de/stromnetz/geschaeftskunden/lieferanten/
 10001337,Energie- und Bäderbetrieb -Elektrizitätsversorgung- Hauenstein,kein Preisblatt gefunden,https://energiehauenstein.de/netz/
+10003017,Energienetze Bayern GmbH,kein Preisblatt gefunden,https://www.energienetze-bayern.com/de/strom/netzzugang.html
+10003671,Energiequelle GmbH & Co. Windpark Feldheim 2006 KG,kein Preisblatt gefunden,https://www.energiequelle.de/wp-feldheim
+10003416,Energieversorgung Putzbrunn GmbH & Co. KG,kein Preisblatt gefunden,https://www.energieversorgung-putzbrunn.de/de/strom/netzzugang/netzentgelte.html
 10001366,Energiewerk Meckenheim,kein Preisblatt gefunden,https://www.ewerk-meckenheim-pfalz.de/html/versorgungsnetz_strom/versorgungsnetz_strom.html
 10001488,Erlanger Stadtwerke Aktiengesellschaft,kein Preisblatt gefunden,https://netze.estw.de/de/Stromnetz/Netzzugang-Entgelte/
 10000052,EwR - Elektrizitätswerke Rohmund GmbH,kein Preisblatt gefunden,
 10001778,Fischer Strom KG,kein Preisblatt gefunden,https://www.fischerstrom.de/
 10001287,Freitaler Stadtwerke GmbH,kein Preisblatt gefunden,https://www.ftl-stadtwerke.de/netz/netzzugang/strom/
+10011294,GIG energy services GmbH,kein Preisblatt gefunden,https://gig24.com/
 10001436,"Gemeindewerke Dudenhofen, E-Werk",kein Preisblatt gefunden,https://werke.vgrd.de/formularcenter/
 10001523,Gemeindewerke Gangkofen,kein Preisblatt gefunden,https://www.gangkofen.de/netznutzungsentgelte-ab-dem-01012026
+10014059,Gemeindewerke Langenpreising GmbH & Co. KG,kein Preisblatt gefunden,https://www.gemeindewerke-langenpreising.de/stromnetz/netznutzung/
 10001606,Gemeindewerke Nüdlingen,kein Preisblatt gefunden,https://www.nuedlingen.de/gemeindewerke/stromversorgung/netz/1969.Informationen-Netz.html
 10001127,Gemeindewerke Pleinfeld,kein Preisblatt gefunden,https://gw-pleinfeld.de/
+10001853,Gemeindewerke Schwarzenbruck GmbH (GWS),kein Preisblatt gefunden,https://www.schwarzenbruck-gw.de/netze/stromnetz
+10003324,Gemeindewerke Wadgassen GmbH,kein Preisblatt gefunden,https://gemeindewerke-wadgassen.de/strom/
 10001544,Gemeindewerke Waging a. See,kein Preisblatt gefunden,https://www.gemeindewerke-waging.de/netznutzung/
+10003402,Kommunale Energienetze Inn-Salzach GmbH,kein Preisblatt gefunden,https://ken-is.de/downloads/
 10001720,Kraftwerk Köhlgartenwiese GmbH,kein Preisblatt gefunden,https://www.koehlgartenwiese.de/netze/dokumente/
 10001574,Markt Egloffstein,kein Preisblatt gefunden,https://www.egloffstein.de/seite/de/markt/666/-/Netzbetrieb.html
 10001681,Markt Frammersbach,kein Preisblatt gefunden,https://www.frammersbach.de/seite/fm/cns261a66b942c66d/1214/-/Preisblaetter_Netznutzungsentgelte.html
 10001674,Markt Obernzell Elektrizitätsversorgungsunternehmen,kein Preisblatt gefunden,https://www.obernzell.de/buergerservice/einrichtungen/strom/strom-netz?cHash=beb049ee2aa44227c3457b2882a2050d&print=1
 10001645,Mitteldeutsche Netzgesellschaft Strom mbH,kein Preisblatt gefunden,https://www.mitnetz-strom.de/energie-beziehen/netznutzung/entgelte-f%C3%BCr-netznutzung
+10001915,N-ERGIE Netz GmbH,kein Preisblatt gefunden,https://www.n-ergie-netz.de/n-ergie-netz/veroeffentlichungen/netzentgelte/%21ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_QIMPd29gg18_X1c3AzMTBxDDE3DHL3N3cz1C7IdFQGJhrpx/
+10003322,Netzgesellschaft Forst (Lausitz) mbH & Co. KG,kein Preisblatt gefunden,https://www.netzgesellschaft-forst.de/veroeffentlichungspflichten/strom/
+10003148,Netzgesellschaft Lübbecke mbH,kein Preisblatt gefunden,https://www.netzgesellschaft-luebbecke.de/netze/strom
+10013580,Netzgesellschaft Panketal GmbH,kein Preisblatt gefunden,https://www.panketal-netz.de/de/netzgesellschaft_panketal/netzinformation/netzentgelte/netzentgelte.html
 10001813,Netzgesellschaft Schwerin mbH,kein Preisblatt gefunden,https://www.ngs-schwerin.de/fuer-verbraucher/ihre-ansprechpartner/netzentgelte-verbraucher
+10008927,Obermaier & Gerg Grundstücksverwaltungs KG,kein Preisblatt gefunden,https://www.glonntalstrom.de/netzveroeffentlichungen.html
+10013586,Queichtal Energie Offenbach Netz GmbH,kein Preisblatt gefunden,https://qeo-netz.de/strom/netznutzung/
 10001385,Raiffeisenbank Altmühl-Jura eG,kein Preisblatt gefunden,https://stromversorgung-greding.de/netz/netzentgelte/
+10001817,Rheinische NETZGesellschaft mbH,kein Preisblatt gefunden,https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/
 10001404,SWR Energie GmbH & Co. KG,kein Preisblatt gefunden,https://www.stadtwerke-roedental.de/strom-stromversorger-oekostrom/stromnetz/
 10001470,SWW Wunsiedel GmbH,kein Preisblatt gefunden,https://www.gipsprojekt.de/featureGips/Gips?Anwendung=EnWGKnotenAnzeigen&Mandantkuerzel=SWWWunsiedel&Navigation=J&PrimaryId=311901
+10002941,SachsenNetze GmbH,kein Preisblatt gefunden,https://www.sachsen-netze.de/netzzugang/strom/netzentgelte
 10001726,Stadtwerke Bad Herrenalb GmbH,kein Preisblatt gefunden,https://www.stw-badherrenalb.de/de/stadtwerke/netzbetrieb/
 10001762,Stadtwerke Bad Rodach,kein Preisblatt gefunden,https://www.stw-bad-rodach.de/strom/strom-netz/
 10001194,Stadtwerke Bernau GmbH,kein Preisblatt gefunden,https://www.stadtwerke-bernau.de/netz/stromnetz/netzzugang.html
 10001460,Stadtwerke Borken/Westf. GmbH,kein Preisblatt gefunden,https://www.stadtwerke-borken.de/netze/netzzugang-/-entgelte
 10001594,Stadtwerke Cham GmbH,kein Preisblatt gefunden,https://www.stadtwerke-cham.de/produkte/strom/netz/
+10001855,Stadtwerke Gotha Netz GmbH,kein Preisblatt gefunden,https://www.gothaer-stadtwerke-netz.de/partner/lieferanten-stromnetz/netzentgelte.html
 10001142,Stadtwerke Haltern am See GnbH,kein Preisblatt gefunden,https://stadtwerke-haltern.de/netzbetreiber/strom/
 10001475,Stadtwerke Havelberg GmbH,kein Preisblatt gefunden,https://stadtwerke-havelberg.de/unser-netz/strom/netznutzungsentgelte.html
 10001588,Stadtwerke Lauterbach GmbH,kein Preisblatt gefunden,https://stadtwerke-lauterbach.de/netze/strom/
@@ -96,8 +133,11 @@ operator_id,operator,reason,page
 10001320,Stadtwerke Neustrelitz GmbH,kein Preisblatt gefunden,https://strom.stadtwerke-neustrelitz.de/netz/
 10001493,Stadtwerke Niesky GmbH,kein Preisblatt gefunden,https://www.stadtwerke-niesky.de/Netznutzungsentgelte.html
 10000930,Stadtwerke Norderstedt,kein Preisblatt gefunden,
+10007113,Stadtwerke Oldenburg in Holstein GmbH,kein Preisblatt gefunden,https://www.swo-holstein.de/Netzzugang_Entgelte.html
 10001325,Stadtwerke Rhede GmbH,kein Preisblatt gefunden,https://netze.stadtwerke-rhede.de/privat-gewerbekunden/netznutzung-strom
+10003010,Stadtwerke Rostock Netzgesellschaft mbH,kein Preisblatt gefunden,https://www.swrng.de/nutzen/netznutzung
 10000192,Stadtwerke Roth,kein Preisblatt gefunden,
+10007064,Stadtwerke Schwarzenbach an der Saale,kein Preisblatt gefunden,https://www.stadtwerke-schwarzenbach.de/pflichtangaben-und-downloads/pflichtangaben-stromnetz
 10001216,Stadtwerke Schüttorf-Emsbüren GmbH,kein Preisblatt gefunden,https://www.swse.de/netz/netzinformationen-strom
 10001183,Stadtwerke Soest GmbH,kein Preisblatt gefunden,https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte
 10000096,Stadtwerke Sulzbach Saar GmbH,kein Preisblatt gefunden,
@@ -107,233 +147,20 @@ operator_id,operator,reason,page
 10001596,Stadtwerke Wachenheim,kein Preisblatt gefunden,https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/
 10001736,Stadtwerke Warburg GmbH,kein Preisblatt gefunden,https://stadtwerke-warburg.de/service/downloads/strom/
 10001469,Stadtwerke Windsbach,kein Preisblatt gefunden,https://www.stadtwerke-windsbach.de/tarife-gebuehren/netzentgelte
+10013681,Stadtwerke Witten Mittelspannungsnetz GmbH,kein Preisblatt gefunden,https://netze.stadtwerke-witten.de/mittelspannung/netznutzung
 10001258,Stadtwerke Zirndorf GmbH,kein Preisblatt gefunden,https://www.stadtwerke-zirndorf.de/netze/strom/netznutzung.html
 10001563,Statdtwerk Jülich GmbH,kein Preisblatt gefunden,https://netz.stadtwerke-juelich.de/fuer-energieverbraucher/fuer-netznutzer-strom/gas
+10014079,Stromnetz Erdinger und Freisinger Land GmbH & Co. KG,kein Preisblatt gefunden,https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/Netz-Stromnetz-Erdinger-Freisinger-Land/Entgelte-Netzzugang.html
 10001725,Stromversorgung Zerbst GmbH & Co. KG,kein Preisblatt gefunden,https://www.stadtwerke-zerbst.de/svz/netzentgelte/
 10001335,Städtische Betriebswerke Luckenwalde GmbH,kein Preisblatt gefunden,https://www.sbl-gmbh.net/netze/luckenwalde-netze-netznutzung/netznutzung-strom/
+10003096,Städtische Werke Borna Netz GmbH,kein Preisblatt gefunden,https://www.stadtwerke-borna-netz.de/stromnetz/netztarife/
 10001481,VW Kraftwerk GmbH,kein Preisblatt gefunden,https://www.vw-kraftwerk.de/transparenz
 10001189,Versorgungsbetrieb Waldbüttelbrunn GmbH,kein Preisblatt gefunden,https://www.vwg-energie.de/portfolio/netz-strom/
+10006794,Vorarlberger Energienetze GmbH,kein Preisblatt gefunden,https://www.vorarlbergnetz.at/entgelte-strom.htm
+10003007,WEMAG Netz GmbH,kein Preisblatt gefunden,https://www.wemag-netz.de/netzentgelte-strom-geschaeftskunden-0
+10008337,WEV Warendorfer Energieversorgung GmbH,kein Preisblatt gefunden,https://www.stadtwerke-warendorf.de/Netze/Stromnetz/Netzentgelte.html
+10003737,Werraenergie GmbH,kein Preisblatt gefunden,https://www.werraenergie.de/de/netz/stromnetz/netzentgelte
 10001406,Westenthanner Energieversorgung GmbH,kein Preisblatt gefunden,https://ew-westenthanner.de/netzzugang/
 10001607,nvb Nordhorner Versorgungsbetriebe GmbH,kein Preisblatt gefunden,https://nvb-netz.de/veroeffentlichungen/
+10007066,swa Netze GmbH,kein Preisblatt gefunden,https://www.swa-netze.de/sparten/strom/netzzugang-strom/
 10001614,Überlandzentrale Wörth/I.-Altheim Netz Aktiengesellschaft,kein Preisblatt gefunden,https://www.uezw-energie.de/uezw-netz/netznutzung/
-10003221,ASCANETZ GmbH,noch nicht gesucht,
-10001863,AVU Netz GmbH,noch nicht gesucht,
-10011303,Ahrtal-Werke GmbH,noch nicht gesucht,
-10011288,Alzchem Netz GmbH,noch nicht gesucht,
-10010461,Avacon Netz GmbH,noch nicht gesucht,
-10014072,BASF Schwarzheide GmbH,noch nicht gesucht,
-10003897,BIGGE ENERGIE GmbH & Co. KG,noch nicht gesucht,
-10003619,BNG - Butzbacher Netzbetrieb GmbH & Co. KG,noch nicht gesucht,
-10002953,BTT Bauteam Tretzel GmbH,noch nicht gesucht,
-10007120,Bauer Netz GmbH & Co. KG,noch nicht gesucht,
-10012184,Blomberg Netz GmbH & Co. KG,noch nicht gesucht,
-10001858,Bonn-Netz GmbH,noch nicht gesucht,
-10003386,Braunschweiger Netz GmbH,noch nicht gesucht,
-10011648,CPM Netz GmbH,noch nicht gesucht,
-10003780,Covestro Brunsbüttel Energie GmbH,noch nicht gesucht,
-10003913,Creos Deutschland GmbH,noch nicht gesucht,
-10003486,DB Energie GmbH,noch nicht gesucht,
-10001880,Dortmunder Netz GmbH,noch nicht gesucht,
-10003990,EAM Netz GmbH,noch nicht gesucht,
-10003205,EGC Energie- und Gebäudetechnik Control GmbH & Co. KG,noch nicht gesucht,
-10001826,ELE Verteilnetz GmbH,noch nicht gesucht,
-10002997,ENA Energienetze Apolda GmbH,noch nicht gesucht,
-10007117,ENERVIE Vernetzt GmbH,noch nicht gesucht,
-10003172,ENGIE Deutschland GmbH,noch nicht gesucht,
-10001821,ENWG Energienetze Weimar GmbH & Co.KG,noch nicht gesucht,
-10001851,EVB Netze GmbH Eisenach,noch nicht gesucht,
-10003755,EVE Netz GmbH,noch nicht gesucht,
-10002954,EWR Netz GmbH,noch nicht gesucht,
-10003090,EWR Netze GmbH,noch nicht gesucht,
-10001815,Elektra-Genossenschaft Pinzberg e.G.,noch nicht gesucht,
-10006795,Elektrizitätsnetze Allgäu GmbH,noch nicht gesucht,
-10003004,Elektrizitätswerk Rohrdorf Josef Haimmerer,noch nicht gesucht,
-10003233,Elektrizitätswerk Wörth a. d. Donau Rupert Heider & Co. KG,noch nicht gesucht,
-10003087,Elektrizitätswerke Schönau Netze GmbH,noch nicht gesucht,
-10003213,EnR Energienetze Rudolstadt GmbH,noch nicht gesucht,
-10003144,Energie Südwest Netz GmbH,noch nicht gesucht,
-10003295,Energie- und Wasserversorgung Hamm GmbH,noch nicht gesucht,
-10003017,Energienetze Bayern GmbH,noch nicht gesucht,
-10003218,Energienetze Berlin GmbH,noch nicht gesucht,
-10008552,Energienetze Offenbach GmbH,noch nicht gesucht,
-10003671,Energiequelle GmbH & Co. Windpark Feldheim 2006 KG,noch nicht gesucht,
-10003890,Energieversorgung Filstal GmbH & Co. KG,noch nicht gesucht,
-10003729,Energieversorgung Guben GmbH,noch nicht gesucht,
-10001870,Energieversorgung Halle Netz GmbH,noch nicht gesucht,
-10006778,Energieversorgung Klettgau-Rheintal GmbH,noch nicht gesucht,
-10003416,Energieversorgung Putzbrunn GmbH & Co. KG,noch nicht gesucht,
-10001877,Energieversorgung Rottenburg a. N. GmbH,noch nicht gesucht,
-10003230,Energieversorgung Rüsselsheim GmbH,noch nicht gesucht,
-10003170,Eurogate Technical Services GmbH,noch nicht gesucht,
-10006804,FairNetz GmbH,noch nicht gesucht,
-10003699,GELSENWASSER Energienetze GmbH,noch nicht gesucht,
-10011294,GIG energy services GmbH,noch nicht gesucht,
-10014059,Gemeindewerke Langenpreising GmbH & Co. KG,noch nicht gesucht,
-10001853,Gemeindewerke Schwarzenbruck GmbH (GWS),noch nicht gesucht,
-10003324,Gemeindewerke Wadgassen GmbH,noch nicht gesucht,
-10002848,Greizer Energienetze GmbH,noch nicht gesucht,
-10003748,Hanau Netz GmbH,noch nicht gesucht,
-10002813,Harz Energie Netz GmbH,noch nicht gesucht,
-10003978,IGS Netze GmbH,noch nicht gesucht,
-10003739,InfraLeuna GmbH,noch nicht gesucht,
-10001912,InfraServ GmbH & Co. Wiesbaden KG,noch nicht gesucht,
-10011292,Infraserv Gendorf Netze GmbH,noch nicht gesucht,
-10003235,Infrastrukturbetrieb der Stadt Arneburg Eigenbetrieb,noch nicht gesucht,
-10007071,KEEP - Kommunale Eisenberger Energiepartner GmbH,noch nicht gesucht,
-10003098,KommEnergie GmbH,noch nicht gesucht,
-10003402,Kommunale Energienetze Inn-Salzach GmbH,noch nicht gesucht,
-10012048,LeineNetz GmbH,noch nicht gesucht,
-10003756,Leitungspartner GmbH,noch nicht gesucht,
-10002846,MVV Netze GmbH,noch nicht gesucht,
-10003071,Mainfranken Netze GmbH,noch nicht gesucht,
-10007735,Mainnetz GmbH,noch nicht gesucht,
-10008161,Mainsite GmbH & Co. KG,noch nicht gesucht,
-10003079,Mainzer Netze GmbH,noch nicht gesucht,
-10003011,Mittelhessen Netz GmbH,noch nicht gesucht,
-10001915,N-ERGIE Netz GmbH,noch nicht gesucht,
-10001872,NETZE Bad Langensalza GmbH,noch nicht gesucht,
-10003465,NGN Netzgesellschaft Niederrhein mbH,noch nicht gesucht,
-10003031,NHF Netzgesellschaft Heilbronn-Franken mbH,noch nicht gesucht,
-10010880,NHL Netzgesellschaft Heilbronner Land GmbH & Co. KG,noch nicht gesucht,
-10014023,Nahwerk Energie GmbH & Co. KG,noch nicht gesucht,
-10011666,Netcur GmbH,noch nicht gesucht,
-10001882,Netz Leipzig GmbH,noch nicht gesucht,
-10006792,Netzbetrieb Hirschberg GmbH & Co. KG,noch nicht gesucht,
-10001913,Netze Duisburg GmbH,noch nicht gesucht,
-10003521,Netze Hechingen GmbH & Co. KG,noch nicht gesucht,
-10001891,Netze Magdeburg GmbH,noch nicht gesucht,
-10002974,Netze ODR GmbH,noch nicht gesucht,
-10001887,Netzgesellschaft Ahlen mbH,noch nicht gesucht,
-10001829,Netzgesellschaft Bitterfeld-Wolfen mbH,noch nicht gesucht,
-10003055,Netzgesellschaft Düsseldorf mbH,noch nicht gesucht,
-10003322,Netzgesellschaft Forst (Lausitz) mbH & Co. KG,noch nicht gesucht,
-10003164,Netzgesellschaft Frankfurt (Oder) mbH,noch nicht gesucht,
-10003506,Netzgesellschaft Gütersloh mbH,noch nicht gesucht,
-10003148,Netzgesellschaft Lübbecke mbH,noch nicht gesucht,
-10013580,Netzgesellschaft Panketal GmbH,noch nicht gesucht,
-10003767,Netzgesellschaft Potsdam GmbH,noch nicht gesucht,
-10003088,Netzwerke Merzig GmbH,noch nicht gesucht,
-10003151,Netzwerke Saarlouis GmbH,noch nicht gesucht,
-10010846,NordNetz GmbH,noch nicht gesucht,
-10001824,Nordhausen Netz GmbH,noch nicht gesucht,
-10003047,Oberhausener Netzgesellschaft mbH,noch nicht gesucht,
-10008927,Obermaier & Gerg Grundstücksverwaltungs KG,noch nicht gesucht,
-10003384,Osterholzer Stadtwerke GmbH & Co. KG,noch nicht gesucht,
-10011705,Outletcity AG,noch nicht gesucht,
-10003001,PVU Energienetze GmbH,noch nicht gesucht,
-10002992,Pfalzwerke Netz AG,noch nicht gesucht,
-10013586,Queichtal Energie Offenbach Netz GmbH,noch nicht gesucht,
-10002917,REDINET Burgenland GmbH,noch nicht gesucht,
-10013435,RWL - Regionalwerke Wolfhager Land GmbH,noch nicht gesucht,
-10003013,Regensburg Netz GmbH,noch nicht gesucht,
-10003828,Regionalnetze Linzgau GmbH,noch nicht gesucht,
-10006789,Regionalwerk Bodensee Netze GmbH & Co. KG,noch nicht gesucht,
-10008368,Remstalwerk Netzgesellschaft mbH,noch nicht gesucht,
-10001817,Rheinische NETZGesellschaft mbH,noch nicht gesucht,
-10003129,SSW Netz GmbH,noch nicht gesucht,
-10003039,SWE Netz GmbH,noch nicht gesucht,
-10003627,SWE Netz GmbH,noch nicht gesucht,
-10003622,SWK Stadtwerke Kaiserslautern Versorgungs-AG,noch nicht gesucht,
-10013891,SWL Energienetz- und Entsorgungsgesellschaft mbH,noch nicht gesucht,
-10003110,SWL Verteilungsnetzgesellschaft mbH,noch nicht gesucht,
-10003112,SWL Übertragungsnetzgesellschaft mbH,noch nicht gesucht,
-10003782,SWO Netz GmbH,noch nicht gesucht,
-10003122,SWS Netze GmbH,noch nicht gesucht,
-10012361,SWTE Netz GmbH & Co. KG,noch nicht gesucht,
-10003053,Saalfelder Energienetze GmbH,noch nicht gesucht,
-10002941,SachsenNetze GmbH,noch nicht gesucht,
-10001874,SachsenNetze HS.HD GmbH,noch nicht gesucht,
-10003615,Saerbecker Ver- und Entsorgungsnetzgesellschaft mbH,noch nicht gesucht,
-10003707,Stadtwerk am See GmbH & Co. KG,noch nicht gesucht,
-10007037,Stadtwerke Andernach Energie GmbH,noch nicht gesucht,
-10007090,Stadtwerke Annaberg-Buchholz Energie AG,noch nicht gesucht,
-10002962,Stadtwerke Arnstadt Netz GmbH & Co.KG,noch nicht gesucht,
-10013707,Stadtwerke Backnang GmbH,noch nicht gesucht,
-10002996,Stadtwerke Bad Bramstedt Netz GmbH,noch nicht gesucht,
-10010889,Stadtwerke Barmstedt,noch nicht gesucht,
-10003601,Stadtwerke Bochum Netz GmbH,noch nicht gesucht,
-10003600,Stadtwerke Brunsbüttel GmbH,noch nicht gesucht,
-10001910,Stadtwerke Burg Energienetze GmbH,noch nicht gesucht,
-10003216,Stadtwerke Burgdorf Netz GmbH,noch nicht gesucht,
-10014067,Stadtwerke Böblingen GmbH & Co. KG,noch nicht gesucht,
-10003284,Stadtwerke Dillingen/Saar Netzgesellschaft mbH,noch nicht gesucht,
-10012181,Stadtwerke Ditzingen GmbH & Co. KG,noch nicht gesucht,
-10013892,Stadtwerke EVB Huntetal Netz GmbH,noch nicht gesucht,
-10012360,Stadtwerke Elm-Lappwald GmbH,noch nicht gesucht,
-10001822,Stadtwerke Geldern Netz GmbH,noch nicht gesucht,
-10001899,Stadtwerke Georgsmarienhütte Netz GmbH,noch nicht gesucht,
-10001855,Stadtwerke Gotha Netz GmbH,noch nicht gesucht,
-10010250,Stadtwerke Greifswald GmbH,noch nicht gesucht,
-10007135,Stadtwerke Heiligenhaus GmbH,noch nicht gesucht,
-10003719,Stadtwerke Hettstedt GmbH,noch nicht gesucht,
-10003019,Stadtwerke Husum Netz GmbH,noch nicht gesucht,
-10010580,Stadtwerke Jena Netze GmbH,noch nicht gesucht,
-10003568,Stadtwerke Kaltenkirchen GmbH,noch nicht gesucht,
-10002798,Stadtwerke Karlsruhe Netzservice GmbH,noch nicht gesucht,
-10003419,Stadtwerke Landsberg KU,noch nicht gesucht,
-10010678,Stadtwerke Lehrte GmbH,noch nicht gesucht,
-10007169,Stadtwerke Leine-Solling GmbH,noch nicht gesucht,
-10003999,Stadtwerke Lippe-Weser Service GmbH & Co. KG,noch nicht gesucht,
-10003102,Stadtwerke Ludwigsburg-Kornwestheim GmbH,noch nicht gesucht,
-10007134,Stadtwerke Metzingen,noch nicht gesucht,
-10001868,Stadtwerke Mühlhausen Netz GmbH,noch nicht gesucht,
-10002990,Stadtwerke Nordfriesland - Netz GmbH,noch nicht gesucht,
-10012372,Stadtwerke Olching Stromnetz GmbH & Co. KG,noch nicht gesucht,
-10007113,Stadtwerke Oldenburg in Holstein GmbH,noch nicht gesucht,
-10003105,Stadtwerke Ostmünsterland GmbH & Co. KG,noch nicht gesucht,
-10003896,Stadtwerke Pirna Energie GmbH,noch nicht gesucht,
-10003461,Stadtwerke Prenzlau GmbH,noch nicht gesucht,
-10003010,Stadtwerke Rostock Netzgesellschaft mbH,noch nicht gesucht,
-10007064,Stadtwerke Schwarzenbach an der Saale,noch nicht gesucht,
-10003168,Stadtwerke Schwerte GmbH,noch nicht gesucht,
-10011649,Stadtwerke Service Meerbusch Willich GmbH & Co. KG,noch nicht gesucht,
-10003219,Stadtwerke Springe GmbH,noch nicht gesucht,
-10011049,Stadtwerke Steinfurt GmbH,noch nicht gesucht,
-10003074,Stadtwerke Suhl/Zella-Mehlis Netz GmbH,noch nicht gesucht,
-10003785,Stadtwerke Velten GmbH,noch nicht gesucht,
-10011102,Stadtwerke Vlotho Stromnetz GmbH,noch nicht gesucht,
-10003173,Stadtwerke Weißenfels Energienetze GmbH,noch nicht gesucht,
-10003101,Stadtwerke Wiesbaden Netz GmbH,noch nicht gesucht,
-10013681,Stadtwerke Witten Mittelspannungsnetz GmbH,noch nicht gesucht,
-10011251,Stauferwerk GmbH & Co. KG,noch nicht gesucht,
-10003157,Strom- und Gasnetz Wismar GmbH,noch nicht gesucht,
-10003667,Stromkontor Netzgesellschaft mbH,noch nicht gesucht,
-10003062,Stromkontor Rostock Port GmbH,noch nicht gesucht,
-10014079,Stromnetz Erdinger und Freisinger Land GmbH & Co. KG,noch nicht gesucht,
-10001835,Stromnetz Hamburg GmbH,noch nicht gesucht,
-10007080,Stromnetz Kulmbach GmbH & Co. KG,noch nicht gesucht,
-10011287,Stromnetz Pullach GmbH,noch nicht gesucht,
-10007081,Stromnetz Weiden i. d. OPf. GmbH & Co. KG,noch nicht gesucht,
-10012373,Stromnetz Weilheim GmbH & Co. KG,noch nicht gesucht,
-10003426,Stromnetzgesellschaft Herrenberg mbH & Co. KG,noch nicht gesucht,
-10007078,Stromversorgung Pfaffenhofen a.d. llm GmbH & Co.KG,noch nicht gesucht,
-10003096,Städtische Werke Borna Netz GmbH,noch nicht gesucht,
-10003572,Städtische Werke Netz+Service GmbH,noch nicht gesucht,
-10001832,TEN Thüringer Energienetze GmbH & Co. KG,noch nicht gesucht,
-10002977,TWL Netze GmbH,noch nicht gesucht,
-10003091,TWS Netz GmbH,noch nicht gesucht,
-10002915,Thüga Energienetze GmbH,noch nicht gesucht,
-10003018,VSE Verteilnetz GmbH,noch nicht gesucht,
-10003104,Veolia Industriepark Deutschland GmbH,noch nicht gesucht,
-10003127,VersorgungsBetriebe Elbe GmbH,noch nicht gesucht,
-10006798,Versorgungswerke Heddesheim GmbH & Co. KG,noch nicht gesucht,
-10003434,Verteilnetz Plauen GmbH,noch nicht gesucht,
-10003330,Verteilnetze Energie Weißenhorn GmbH & Co. KG,noch nicht gesucht,
-10006794,Vorarlberger Energienetze GmbH,noch nicht gesucht,
-10003007,WEMAG Netz GmbH,noch nicht gesucht,
-10008337,WEV Warendorfer Energieversorgung GmbH,noch nicht gesucht,
-10010973,WeilerWärme eG,noch nicht gesucht,
-10003737,Werraenergie GmbH,noch nicht gesucht,
-10006808,Westfalen Weser Netz GmbH,noch nicht gesucht,
-10003745,YNCORIS GmbH & Co. KG,noch nicht gesucht,
-10003005,badenovaNETZE GmbH,noch nicht gesucht,
-10012071,e-netz Südhessen AG,noch nicht gesucht,
-10003099,e.wa.riss Netze GmbH,noch nicht gesucht,
-10002966,enercity Netz GmbH,noch nicht gesucht,
-10003021,energis-Netzgesellschaft mbH,noch nicht gesucht,
-10003043,ews - Netz GmbH,noch nicht gesucht,
-10001893,inetz GmbH,noch nicht gesucht,
-10014021,netzplus GmbH & Co. KG,noch nicht gesucht,
-10001836,ovag Netz GmbH,noch nicht gesucht,
-10007066,swa Netze GmbH,noch nicht gesucht,
-10001904,Überlandwerk Mittelbaden GmbH & Co. KG,noch nicht gesucht,
