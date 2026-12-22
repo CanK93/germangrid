@@ -69,6 +69,35 @@ operator_id,sha256,cell,value,note
 10000900,481f906b4330,,,wie gedruckt
 10000929,c5fe8dce179a,,,wie gedruckt
 10001002,1cb1212e9aa9,,,"3,09 ist ein loser Rest im Tabellenkopf"
+10001015,c6ceed051b79,MS.lp_unter_2500,26.04,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.ap_unter_2500,7.02,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.lp_ab_2500,178.15,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.ap_ab_2500,0.94,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.lp_monat,29.69,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.ap_monat,0.94,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.lp_unter_2500,32.13,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.ap_unter_2500,8.69,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.lp_ab_2500,220.64,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.ap_ab_2500,1.15,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.lp_monat,36.77,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.ap_monat,1.15,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.lp_unter_2500,38.21,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.ap_unter_2500,10.35,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.lp_ab_2500,263.12,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.ap_ab_2500,1.36,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.lp_monat,43.85,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.ap_monat,1.36,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.slp_grundpreis,98,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.slp_arbeitspreis,6.54,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul1_reduzierung,116.28,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul2_arbeitspreis,2.62,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul3_standard,6.54,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul3_hoch,13.08,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul3_niedrig,2.60,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.high,"1,4 08:15-09:30",direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.high,"1,4 18:30-20:00",direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.low,"1,4 00:00-06:30",direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.low,"1,4 23:15-24:00",direkt auf der Webseite abgelesen
 10001094,1757f7b8620c,,,wie gedruckt
 10001103,c935dc19298f,,,HS/MS unter 2.500 h nicht im Blatt
 10001107,bdca16d454d2,NS.slp_grundpreis,87.6,Seite 8

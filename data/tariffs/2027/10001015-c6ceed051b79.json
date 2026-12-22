@@ -17,25 +17,80 @@
   "publication_status": "unknown",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
- "core": [],
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 26.04,
+   "ap_unter_2500": 7.02,
+   "lp_ab_2500": 178.15,
+   "ap_ab_2500": 0.94,
+   "lp_monat": 29.69,
+   "ap_monat": 0.94,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 32.13,
+   "ap_unter_2500": 8.69,
+   "lp_ab_2500": 220.64,
+   "ap_ab_2500": 1.15,
+   "lp_monat": 36.77,
+   "ap_monat": 1.15,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 38.21,
+   "ap_unter_2500": 10.35,
+   "lp_ab_2500": 263.12,
+   "ap_ab_2500": 1.36,
+   "lp_monat": 43.85,
+   "ap_monat": 1.36,
+   "slp_grundpreis": 98.0,
+   "slp_arbeitspreis": 6.54,
+   "modul1_reduzierung": 116.28,
+   "modul2_arbeitspreis": 2.62,
+   "modul3_standard": 6.54,
+   "modul3_hoch": 13.08,
+   "modul3_niedrig": 2.6,
+   "pages": [
+    1
+   ]
+  }
+ ],
  "issues": [
   {
-   "severity": "error",
+   "severity": "hint",
    "code": "no_text",
-   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
    "page": null
   },
   {
    "severity": "hint",
    "code": "status_unknown",
    "message": "Weder vorläufig noch endgültig angegeben",
-   "page": null
-  },
-  {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
    "page": null
   }
  ],
@@ -46,7 +101,48 @@
  "not_prices": [],
  "values_on_pages": 0,
  "skipped_pages": [],
- "windows": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "08:15",
+   "end": "09:30"
+  },
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "18:30",
+   "end": "20:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:30"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "23:15",
+   "end": "24:00"
+  }
+ ],
  "usage": {
   "gpt-6-luna": {
    "requests": 1,
