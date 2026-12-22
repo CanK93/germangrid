@@ -1,40 +1,44 @@
-"""Temporär: Sonderfälle im Browser, zwei Ebenen tief."""
-import re
+"""Temporär: Restfälle."""
+import base64, json, re
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urljoin, urlsplit, unquote
+from urllib.parse import unquote
+import pymupdf
 from germangrid import acquire as a
 from playwright.sync_api import sync_playwright
 c = a.client()
-for u in ("https://www.stadtwerke-zirndorf.de/fileadmin/user_upload/dokumente/strom/netznutzung/2027_Netzentgelt_KLM_Strom.pdf",
-          "https://stadtwerke-havelberg.de/index.php?option=com_dropfiles&task=frontfile.download&id=188&catid=16"):
-    r = a.fetch(c, u, attempts=1); print("RAW", r.state, r.detail, r.url, r.body[:150].replace(b"\n", b" "), flush=True)
-T = {"norderstedt": ["https://www.stadtwerke-norderstedt.de/netze", "https://www.stadtwerke-norderstedt.de/"], "roth": ["https://stadtwerke-roth.de/netze/", "https://stadtwerke-roth.de/"],
- "sulzbach": ["https://www.stadtwerke-sulzbach.de/de/Netze1/Stromnetz/Netzzugang-Entgelte.html"], "konstanz": ["https://www.stadtwerke-konstanz.de/netze/infocenter/", "https://www.stadtwerke-konstanz.de/netze/"],
- "glauchau": ["https://www.stadtwerke-glauchau.de/"], "fischer": ["https://www.fischerstrom.de/"], "klingenberg": ["https://www.stadtwerke-klingenberg.de/"], "vagen": ["https://ewg-vagen.de/"],
- "covestro": ["https://www.covestro.com/de/germany/sites/brunsbuettel/energy-gmbh"], "gig": ["https://gig24.com/"], "langenpreising": ["https://www.gemeindewerke-langenpreising.de/stromnetz/"],
- "evd": ["https://www.evd-regensburg.de/"], "heilsbronn": ["https://www.heilsbronn-stadtwerke.de/strom/"], "plattling": ["https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte"], "egertal": ["https://g-ku.de/strom/"],
- "gangkofen": ["https://www.gangkofen.de/netznutzungsentgelte-ab-dem-01012026"], "rheinnetz": ["https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/"], "trier": ["https://www.sw-trier.de/", "https://www.swt.de/"], "swa": ["https://www.swa-netze.de/sparten/strom/netzzugang-strom/"],
- "nuedlingen": ["https://www.nuedlingen.de/"], "ottersberg": ["https://www.ewerk-ottersberg.de/"], "schwedt": ["https://www.stadtwerke-schwedt.de/"], "soest": ["https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte"],
- "saulgau": ["https://www.stadtwerk-badsaulgau.de/", "https://www.thuega-netze.de/marktpartner/"], "duerkheim": ["https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/"], "greding": ["https://stromversorgung-greding.de/netz/netzentgelte/"], "netzplus": ["https://www.netz.plus/strom"]}
-def one(item):
-    k, starts = item; out = [f"## {k}"]
-    with sync_playwright() as pw:
-        b = pw.chromium.launch(); ctx = b.new_context(locale="de-DE"); todo = [(0, u) for u in starts]; seen = set(); hits = {}
-        while todo and len(seen) < 9:
-            todo.sort(key=lambda x: x[0]); lvl, u = todo.pop(0)
-            if u in seen: continue
-            seen.add(u); p = ctx.new_page()
-            try:
-                r = p.goto(u, wait_until="domcontentloaded", timeout=15000); p.wait_for_timeout(1500)
-                out.append(f"  S {r.status if r else ''} {p.url[:140]}")
-                for h, t in p.eval_on_selector_all("a", "e=>e.map(x=>[x.href,(x.innerText||x.title||'').trim()])"):
-                    t = " ".join(t.split())[:110]; s = unquote(h + " " + t)
-                    if re.search(r"2027", s) and re.search(r"netz|strom|preis|entgelt|nne", s, re.I) or re.search(r"\.pdf", h, re.I) and re.search(r"netzentg|netznutz|preisbl|nne", s, re.I) and not re.search(r"20(1\d|2[0-5])", s): hits.setdefault(h, t)
-                    elif h.startswith("http") and not re.search(r"\.(pdf|docx?|xlsx?|zip|jpg)|mailto|facebook|instagram", h, re.I) and re.search(r"stromnetz|netzentgelt|netznutz|netzzugang|netze?\b|veröffentlich|veroeffentlich|entgelte", s, re.I) and urlsplit(h).netloc.split(".")[-2] in u + "netz":
-                        todo.append((lvl + 1 - 0.6 * bool(re.search(r"entgelt|preisbl", s, re.I)) - 0.3 * bool(re.search("strom", s, re.I)), h.split("#")[0]))
-            except Exception as x: out.append(f"  F {u[:120]} {str(x)[:110]}".replace("\n", " "))
-            p.close()
-        out += [f"    {t!r} {h[:250]}" for h, t in list(hits.items())[:22]]; b.close()
+ND = "https://www.stadtwerke-norderstedt.de/fileadmin/user_upload/Dokumente/Energiewirtschaftsgesetz/Strom/Lieferantenrahmenvertrag_Strom/"
+KEN = "https://ken-is.de/wp/wp-content/uploads/KEN-IS-Strom-Preisblatt-Netznutzung-2027-01-01-"
+RAW = [ND + "270101_Preisblatt_Strom.pdf", KEN + "vorlaeufig.pdf", KEN + "endgueltig.pdf", "https://ken-is.de/downloads/",
+ "http://netze.stadtwerke-glauchau.de/featureGips/sw-glauchau/EnWGTool/Stromnetz/Netzzugang__Entgelte/Aenderung_der_Netzentgelte/vorlaeufiges-Preisblatt-Netznutzung-Strom-2027.pdf",
+ "https://www.swt.de/api/media/file/SWT_NetzentgelteStrom2027.pdf"]
+def raw(u):
+    r = a.fetch(c, u, attempts=1); return f"RAW {r.state} {r.detail} {r.url} {r.body[:60]!r}"
+def dump(kv):
+    k, u = kv; r = a.fetch(c, u, attempts=2); out = [f"@@ {k} {r.state} {u}"]
+    try: doc = pymupdf.open(stream=r.body)
+    except Exception as x: return "\n".join(out + [repr(x)])
+    for n, p in enumerate(doc[:14] if not k.startswith("IMG") else doc[:6], 1):
+        t = p.get_text(sort=True)
+        if k.startswith("IMG") or len(t.strip()) < 100:
+            b = base64.b64encode(p.get_pixmap(dpi=100, colorspace=pymupdf.csGRAY).tobytes("jpeg", jpg_quality=45)).decode()
+            out += [f"IMG {k} {n} {i:04d} {b[s:s+4000]}" for i, s in enumerate(range(0, len(b), 4000))]
+        else: out += [f"-- S{n}", *(re.sub(r" {3,}", "  ", l) for l in t.splitlines() if l.strip())]
     return "\n".join(out)
-with ThreadPoolExecutor(7) as p:
-    for o in p.map(one, T.items()): print(o, flush=True)
+PAGES = ["https://www.stadtwerke-deidesheim.de/", "https://www.stadtwerke-deidesheim.de/netz/strom/", "http://www.eg-oesterweg.de/", "https://www.swa-netze.de/strom/netzzugang-und-entgelte", "https://www.swt.de/",
+ "https://www.basf.com/global/de/who-we-are/organization/locations/europe/german-sites/Schwarzheide", "https://www.stadtwerke-klingenberg.de/", "https://www.stadtwerke-konstanz.de/legal/veroeffentlichungspflichten/", "https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte", "https://www.swwachenheim.de/netzentgelte.html", "https://ken-is.de/downloads/", "https://netze.stadtwerke-witten.de/mittelspannung/netznutzung", "https://www.vorarlbergnetz.at/entgelte-strom.htm"]
+def page(u):
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); p = b.new_page(locale="de-DE"); out = [f"## {u}"]
+        try:
+            r = p.goto(u, wait_until="domcontentloaded", timeout=20000); p.wait_for_timeout(2500); out.append(f"S {r.status if r else ''} {p.url}")
+            if "plattling" in u:
+                p.get_by_text("Netznutzungsentgelte", exact=False).last.click(timeout=4000); p.wait_for_timeout(3000)
+            for f in p.frames:
+                for h, t in f.eval_on_selector_all("a", "e=>e.map(x=>[x.href,(x.innerText||x.title||'').trim()])"):
+                    if re.search(r"netz|entgelt|2027|strom|veröff|pdf", unquote(h + t), re.I): out.append(f"  {' '.join(t.split())[:90]!r} {h[:240]}")
+            t = p.inner_text("body"); i = t.find("2027"); out.append("TXT " + " ".join(t[max(0, i - 200):i + 500].split()) if i >= 0 else "TXT kein 2027")
+        except Exception as x: out.append(f"F {str(x)[:140]}".replace("\n", " "))
+        b.close(); return "\n".join(list(dict.fromkeys(out))[:60])
+with ThreadPoolExecutor(8) as p:
+    for g in (p.map(raw, RAW), p.map(page, PAGES), p.map(dump, json.load(open("urls.json")).items())):
+        for o in g: print(o, flush=True)
