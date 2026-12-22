@@ -15,7 +15,7 @@ on:
         description: Zeitbudget der Auswertung in Minuten
         default: '60'
       operator:
-        description: Nur diese Betriebsnummer
+        description: Nur diese Betriebsnummern (mit Leerzeichen getrennt)
         default: ''
       provider:
         description: KI für die Auswertung (openai ist kostenpflichtig)
@@ -74,7 +74,11 @@ jobs:
         run: python -m germangrid register
       - name: Preisblätter beschaffen
         continue-on-error: true
-        run: python -m germangrid acquire --year "$YEAR" ${OPERATOR:+--operator "$OPERATOR"}
+        run: |
+          for id in ${OPERATOR:-all}; do
+            [ "$id" = all ] && id=
+            python -m germangrid acquire --year "$YEAR" ${id:+--operator "$id"}
+          done
       - name: Fehlende Quellen suchen
         if: env.DISCOVER != '0'
         continue-on-error: true
@@ -82,7 +86,11 @@ jobs:
       - name: Auswerten
         id: extract
         continue-on-error: true
-        run: python -m germangrid extract --year "$YEAR" --max-minutes "$MINUTES" ${OPERATOR:+--operator "$OPERATOR"} ${FORCE:+--force}
+        run: |
+          for id in ${OPERATOR:-all}; do
+            [ "$id" = all ] && id=
+            python -m germangrid extract --year "$YEAR" --max-minutes "$MINUTES" ${id:+--operator "$id"} ${FORCE:+--force}
+          done
       - name: PDFs und Zwischenstände sichern
         if: always()
         uses: actions/cache/save@v4
