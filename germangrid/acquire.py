@@ -117,8 +117,10 @@ def acquire(data, year, operator=None, http=None, report=print):
                 report(f"{found['state']:<12}{oid}  neu gefunden: {url[:100]}")
                 return
         if source["url"] == page and not have:
-            data.record(operator_id=oid, year=year, url="", state="not_found", detail="Seite bekannt, Preisblatt noch nicht online")
-            report(f"{'not_found':<12}{oid}  {page[:90]} ({len(links)} Links geprüft)")
+            data.record(operator_id=oid, year=year, url="", state="not_found",
+                        detail="Seite erreichbar, Preisblatt noch nicht online" if (r := fetch(http, page, attempts=2)).state == "ok"
+                        else f"Seite nicht erreichbar: {r.detail}")
+            report(f"{'not_found':<12}{oid}  {page[:90]} {r.state} {r.detail}")
 
     def run(sources):  # je Server nacheinander, mit Pause
         for i, source in enumerate(sources):
@@ -170,7 +172,7 @@ def parse_links(html, base):
             link = urljoin(base, href.strip()).split("#")[0]
         except ValueError:
             continue
-        link = re.sub(r"[?&](cb|_|ts)=\d+$", "", link)  # Zeitstempel gegen Zwischenspeicher: sonst täglich eine "neue" Quelle
+        link = re.sub(r"[?&](cb|_|ts|tmstv)=\d+$", "", link)  # Zeitstempel gegen Zwischenspeicher: sonst täglich eine "neue" Quelle
         out.append((re.sub(r"^http://", "https://", link), text))
     return out
 

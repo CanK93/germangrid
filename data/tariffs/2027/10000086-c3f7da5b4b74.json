@@ -5,7 +5,7 @@
  "extractor": "2.2",
  "extracted_at": "2026-12-21T21:26:08+00:00",
  "document": {
-  "url": "https://www.stadtwerke-malchow.de/download/netznutzungsentgelte-strom/?tmstv=1797882381",
+  "url": "https://www.stadtwerke-malchow.de/download/netznutzungsentgelte-strom/",
   "sha256": "c3f7da5b4b7487d78734f2f5a8fca820b3d0d8267bddede0f7d9748d2e3f0354",
   "pages": "1",
   "fetched_at": "2026-12-21T21:22:30+00:00"

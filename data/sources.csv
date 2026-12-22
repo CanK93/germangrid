@@ -9,9 +9,7 @@ operator_id,year,url,official_page,origin
 10000075,2027,https://www.biosphaeren-stadtwerke.de/app/uploads/sites/4/2026/12/20261215_SWB_endgueltige-Netzentgelte-Strom-ab-01.01.2027.pdf,https://www.stadtwerke-bliestal.de/netzentgelte/,search
 10000080,2027,https://www.stadtwerke-gengenbach.de/fileadmin/Dateien/Webseite/Dateien/Deine_Stadtwerke/Netze_Strom/Netznutzung/Netznutzungsentgelte_aktuell/Preisblatt_vorl_NNE_Strom_2027.pdf,https://www.stadtwerke-gengenbach.de/deine-stadtwerke/infos-versorgungsnetze/strom,search
 10000085,2027,https://www.gwp-netz.de/download/2026_12_16_preisblatt_gwp_2027_endg.pdf,https://www.gwp-netz.de/index.php?plink=netznutzungsentgelte,search
-10000086,2027,https://www.stadtwerke-malchow.de/download/netznutzungsentgelte-strom/?tmstv=1797613138,https://www.stadtwerke-malchow.de/netz/strom/netznutzungsentgelte-strom/,search
-10000086,2027,https://www.stadtwerke-malchow.de/download/netznutzungsentgelte-strom/?tmstv=1797882381,https://www.stadtwerke-malchow.de/netz/strom/netznutzungsentgelte-strom/,official_page
-10000086,2027,https://www.stadtwerke-malchow.de/download/netznutzungsentgelte-strom/?tmstv=1797901167,https://www.stadtwerke-malchow.de/netz/strom/netznutzungsentgelte-strom/,official_page
+10000086,2027,https://www.stadtwerke-malchow.de/download/netznutzungsentgelte-strom/,https://www.stadtwerke-malchow.de/netz/strom/netznutzungsentgelte-strom/,search
 10000091,2027,https://getreidemuehle-zwiefalten.de/wp-content/uploads/2026/10/Netznutzungsentgelte_GMZ_2027_vorlaeufig-1.pdf,https://getreidemuehle-zwiefalten.de/netz,search
 10000098,2027,https://www.stadtwerke-wernigerode.de/_Resources/Persistent/1/1/5/4/1154749ca767928460a062edc97aec24fd799562/SWWR_Preisblatt_Netznutzung_Strom_2027_01_01_B.pdf,https://www.stadtwerke-wernigerode.de/netze/netzanschluss/steuVE.html,search
 10000100,2027,https://likra.de/,https://likra.de/,manual
@@ -38,7 +36,7 @@ operator_id,year,url,official_page,origin
 10000158,2027,https://netz.stadtwerke-greven.de/de/Stromnetz/20261215-Strom-Preisblatt-2027.pdf,https://netz.stadtwerke-greven.de/de/Stromnetz/Netzzugang-Entgelte.html,search
 10000160,2027,https://www.stadtwerke-gronau.de/fileadmin/co_theme/Default/Media/Dokumente/4.0_Netze/4.2_Netzinformationen/4.2.2_Strom/Preisblatt_NNE_Strom_2027.pdf,https://www.stadtwerke-gronau.de/netze/netzinformationen,search
 10000161,2027,https://www.stadtwerke-pirmasens-netze.de/de/Veroeffentlichungen/Stromnetz/Netzentgelte/2027-endgueltiges-Preisblatt-Netznutzung-Strom.pdf,https://www.stadtwerke-pirmasens-netze.de/de/Veroeffentlichungen/Stromnetz/Netzentgelte.html,search
-10000163,2027,https://netze.stadtwerke-schwedt.de/,https://netze.stadtwerke-schwedt.de/,manual
+10000163,2027,https://netze.stadtwerke-schwedt.de/strom/netzzugang-strom.html,https://netze.stadtwerke-schwedt.de/strom/netzzugang-strom.html,manual
 10000167,2027,https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/stromnetz/endgueltig-UeE-Preisblatt-01.01.2027-Final.pdf,https://www.stadtwerke-erding.de/stromnetz,search
 10000169,2027,https://g-ku.de/,https://g-ku.de/,manual
 10000172,2027,https://www.stadtwerke-wf.de/_Resources/Persistent/c/f/0/b/cf0b38586611ceaf78829357435acf80e6537af8/NNE%20Strom%202027_SWW_2026-12-10.pdf,https://www.stadtwerke-wf.de/netze/netzinformationen/netzentgelte.html,search
