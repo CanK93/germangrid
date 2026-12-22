@@ -154,6 +154,18 @@ class Data:
             write_csv(self.root / "sources.csv", SOURCES, sorted(rows, key=lambda r: (r["operator_id"], str(r["year"]))))
             return True
 
+    def drop_source(self, operator_id, year, url):
+        """Falsch zugeordnete Quelle samt Ergebnis entfernen."""
+        with self.lock:
+            k = (operator_id, year, url)
+            table = self.acquisition()
+            row = table.pop(k, {})
+            write_csv(self.root / "sources.csv", SOURCES,
+                      [r for r in self.sources() if (r["operator_id"], int(r["year"]), r["url"]) != k])
+            write_csv(self.root / "acquisition.csv", ACQUISITION, list(table.values()))
+            if row.get("sha256"):
+                self.tariff_path(operator_id, year, row["sha256"]).unlink(missing_ok=True)
+
     # --- Beschaffungsstand und Dokumente --------------------------------------
     def acquisition(self):
         return {(r["operator_id"], int(r["year"]), r["url"]): r for r in read_csv(self.root / "acquisition.csv")}

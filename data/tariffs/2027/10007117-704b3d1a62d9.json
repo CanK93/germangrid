@@ -150,15 +150,15 @@
  ],
  "issues": [
   {
-   "severity": "error",
-   "code": "module1",
-   "message": "NS: Modul 1 140.65 passt nicht zum Arbeitspreis 8.21",
-   "page": 3
-  },
-  {
    "severity": "hint",
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
+   "page": 3
+  },
+  {
+   "severity": "error",
+   "code": "module1",
+   "message": "NS: Modul 1 140.65 passt nicht zum Arbeitspreis 8.21",
    "page": 3
   }
  ],

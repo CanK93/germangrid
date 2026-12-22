@@ -73,6 +73,7 @@ def run_extract(data, year, provider, escalation=None, operator=None, limit=None
             if record is None:
                 outcome["postponed"] += 1
                 continue
+            record = recheck(record)  # der Name im Link des Betreibers zählt hier mit
             data.save_tariff(record)
             shutil.rmtree(data.cache / "answers" / record["document"]["sha256"], ignore_errors=True)
             outcome[record["status"]] += 1

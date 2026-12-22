@@ -97,6 +97,14 @@ def acquire(data, year, operator=None, http=None, report=print, missing=False):
     missing: nur Betreiber, für die noch keine Preise vorliegen.
     """
     http = http or client()
+    for (oid, y, url), row in data.acquisition().items():
+        if y == year and operator in (None, oid) and row.get("sha256") and data.document(row["sha256"]).exists() \
+                and fictive(read_text(data, row["sha256"]), url):
+            page = next((s["official_page"] for s in data.sources(year, oid) if s["url"] == url), "")
+            data.drop_source(oid, year, url)
+            if page:
+                data.add_source(oid, year, page, page, "official_page")
+            report(f"{'verworfen':<12}{oid}  fiktive Netzentgelte ohne Bundeszuschuss: {url[:110]}")
     known = data.acquisition()
     # Solange nur vorläufige Entgelte vorliegen, auch nach dem endgültigen Preisblatt schauen.
     # Dasselbe, wenn ein Teil fehlt, z. B. nur das Blatt ohne Leistungsmessung vorliegt.
@@ -277,9 +285,19 @@ def read_text(data, sha):
     return "\n".join(p.text for p in pg.read_pages(data.document(sha).read_bytes()))
 
 
+def fictive(text, url):
+    """Pflichtveröffentlichung mit Entgelten, wie sie ohne Bundeszuschuss wären. Sie gelten nicht."""
+    name = re.sub(r"[\W_]+", " ", unquote(url.rstrip("/").rsplit("/", 1)[-1])).casefold()
+    title = " ".join(text.casefold().split())[:250]
+    return bool(re.search(r"fikti|hypothet|schatten|ohne (bundes|ünb|uenb)? ?zuschuss", name)
+                or re.search(r"(fiktive|hypothetische|schatten)\w* ?(netz|preis|entgelt)", title))
+
+
 def rejection(text, year, url=""):
     """Warum ist das PDF nicht das Netzentgelt-Preisblatt des Jahres? Leer = passt."""
     t = " ".join(text.casefold().split())
+    if fictive(text, url):
+        return "fiktive Netzentgelte ohne Bundeszuschuss"
     name = unquote(url.rsplit("/", 1)[-1]).casefold()
     if not t:  # Scan: nur der Link sagt etwas aus
         return "" if re.search(r"netz|nne", name) else "Scan ohne Netzbezug im Namen"

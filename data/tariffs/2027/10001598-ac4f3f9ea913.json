@@ -89,15 +89,15 @@
  "issues": [
   {
    "severity": "error",
-   "code": "unplaced",
-   "message": "4,43 ct/kWh (Öffentliche Straßenbeleuchtungsanlagen, AP Misch) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 1
-  },
-  {
-   "severity": "error",
    "code": "missing_values",
    "message": "1 Zahlen nicht erfasst: 164,473201",
    "page": 8
+  },
+  {
+   "severity": "error",
+   "code": "unplaced",
+   "message": "4,43 ct/kWh (Öffentliche Straßenbeleuchtungsanlagen, AP Misch) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
+   "page": 1
   }
  ],
  "prices": [

@@ -84,15 +84,15 @@
  "issues": [
   {
    "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
-  },
-  {
-   "severity": "hint",
    "code": "windows_not_printed",
    "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
    "page": null
+  },
+  {
+   "severity": "hint",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "page": 1
   }
  ],
  "prices": [

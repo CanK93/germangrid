@@ -85,30 +85,6 @@
  ],
  "issues": [
   {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_niedrig: widersprüchliche Werte 0.0307, 3.07",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_niedrig: widersprüchliche Werte 0.0307, 3.07",
-   "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_hoch: widersprüchliche Werte 0.1026, 10.26",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul3_hoch: widersprüchliche Werte 0.1026, 10.26",
-   "page": 4
-  },
-  {
    "severity": "hint",
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 0,00 (Untergrenze des zu zahlenden Netzentgelts in der Erläuterung)",
@@ -131,6 +107,30 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 1,50 (Prozentualer Aufschlag, kein Preisbetrag.)",
    "page": 6
+  },
+  {
+   "severity": "error",
+   "code": "ambiguous",
+   "message": "NS modul3_niedrig: widersprüchliche Werte 0.0307, 3.07",
+   "page": 3
+  },
+  {
+   "severity": "error",
+   "code": "ambiguous",
+   "message": "NS modul3_niedrig: widersprüchliche Werte 0.0307, 3.07",
+   "page": 4
+  },
+  {
+   "severity": "error",
+   "code": "ambiguous",
+   "message": "NS modul3_hoch: widersprüchliche Werte 0.1026, 10.26",
+   "page": 3
+  },
+  {
+   "severity": "error",
+   "code": "ambiguous",
+   "message": "NS modul3_hoch: widersprüchliche Werte 0.1026, 10.26",
+   "page": 4
   },
   {
    "severity": "hint",

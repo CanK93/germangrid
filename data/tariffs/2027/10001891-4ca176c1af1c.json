@@ -123,6 +123,12 @@
  ],
  "issues": [
   {
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
+   "page": 3
+  },
+  {
    "severity": "error",
    "code": "implausible",
    "message": "HS lp_monat: 220.38 liegt außerhalb des üblichen Bereichs 0 bis 90",
@@ -181,12 +187,6 @@
    "code": "monthly_capacity",
    "message": "NS: Monatsleistungspreis passt nicht zum Jahrespreis",
    "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "windows_quarters",
-   "message": "Modul 3: Quartale nicht angegeben",
-   "page": 3
   }
  ],
  "prices": [

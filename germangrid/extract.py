@@ -12,7 +12,7 @@ from .core import build_core
 from .models import ChunkResult, Issue, Price, Row
 from .providers import ProviderError, Truncated
 from .units import parse_number, standard_unit
-from .validation import FROM_DOCUMENT, check_core, validate
+from .validation import FROM_DOCUMENT, check_core, same_operator, validate
 
 VERSION = "2.2"
 
@@ -262,7 +262,8 @@ def recheck(record):
     """Gespeicherte Preise nach den aktuellen Regeln neu einordnen und prüfen, ohne PDF und ohne KI."""
     prices = [to_price(Row(**{k: p[k] for k in Row.model_fields}), p["page"], record["year"]) for p in record["prices"]]
     core, issues = build_core(prices)
-    issues = [i for i in record["issues"] if i["code"] in FROM_DOCUMENT] + [i.model_dump() for i in issues + check_core(core)]
+    known = same_operator(record["operator"], record["info"]["operator_name"], "", record["document"]["url"])
+    issues = [i for i in record["issues"] if i["code"] in FROM_DOCUMENT and not (known and i["code"] == "wrong_operator")] + [i.model_dump() for i in issues + check_core(core)]
     return record | {"prices": [p.model_dump() for p in prices], "core": core, "issues": issues,
                      "status": "review_required" if any(i["severity"] == "error" for i in issues) else "auto_checked"}
 

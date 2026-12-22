@@ -128,6 +128,12 @@
  ],
  "issues": [
   {
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
+   "page": 2
+  },
+  {
    "severity": "error",
    "code": "ambiguous",
    "message": "NS slp_grundpreis: widersprüchliche Werte 88.0, 94.12, 106.36, 155.32",
@@ -138,12 +144,6 @@
    "code": "slp_incomplete",
    "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "windows_quarters",
-   "message": "Modul 3: Quartale nicht angegeben",
-   "page": 2
   }
  ],
  "prices": [

@@ -122,16 +122,16 @@
  ],
  "issues": [
   {
-   "severity": "error",
-   "code": "module3_low",
-   "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 %",
-   "page": 1
-  },
-  {
    "severity": "hint",
    "code": "windows_not_printed",
    "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
    "page": null
+  },
+  {
+   "severity": "error",
+   "code": "module3_low",
+   "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 %",
+   "page": 1
   }
  ],
  "prices": [

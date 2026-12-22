@@ -125,18 +125,6 @@
  ],
  "issues": [
   {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 3.61, 6.3307",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS ap_ab_2500: widersprüchliche Werte 3.61, 6.3307",
-   "page": 9
-  },
-  {
    "severity": "hint",
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 5,525 Mrd. Euro (Geplanter Bundeszuschuss zu den Übertragungsnetzkosten, kein)",
@@ -146,6 +134,18 @@
    "severity": "hint",
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 3.902,65 (Angabe der Benutzungsdauer in Stunden pro Jahr); 3.902,65 (Bezugsgröße der Berechnung in Stunden pro Jahr, kein Preis)",
+   "page": 9
+  },
+  {
+   "severity": "error",
+   "code": "ambiguous",
+   "message": "NS ap_ab_2500: widersprüchliche Werte 3.61, 6.3307",
+   "page": 1
+  },
+  {
+   "severity": "error",
+   "code": "ambiguous",
+   "message": "NS ap_ab_2500: widersprüchliche Werte 3.61, 6.3307",
    "page": 9
   },
   {

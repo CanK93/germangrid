@@ -202,6 +202,18 @@ class PipelineTest(unittest.TestCase):
         self.assertTrue(same("Gemeindewerke Pleinfeld", "", "Entgelte 2027", "https://gw-pleinfeld.de/x.pdf"))
         self.assertFalse(same("Stadtwerke Deidesheim", "", "Stadtwerke Bad Dürkheim GmbH", "https://sw-duerkheim.de/x.pdf"))
 
+    def test_fictive_sheet_is_dropped_and_replaced(self):
+        page = "https://ewe.example/netz/"
+        wrong, right = page + "Preisblatt_Netzentgelte_Strom_2027_fiktiv.pdf", page + "Preisblatt_Netzentgelte_Strom_2027.pdf"
+        make = lambda: http({page: httpx.Response(200, text=f'<a href="{right}">2027</a>'),
+                             right: httpx.Response(200, content=make_pdf([], 1, "Netzentgelte 2027 Leistungspreis Arbeitspreis ct/kWh")),
+                             wrong: httpx.Response(200, content=make_pdf([], 1, "Netzentgelte 2027"))})
+        self.data.add_source(EWE, 2027, wrong, page)
+        self.data.record(**acq.acquire_one(self.data, make(), {"operator_id": EWE, "year": 2027, "url": wrong}, {}))
+        acq.acquire(self.data, 2027, http=make(), report=QUIET)
+        self.assertNotIn(wrong, self.states())
+        self.assertEqual(self.states()[right], "ok")
+
     def test_rejection(self):
         self.assertEqual(acq.rejection("Entgelte Netz-Nutzung 2027 Leistungspreis Wirkarbeit Ct/kWh", 2027), "")
         self.assertTrue(acq.rejection("Strom Zuhause 2027 Arbeitspreis Grundpreis kWh Vertragslaufzeit Netzentgelt", 2027))

@@ -42,6 +42,12 @@
  ],
  "issues": [
   {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,0000 (Angabe zur Menge radioaktiven Abfalls, keine Preisangabe)",
+   "page": 2
+  },
+  {
    "severity": "error",
    "code": "ambiguous",
    "message": "NS slp_arbeitspreis: widersprüchliche Werte 30.42, 31.92, 32.88",
@@ -52,12 +58,6 @@
    "code": "ambiguous",
    "message": "NS slp_grundpreis: widersprüchliche Werte 159.81, 164.81",
    "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "not_a_price",
-   "message": "Vom Modell nicht als Preis gewertet: 0,0000 (Angabe zur Menge radioaktiven Abfalls, keine Preisangabe)",
-   "page": 2
   },
   {
    "severity": "error",

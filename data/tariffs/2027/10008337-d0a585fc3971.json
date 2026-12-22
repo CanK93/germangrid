@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -93,12 +93,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 1,19 (Umsatzsteuer-Faktor, kein Preis)",
    "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "wrong_operator",
-   "message": "Dokument nennt 'Stadtwerke Warendorf GmbH' statt 'WEV Warendorfer Energieversorgung GmbH'",
-   "page": null
   }
  ],
  "prices": [

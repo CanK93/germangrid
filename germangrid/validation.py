@@ -29,6 +29,8 @@ def same_operator(name, found, text, url=""):
     if not distinctive:
         return "".join(words(name)) == "".join(words(found))
     wanted = max(distinctive, key=len)
+    if len(wanted) > 7 and wanted.endswith("er"):  # "Bocholter Energie- und Wasserversorgung"
+        wanted = wanted[:-2]
     ascii_name = wanted.translate({ord("ä"): "ae", ord("ö"): "oe", ord("ü"): "ue"})
     host = urlsplit(url).netloc.casefold()
     return wanted in "".join(words(found)) or wanted in "".join(words(text)) or (len(wanted) > 4 and ascii_name in host)

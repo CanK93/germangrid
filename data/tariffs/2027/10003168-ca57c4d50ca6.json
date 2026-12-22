@@ -109,6 +109,12 @@
    "page": 2
   },
   {
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
+   "page": 2
+  },
+  {
    "severity": "error",
    "code": "rlm_incomplete",
    "message": "HS_MS: Leistungs- oder Arbeitspreis fehlt",
@@ -125,12 +131,6 @@
    "code": "module3_low",
    "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 %",
    "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "windows_quarters",
-   "message": "Modul 3: Quartale nicht angegeben",
-   "page": 2
   }
  ],
  "prices": [

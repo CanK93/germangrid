@@ -90,6 +90,12 @@
    "page": 3
   },
   {
+   "severity": "hint",
+   "code": "windows_not_printed",
+   "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
+   "page": null
+  },
+  {
    "severity": "error",
    "code": "no_rlm",
    "message": "Keine Jahresleistungspreise erkannt",
@@ -100,12 +106,6 @@
    "code": "slp_incomplete",
    "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 3
-  },
-  {
-   "severity": "hint",
-   "code": "windows_not_printed",
-   "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
-   "page": null
   }
  ],
  "prices": [

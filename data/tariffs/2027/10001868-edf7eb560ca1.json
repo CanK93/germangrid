@@ -82,6 +82,12 @@
  ],
  "issues": [
   {
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
+   "page": 1
+  },
+  {
    "severity": "error",
    "code": "ambiguous",
    "message": "MS lp_unter_2500: widersprüchliche Werte 33.69, 40.09",
@@ -193,12 +199,6 @@
    "severity": "error",
    "code": "slp_incomplete",
    "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "windows_quarters",
-   "message": "Modul 3: Quartale nicht angegeben",
    "page": 1
   }
  ],
