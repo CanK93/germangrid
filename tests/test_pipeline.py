@@ -208,7 +208,7 @@ class PipelineTest(unittest.TestCase):
         make = lambda: http({page: httpx.Response(200, text=f'<a href="{right}">2027</a>'),
                              right: httpx.Response(200, content=make_pdf([], 1, "Netzentgelte 2027 Leistungspreis Arbeitspreis ct/kWh")),
                              wrong: httpx.Response(200, content=make_pdf([], 1, "Netzentgelte 2027"))})
-        self.data.add_source(EWE, 2027, wrong, page)
+        self.data.add_source(EWE, 2027, wrong, page, "search")
         self.data.record(**acq.acquire_one(self.data, make(), {"operator_id": EWE, "year": 2027, "url": wrong}, {}))
         acq.acquire(self.data, 2027, http=make(), report=QUIET)
         self.assertNotIn(wrong, self.states())
@@ -382,3 +382,22 @@ class ProviderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_webpage_as_pdf():
+    from germangrid.pages import read_pages
+    from germangrid.webpage import decode, to_pdf
+    html = """<nav>Menü</nav><h2>Preisblatt gültig ab 1. Januar 2027</h2><table><tr><td><p>Niederspannung</p></td><td>4,12 €/kW</td></tr></table>
+              <h2>Preisblatt gültig ab 1. Januar 2026</h2><table><tr><td>Niederspannung</td><td>9,99 €/kW</td></tr></table>"""
+    pdf = to_pdf(html, 2027)
+    assert pdf == to_pdf(html, 2027)
+    page = read_pages(pdf)[0]
+    assert page.values == ["4,12"] and "Niederspannung | 4,12 €/kW" in " ".join(page.text.split()) and "Menü" not in page.text
+    assert read_pages(to_pdf(html, 2026))[0].values == ["9,99"]
+    assert decode("gültig".encode("cp1252")) == decode("gültig".encode()) == "gültig"
+
+
+def test_acronym_in_address_identifies_operator():
+    from germangrid.validation import same_operator
+    assert same_operator("EVB Netze GmbH Eisenach", "EVB Netze GmbH", "", "https://www.evb-netze.de/x.pdf")
+    assert not same_operator("EVB Netze GmbH Eisenach", "EVB Netze GmbH", "", "https://www.example.de/x.pdf")

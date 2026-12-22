@@ -18,6 +18,7 @@ import httpx
 from .data import now
 from .providers import ProviderError, QuotaExhausted
 from .validation import same_operator
+from .webpage import decode, to_pdf
 
 AGENT = "GermanGrid/2.0 (+https://github.com/CanK93/germangrid)"
 LIMIT = 40 * 1024 * 1024
@@ -82,7 +83,8 @@ def acquire_one(data, http, source, known):
     row = base | {"state": r.state, "http_status": r.status, "detail": r.detail}
     if r.state == "ok":
         try:
-            sha, pages = data.store_document(r.body)
+            body = to_pdf(decode(r.body), base["year"]) if source.get("origin") == "webpage" else r.body
+            sha, pages = data.store_document(body)
         except ValueError as exc:
             return row | {"state": "not_pdf", "detail": str(exc)}
         fetched = known.get("fetched_at") if known.get("sha256") == sha else None
@@ -94,11 +96,12 @@ def acquire_one(data, http, source, known):
 def acquire(data, year, operator=None, http=None, report=print, missing=False):
     """Alle Quellen eines Jahres abrufen; tote Links über die offizielle Seite des Betreibers ersetzen.
 
-    missing: nur Betreiber, für die noch keine Preise vorliegen.
+    missing: nur Betreiber, für die noch keine Preise vorliegen, und neu eingetragene Quellen.
     """
     http = http or client()
+    by_hand = {(s["operator_id"], s["url"]) for s in data.sources(year) if s["origin"] == "manual"}  # von Hand geprüft
     for (oid, y, url), row in data.acquisition().items():
-        if y == year and operator in (None, oid) and row.get("sha256") and data.document(row["sha256"]).exists() \
+        if y == year and operator in (None, oid) and (oid, url) not in by_hand and row.get("sha256") and data.document(row["sha256"]).exists() \
                 and fictive(read_text(data, row["sha256"]), url):
             page = next((s["official_page"] for s in data.sources(year, oid) if s["url"] == url), "")
             data.drop_source(oid, year, url)
@@ -113,7 +116,7 @@ def acquire(data, year, operator=None, http=None, report=print, missing=False):
     by_host = defaultdict(list)
     wanted = {r["operator_id"] for r in data.missing(year)} if missing else None
     for s in data.sources(year, operator):
-        if wanted is not None and s["operator_id"] not in wanted:
+        if wanted is not None and s["operator_id"] not in wanted and (s["url"] == s["official_page"] or (s["operator_id"], year, s["url"]) in known):
             continue
         by_host[urlsplit(s["url"]).netloc].append(s)
 
@@ -155,7 +158,7 @@ def acquire(data, year, operator=None, http=None, report=print, missing=False):
         for i, source in enumerate(sources):
             if i:
                 time.sleep(1)
-            if source["url"] == source["official_page"]:  # Netzseite statt PDF eingetragen
+            if source["url"] == source["official_page"] and source["origin"] != "webpage":  # Netzseite statt PDF eingetragen
                 if len(data.sources(year, source["operator_id"])) == 1:  # gefundene PDFs führen die Seite selbst mit
                     from_page(source)
                 continue
@@ -163,7 +166,7 @@ def acquire(data, year, operator=None, http=None, report=print, missing=False):
             row = acquire_one(data, http, source, known.get(k, {}))
             data.record(**row)
             report(f"{row['state']:<12}{source['operator_id']}  {source['url'][:110]} {row['detail']}")
-            if source["official_page"] and (row["state"] in ("gone", "not_pdf") or source["url"] in preliminary):
+            if source["official_page"] and source["origin"] != "webpage" and (row["state"] in ("gone", "not_pdf") or source["url"] in preliminary):
                 from_page(source)
 
     with ThreadPoolExecutor(8) as pool:

@@ -167,6 +167,7 @@ def main(argv=None):
     c.add_argument("year", type=int)
     c.add_argument("url", help="PDF-Link; oder die Seite des Betreibers, dann sucht acquire dort selbst")
     c.add_argument("--official-page", default="", help="Seite, auf der der Link steht")
+    c.add_argument("--webpage", action="store_true", help="Die Preise stehen direkt auf der Seite, es gibt kein PDF")
     command("show", "Text des maßgeblichen Original-PDF zeigen, für Stichproben", "year", "operator")
     command("recheck", "gespeicherte Preise nach den aktuellen Regeln neu prüfen, ohne KI", "year")
     command("build", "CSV und SQLite aus den Daten erzeugen")
@@ -212,7 +213,8 @@ def main(argv=None):
                     pages=pages, etag="", last_modified="", fetched_at=now(), detail="von Hand importiert")
         print("importiert", sha[:12])
     elif a.cmd == "add-source":
-        print("eingetragen" if data.add_source(a.operator_id, a.year, a.url, a.official_page or ("" if ".pdf" in a.url.casefold() else a.url)) else "schon vorhanden")
+        print("eingetragen" if data.add_source(a.operator_id, a.year, a.url, a.official_page or ("" if ".pdf" in a.url.casefold() else a.url),
+                                              "webpage" if a.webpage else "manual") else "schon vorhanden")
     elif a.cmd == "show":
         for r in data.current(a.year):
             if r["operator_id"] == a.operator:
