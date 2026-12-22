@@ -1,47 +1,40 @@
-"""Temporär: Scans als Bild ins Log, drei Seiten im Browser."""
-import base64, re
+"""Temporär: Sonderfälle im Browser, zwei Ebenen tief."""
+import re
 from concurrent.futures import ThreadPoolExecutor
-import pymupdf
+from urllib.parse import urljoin, urlsplit, unquote
 from germangrid import acquire as a
-P = {"teterow": "https://sw-teterow.de/uploads/dateien/Netzentgelte-Strom-2027.pdf",
- "zerbst": "https://www.stadtwerke-zerbst.de/svz/wp-content/uploads/2026/10/vorlaeufiges-Preisblatt-2027-Netzentgelte-SVZ-.pdf",
- "celle": "https://www.svo-netz.de/downloads/cun/_pdf/finale-pb-svo-netz-nne-strom-zum-01.01.2027-stand-11.12.2026.pdf",
- "bernau": "https://www.stadtwerke-bernau.de/_Resources/Persistent/d/2/c/9/d2c9cdb213abe414c683abeeb4525bb56c777e10/Preisblatt%20vorl%C3%A4ufige%20Netzentgelte%20Strom%202027%20Bernau.pdf",
- "neuendettelsau": "https://www.gw-neuendettelsau.de/download.php?file=GWNStromPreisblattvorlNNE01012027.pdf",
- "goldbach": "https://www.enwg-veroeffentlichungen.de/goldbach/Netze/Stromnetz/Netzzugang-Entgelte/Netzentgelte-Strom-2027-vorlaeufig.pdf",
- "zirndorf1": "https://www.stadtwerke-zirndorf.de/fileadmin/user_upload/dokumente/strom/netznutzung/2027_Netzentgelt_KLM_Strom.pdf",
- "zirndorf2": "https://www.stadtwerke-zirndorf.de/fileadmin/user_upload/dokumente/strom/netznutzung/2027_Netzentgelt_KoLM_Strom.pdf",
- "waldkirchen": "https://stadtwerke-waldkirchen.de/preisblatt-netznutzungsentgelte-ab-01-01-2027-vorlaeufig/"}
-def img(t):
-    k, u = t; r = a.fetch(a.client(), u, attempts=2)
-    if r.state != "ok" or b"%PDF" not in r.body[:1024]: return [f"## {k} {r.state} {r.detail}"]
-    out = []
-    with pymupdf.open(stream=r.body, filetype="pdf") as d:
-        for n, p in enumerate(list(d)[:4], 1):
-            b = base64.b64encode(p.get_pixmap(dpi=100, colorspace=pymupdf.csGRAY).tobytes("jpeg", jpg_quality=45)).decode()
-            out += [f"IMG {k} {n} {i:03d} {b[x:x+8000]}" for i, x in enumerate(range(0, len(b), 8000))]
-    return out
-with ThreadPoolExecutor(9) as p:
-    for o in p.map(img, P.items()): print("\n".join(o), flush=True)
 from playwright.sync_api import sync_playwright
-with sync_playwright() as pw:
-    b = pw.chromium.launch()
-    for name, u in (("soest", "https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte"), ("havelberg", "https://stadtwerke-havelberg.de/unser-netz/strom/netznutzungsentgelte.html"),
-                    ("nergie", "https://www.n-ergie-netz.de/de/Startseite"), ("nergie2", "https://www.n-ergie-netz.de/de/Unser-Netz/Strom/Netzentgelte")):
-        pg = b.new_page(locale="de-DE", accept_downloads=True); seen = []
-        pg.on("response", lambda r: seen.append(r.url)); pg.on("download", lambda d: print("DOWNLOAD", name, d.url, flush=True))
-        b.contexts[-1].on("page", lambda q: print("POPUP", name, q.url, flush=True))
-        try:
-            pg.goto(u, wait_until="load", timeout=25000); pg.wait_for_timeout(4000)
-            print("##", name, pg.url, len(pg.content()))
-            for e in pg.query_selector_all("a,button"):
-                t = " ".join((e.inner_text() or "").split())[:110]; h = e.get_attribute("href") or ""
-                if re.search(r"netzentgelt|preisbl|2027|strom", t + h, re.I): print("  L", name, repr(t), h[:230])
-            loc = pg.get_by_text(re.compile(r"2027")); n = loc.count()
-            for i in range(min(n, 6)):
-                before = len(seen)
-                try: loc.nth(i).click(timeout=2500); pg.wait_for_timeout(2500)
-                except Exception as x: print("  klick", str(x)[:80].replace("\n", " "))
-                print("  K", name, i, [s[:230] for s in seen[before:] if re.search(r"pdf|download|file|drop", s, re.I)][:6])
-        except Exception as x: print("##", name, "FEHLER", str(x)[:150])
-        pg.close()
+c = a.client()
+for u in ("https://www.stadtwerke-zirndorf.de/fileadmin/user_upload/dokumente/strom/netznutzung/2027_Netzentgelt_KLM_Strom.pdf",
+          "https://stadtwerke-havelberg.de/index.php?option=com_dropfiles&task=frontfile.download&id=188&catid=16"):
+    r = a.fetch(c, u, attempts=1); print("RAW", r.state, r.detail, r.url, r.body[:150].replace(b"\n", b" "), flush=True)
+T = {"norderstedt": ["https://www.stadtwerke-norderstedt.de/netze", "https://www.stadtwerke-norderstedt.de/"], "roth": ["https://stadtwerke-roth.de/netze/", "https://stadtwerke-roth.de/"],
+ "sulzbach": ["https://www.stadtwerke-sulzbach.de/de/Netze1/Stromnetz/Netzzugang-Entgelte.html"], "konstanz": ["https://www.stadtwerke-konstanz.de/netze/infocenter/", "https://www.stadtwerke-konstanz.de/netze/"],
+ "glauchau": ["https://www.stadtwerke-glauchau.de/"], "fischer": ["https://www.fischerstrom.de/"], "klingenberg": ["https://www.stadtwerke-klingenberg.de/"], "vagen": ["https://ewg-vagen.de/"],
+ "covestro": ["https://www.covestro.com/de/germany/sites/brunsbuettel/energy-gmbh"], "gig": ["https://gig24.com/"], "langenpreising": ["https://www.gemeindewerke-langenpreising.de/stromnetz/"],
+ "evd": ["https://www.evd-regensburg.de/"], "heilsbronn": ["https://www.heilsbronn-stadtwerke.de/strom/"], "plattling": ["https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte"], "egertal": ["https://g-ku.de/strom/"],
+ "gangkofen": ["https://www.gangkofen.de/netznutzungsentgelte-ab-dem-01012026"], "rheinnetz": ["https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/"], "trier": ["https://www.sw-trier.de/", "https://www.swt.de/"], "swa": ["https://www.swa-netze.de/sparten/strom/netzzugang-strom/"],
+ "nuedlingen": ["https://www.nuedlingen.de/"], "ottersberg": ["https://www.ewerk-ottersberg.de/"], "schwedt": ["https://www.stadtwerke-schwedt.de/"], "soest": ["https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte"],
+ "saulgau": ["https://www.stadtwerk-badsaulgau.de/", "https://www.thuega-netze.de/marktpartner/"], "duerkheim": ["https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/"], "greding": ["https://stromversorgung-greding.de/netz/netzentgelte/"], "netzplus": ["https://www.netz.plus/strom"]}
+def one(item):
+    k, starts = item; out = [f"## {k}"]
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); ctx = b.new_context(locale="de-DE"); todo = [(0, u) for u in starts]; seen = set(); hits = {}
+        while todo and len(seen) < 9:
+            todo.sort(key=lambda x: x[0]); lvl, u = todo.pop(0)
+            if u in seen: continue
+            seen.add(u); p = ctx.new_page()
+            try:
+                r = p.goto(u, wait_until="domcontentloaded", timeout=15000); p.wait_for_timeout(1500)
+                out.append(f"  S {r.status if r else ''} {p.url[:140]}")
+                for h, t in p.eval_on_selector_all("a", "e=>e.map(x=>[x.href,(x.innerText||x.title||'').trim()])"):
+                    t = " ".join(t.split())[:110]; s = unquote(h + " " + t)
+                    if re.search(r"2027", s) and re.search(r"netz|strom|preis|entgelt|nne", s, re.I) or re.search(r"\.pdf", h, re.I) and re.search(r"netzentg|netznutz|preisbl|nne", s, re.I) and not re.search(r"20(1\d|2[0-5])", s): hits.setdefault(h, t)
+                    elif h.startswith("http") and not re.search(r"\.(pdf|docx?|xlsx?|zip|jpg)|mailto|facebook|instagram", h, re.I) and re.search(r"stromnetz|netzentgelt|netznutz|netzzugang|netze?\b|veröffentlich|veroeffentlich|entgelte", s, re.I) and urlsplit(h).netloc.split(".")[-2] in u + "netz":
+                        todo.append((lvl + 1 - 0.6 * bool(re.search(r"entgelt|preisbl", s, re.I)) - 0.3 * bool(re.search("strom", s, re.I)), h.split("#")[0]))
+            except Exception as x: out.append(f"  F {u[:120]} {str(x)[:110]}".replace("\n", " "))
+            p.close()
+        out += [f"    {t!r} {h[:250]}" for h, t in list(hits.items())[:22]]; b.close()
+    return "\n".join(out)
+with ThreadPoolExecutor(7) as p:
+    for o in p.map(one, T.items()): print(o, flush=True)
