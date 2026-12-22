@@ -12,155 +12,103 @@ operator_id,operator,reason,page
 10001495,Syna GmbH,Automatischer Abruf wird abgelehnt,https://www.syna.de/corp/ueber-syna/unser-netz/netzentgelte-strom
 10003104,Veolia Industriepark Deutschland GmbH,Automatischer Abruf wird abgelehnt,https://www.veolia.de/industriepark-netz
 10003764,Westnetz GmbH,Automatischer Abruf wird abgelehnt,https://www.westnetz.de/
+10000734,Stadtwerke Deidesheim,Link existiert nicht mehr,https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/
+10001550,Bocholter Energie- und Wasserversorgung GmbH,"PDF vorhanden, aber nicht verwertbar",https://www.bew-bocholt.de/netze/stromnetz/netzzugang
+10001623,EG Oesterweg e.G.,"PDF vorhanden, aber nicht verwertbar",https://www.netz.plus/strom
+10001851,EVB Netze GmbH Eisenach,"PDF vorhanden, aber nicht verwertbar",https://www.evb-netze.de/veroeffentlichungen/netzdaten
+10001505,Elektrizitätswerk Goldbach-Hösbach GmbH & Co. KG,"PDF vorhanden, aber nicht verwertbar",https://www.enwg-veroeffentlichungen.de/goldbach/Netze/Stromnetz/Netzzugang-Entgelte.html
 10001749,Elektrizitätswerk Mainbernheim Gesellschaft mit beschränkter Haftung,"PDF vorhanden, aber nicht verwertbar",https://www.ewerk-mainbernheim.de/veroeffentlichungspflichten.html
 10000509,"Licht-, Kraft- und Wasserwerke Kitzingen Gesellschaft mit beschränkter Haftung","PDF vorhanden, aber nicht verwertbar",https://netz.lkw-kitzingen.de/lieferanten?cid=9170
+10001385,Raiffeisenbank Altmühl-Jura eG,"PDF vorhanden, aber nicht verwertbar",https://stromversorgung-greding.de/netz/netzentgelte/
+10001817,Rheinische NETZGesellschaft mbH,"PDF vorhanden, aber nicht verwertbar",https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/
 10000729,Stadtwerke Bad Saulgau,"PDF vorhanden, aber nicht verwertbar",https://www.thuega-netze.de/marktpartner/
-10000734,Stadtwerke Deidesheim,"PDF vorhanden, aber nicht verwertbar",https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/
-10000948,Stromversorgung Inzell eG,RemoteProtocolError nach 3 Versuchen,https://www.stromversorgung-inzell.de/netz/netzentgelte/
+10001325,Stadtwerke Rhede GmbH,"PDF vorhanden, aber nicht verwertbar",https://netze.stadtwerke-rhede.de/privat-gewerbekunden/netznutzung-strom
+10001596,Stadtwerke Wachenheim,"PDF vorhanden, aber nicht verwertbar",https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/
+10013681,Stadtwerke Witten Mittelspannungsnetz GmbH,"PDF vorhanden, aber nicht verwertbar",https://netze.stadtwerke-witten.de/mittelspannung/netznutzung
+10000948,Stromversorgung Inzell eG,"PDF vorhanden, aber nicht verwertbar",https://www.stromversorgung-inzell.de/netz/netzentgelte/
+10008337,WEV Warendorfer Energieversorgung GmbH,"PDF vorhanden, aber nicht verwertbar",https://www.stadtwerke-warendorf.de/Netze/Stromnetz/Netzentgelte.html
+10014072,BASF Schwarzheide GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.basf.com/global/de/who-we-are/organization/locations/europe/german-sites/Schwarzheide
+10002953,BTT Bauteam Tretzel GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.btt-netz.de/nutzungsentgelte.html
 10000316,Bad Honnef Aktiengesellschaft,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.bhag.de/stromnetz/
+10011648,CPM Netz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://cpm-netz.evonik.de/de/stromnetz-veroeffentlichungspflichten
+10003780,Covestro Brunsbüttel Energie GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.covestro.com/de/germany/sites/brunsbuettel/energy-gmbh
+10003205,EGC Energie- und Gebäudetechnik Control GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.fastr.energy/downloads
+10001683,ENRO Ludwigsfelde Netz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.enro-netz-ludwigsfelde.de/de/Stromnetz/Netzzugang-Entgelte.html
+10001367,EVD - Energie-Versorgung Donaustaufer Straße GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.evd-regensburg.de/
 10000779,Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen e.G,"Seite erreichbar, aber kein passendes PDF erkannt",https://ewg-vagen.de/
-10000269,Elektrizitätswerk Simbach GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.e-werk-simbach.de/veroeffentlichungen
-10000424,Gemeindewerke Enkenbach-Alsenborn,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.werke-enkenbach-alsenborn.de/netzbetrieb-strom/netznutzung-vertrag-und-entgelte/entgelte-nne/
-10001007,Gemeindewerke Haßloch GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://gwhassloch.de/netze/stromversorgungsnetz/
+10001737,Elektrizitätsgenossenschaft Nordhalben u. Umgebung e.G.,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.eg-nordhalben.de/preise-und-leistungen/
+10001714,Elektrizitätsvereinigung Böbing eG,"Seite erreichbar, aber kein passendes PDF erkannt",https://ev-boebing.de/htmls/netznutzung-preise-2027.htm
+10001686,Elektrizitätswerk Max Peissker,"Seite erreichbar, aber kein passendes PDF erkannt",https://max-peissker.de/?page_id=103
+10003004,Elektrizitätswerk Rohrdorf Josef Haimmerer,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.e-werk-haimmerer.de/stromnetz
+10003233,Elektrizitätswerk Wörth a. d. Donau Rupert Heider & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.heider-energie.de/elektrizitaetswerk/netznutzung/netznutzungsentgelte?layout=blog
+10003087,Elektrizitätswerke Schönau Netze GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://netze.ews-schoenau.de/stromnetz/geschaeftskunden/lieferanten/
+10003671,Energiequelle GmbH & Co. Windpark Feldheim 2006 KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.energiequelle.de/wp-feldheim
+10001287,Freitaler Stadtwerke GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.ftl-stadtwerke.de/netz/netzzugang/strom/
+10011294,GIG energy services GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://gig24.com/
+10001523,Gemeindewerke Gangkofen,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.gangkofen.de/netznutzungsentgelte-ab-dem-01012026
+10014059,Gemeindewerke Langenpreising GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.gemeindewerke-langenpreising.de/stromnetz/netznutzung/
 10000768,Gemeindewerke Münchweiler/Rodalb,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.gw-muenchweiler.de/strom/netz/stromnetzentgelte/
+10003324,Gemeindewerke Wadgassen GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://gemeindewerke-wadgassen.de/strom/
+10001544,Gemeindewerke Waging a. See,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.gemeindewerke-waging.de/netznutzung/
 10000879,Kommunalunternehmen Stadtwerke Klingenberg (Anstalt öffentlichen Rechts),"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-klingenberg.de/seite/de/cns46a66b942c66d/033:47:409/-/Preisblaetter_Netznutzung_Strom.html
-10000583,Müller-Mühle GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.mueller-muehle.de/netzentgeld.html
+10001720,Kraftwerk Köhlgartenwiese GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.koehlgartenwiese.de/netze/dokumente/
+10003322,Netzgesellschaft Forst (Lausitz) mbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.netzgesellschaft-forst.de/veroeffentlichungspflichten/strom/
+10008927,Obermaier & Gerg Grundstücksverwaltungs KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.glonntalstrom.de/netzveroeffentlichungen.html
+10013586,Queichtal Energie Offenbach Netz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://qeo-netz.de/strom/netznutzung/
+10002941,SachsenNetze GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.sachsen-netze.de/netzzugang/strom/netzentgelte
+10001726,Stadtwerke Bad Herrenalb GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stw-badherrenalb.de/de/stadtwerke/netzbetrieb/
 10000330,Stadtwerke Buchen GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-buchen.de/netze/strom
 10000639,Stadtwerke Buchholz i.d.N. GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://buchholz-stadtwerke.de/strom.html
 10000217,Stadtwerke Emden GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://stadtwerke-emden.de/netz/veroeffentlichungspflichten/stromnetz/netzzugang-entgelte
-10000875,Stadtwerke Hammelburg GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-hammelburg.de/
+10001475,Stadtwerke Havelberg GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://stadtwerke-havelberg.de/unser-netz/strom/netznutzungsentgelte.html
 10000828,Stadtwerke Heilsbronn,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.heilsbronn-stadtwerke.de/
-10000484,Stadtwerke Kelheim GmbH & Co KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://netz.stadtwerke-kelheim.de/veroeffentlichungspflichten/
 10001064,Stadtwerke Konstanz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-konstanz.de/netze/infocenter/
 10000808,Stadtwerke Plattling,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte
+10001015,Stadtwerke Schlitz,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-schlitz.de/strom/stromnetz/netzung-ab-01-01-2027/
+10001282,Stadtwerke Treuchtlingen KU,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.sw-trl.de/stromnetz/
 10000761,Stadtwerke Waldkirchen,"Seite erreichbar, aber kein passendes PDF erkannt",https://stadtwerke-waldkirchen.de/strom-stromnetz/netzzugang/netzentgelte/
+10001258,Stadtwerke Zirndorf GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-zirndorf.de/netze/strom/netznutzung.html
+10014079,Stromnetz Erdinger und Freisinger Land GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/Netz-Stromnetz-Erdinger-Freisinger-Land/Entgelte-Netzzugang.html
+10003096,Städtische Werke Borna Netz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-borna-netz.de/stromnetz/netztarife/
 10000698,TraveNetz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://travenetz.de/netz/netzentgelte/
+10001481,VW Kraftwerk GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.vw-kraftwerk.de/transparenz
+10001189,Versorgungsbetrieb Waldbüttelbrunn GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.vwg-energie.de/portfolio/netz-strom/
+10006794,Vorarlberger Energienetze GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.vorarlbergnetz.at/entgelte-strom.htm
+10001406,Westenthanner Energieversorgung GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://ew-westenthanner.de/netzzugang/
 10000169,gKU Oberes Egertal,"Seite erreichbar, aber kein passendes PDF erkannt",https://g-ku.de/
 10000202,infra fürth GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.infra-fuerth.de/kundenservice/netz/pflichtveroeffentlichungen
+10010461,Avacon Netz GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.avacon-netz.de/de/avacon-netz/netzinformation/netzentgelte/netzentgelte-strom.html
+10001826,ELE Verteilnetz GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.evng.de/de.html
+10001486,Elektrizitätswerk des Kantons Schaffhausen AG,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.eks.ch/downloads
+10003017,Energienetze Bayern GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.energienetze-bayern.com/de/strom/netzzugang.html
+10003416,Energieversorgung Putzbrunn GmbH & Co. KG,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.energieversorgung-putzbrunn.de/de/strom/netzzugang/netzentgelte.html
 10000231,Gemeindewerke Partenstein,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://vg-partenstein.de/datei/vg/cns88a67b942c66d/-/3790/extLink
+10001574,Markt Egloffstein,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.egloffstein.de/seite/de/markt/666/-/Netzbetrieb.html
+10001681,Markt Frammersbach,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.frammersbach.de/seite/fm/cns261a66b942c66d/1214/-/Preisblaetter_Netznutzungsentgelte.html
+10013580,Netzgesellschaft Panketal GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.panketal-netz.de/de/netzgesellschaft_panketal/netzinformation/netzentgelte/netzentgelte.html
+10000875,Stadtwerke Hammelburg GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.stadtwerke-hammelburg.de/
 10000281,Versorgungsbetriebe Zellingen,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.markt-zellingen.de/
+10003897,BIGGE ENERGIE GmbH & Co. KG,Seite nicht erreichbar: ConnectError nach 2 Versuchen,https://bigge.enwg-veroeffentlichungen.de/bigge/Netze/Stromnetz/Netzzugang-Entgelte.html
+10001778,Fischer Strom KG,Seite nicht erreichbar: ConnectError nach 2 Versuchen,https://www.fischerstrom.de/
+10003402,Kommunale Energienetze Inn-Salzach GmbH,Seite nicht erreichbar: ConnectError nach 2 Versuchen,https://ken-is.de/downloads/
 10000415,Stadtwerke Glauchau Dienstleistungsgesellschaft mbH,Seite nicht erreichbar: ConnectError nach 2 Versuchen,https://netze.stadtwerke-glauchau.de/featureGips/Gips%3Bjsessionid%3D41AD51699B733A94FA1D7FAAA607FDFE?Anwendung=EnWGKnotenAnzeigen&Mandantkuerzel=sw_glauchau&Navigation=J&PrimaryId=433723&SessionMandant=sw_glauchau
+10001183,Stadtwerke Soest GmbH,Seite nicht erreichbar: ConnectError nach 2 Versuchen,https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte
+10001606,Gemeindewerke Nüdlingen,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.nuedlingen.de/gemeindewerke/stromversorgung/netz/1969.Informationen-Netz.html
 10000163,Stadtwerke Schwedt GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://netze.stadtwerke-schwedt.de/strom/netzzugang-strom.html
-10001015,Stadtwerke Schlitz,Seite nicht erreichbar: HTTP 400,https://www.stadtwerke-schlitz.de/strom/stromnetz/netzung-ab-01-01-2027/
+10001285,Stadtwerke Trier Versorgungs-GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.swt.de/
+10007066,swa Netze GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.swa-netze.de/sparten/strom/netzzugang-strom/
 10000546,Elektrizitäts-Werk Ottersberg,Seite nicht erreichbar: Link existiert nicht mehr,https://www.ewerk-ottersberg.de/
 10000519,KEW Karwendel Energie und Wasser GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://kewgmbh.de/de/strom/netz/netzentgelte/index.html
+10001915,N-ERGIE Netz GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.n-ergie-netz.de/n-ergie-netz/veroeffentlichungen/netzentgelte/%21ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_QIMPd29gg18_X1c3AzMTBxDDE3DHL3N3cz1C7IdFQGJhrpx/
 10000288,Stadtwerke Neustadt a.d. Donau,Seite nicht erreichbar: Link existiert nicht mehr,https://www.stadtwerke-neustadt-do.de/strom_netzentgelte.aspx
+10001493,Stadtwerke Niesky GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.stadtwerke-niesky.de/Netznutzungsentgelte.html
+10007113,Stadtwerke Oldenburg in Holstein GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.swo-holstein.de/Netzzugang_Entgelte.html
 10000974,Stadtwerke Röthenbach a.d. Pegnitz GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.stadtwerke-roethenbach.de/stromnetz-netzentgelte.html
 10000814,Stadtwerke Stadtroda GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://www.sws-netze.de/strom/netzzugangentgelte/
 10000534,Stadtwerke Traunstein GmbH & Co. KG,Seite nicht erreichbar: Link existiert nicht mehr,https://www.sw-traunstein.de/de/Privatkunden/Netze1/
-10010461,Avacon Netz GmbH,kein Preisblatt gefunden,https://www.avacon-netz.de/de/avacon-netz/netzinformation/netzentgelte/netzentgelte-strom.html
-10014072,BASF Schwarzheide GmbH,kein Preisblatt gefunden,https://www.basf.com/global/de/who-we-are/organization/locations/europe/german-sites/Schwarzheide
-10003897,BIGGE ENERGIE GmbH & Co. KG,kein Preisblatt gefunden,https://bigge.enwg-veroeffentlichungen.de/bigge/Netze/Stromnetz/Netzzugang-Entgelte.html
-10002953,BTT Bauteam Tretzel GmbH,kein Preisblatt gefunden,https://www.btt-netz.de/nutzungsentgelte.html
-10001550,Bocholter Energie- und Wasserversorgung GmbH,kein Preisblatt gefunden,https://www.bew-bocholt.de/netze/stromnetz/netzzugang
-10011648,CPM Netz GmbH,kein Preisblatt gefunden,https://cpm-netz.evonik.de/de/stromnetz-veroeffentlichungspflichten
-10001248,Celle-Uelzen Netz GmbH,kein Preisblatt gefunden,https://www.svo-netz.de/netz/stromnetz/netzentgelte-strom
-10003780,Covestro Brunsbüttel Energie GmbH,kein Preisblatt gefunden,https://www.covestro.com/de/germany/sites/brunsbuettel/energy-gmbh
-10001627,Donau-Stadtwerke Dillingen-Lauingen,kein Preisblatt gefunden,https://www.dsdl.de/netze/stromnetz/technische-infos
-10001623,EG Oesterweg e.G.,kein Preisblatt gefunden,https://www.netz.plus/strom
-10003205,EGC Energie- und Gebäudetechnik Control GmbH & Co. KG,kein Preisblatt gefunden,https://www.fastr.energy/downloads
-10001826,ELE Verteilnetz GmbH,kein Preisblatt gefunden,https://www.evng.de/de.html
-10001683,ENRO Ludwigsfelde Netz GmbH,kein Preisblatt gefunden,https://www.enro-netz-ludwigsfelde.de/de/Stromnetz/Netzzugang-Entgelte.html
-10001851,EVB Netze GmbH Eisenach,kein Preisblatt gefunden,https://www.evb-netze.de/veroeffentlichungen/netzdaten
-10001367,EVD - Energie-Versorgung Donaustaufer Straße GmbH,kein Preisblatt gefunden,https://www.evd-regensburg.de/
-10001577,EVI Energieversrogung Hildesheim GmbH & Co. KG,kein Preisblatt gefunden,https://www.evi-netz.de/netz/Service/Netzinformationen/Stromnetz/Aktuelle-Netzentgelte-Strom.html
-10001543,EZV Energie- und Service GmbH & Co. KG Untermain,kein Preisblatt gefunden,https://ezv-energie.de/netz/stromnetz/
-10001575,Elektra-Genossenschaft Effeltrich eG,kein Preisblatt gefunden,https://www.elektra-effeltrich.de/notseite/index.html
-10001815,Elektra-Genossenschaft Pinzberg e.G.,kein Preisblatt gefunden,https://www.elektra-pinzberg.de/
-10001372,Elektrizitäts-Genossenschaft schonstett eG,kein Preisblatt gefunden,https://eg-schonstett.de/formulare-und-downloads/
-10001677,Elektrizitätsgenossenschaft Engelsberg eG,kein Preisblatt gefunden,https://www.eg-engelsberg.de/netz/veroeffentlichungen/
-10001737,Elektrizitätsgenossenschaft Nordhalben u. Umgebung e.G.,kein Preisblatt gefunden,https://www.eg-nordhalben.de/preise-und-leistungen/
-10001666,Elektrizitätsgenossenschaft Schlachters eingetragene Genossenschaft,kein Preisblatt gefunden,https://eg-schlachters.de/downloads/
-10001277,Elektrizitätsgenossenschaft Wolkersdorf und Umgebung e.G.,kein Preisblatt gefunden,https://www.eg-wolkersdorf.de/downloads/
-10001714,Elektrizitätsvereinigung Böbing eG,kein Preisblatt gefunden,https://ev-boebing.de/htmls/netznutzung-preise-2027.htm
-10001580,Elektrizitätsversorgung Weilerbach,kein Preisblatt gefunden,https://www.evu-weilerbach.de/netznutzung-2
-10001505,Elektrizitätswerk Goldbach-Hösbach GmbH & Co. KG,kein Preisblatt gefunden,https://www.enwg-veroeffentlichungen.de/goldbach/Netze/Stromnetz/Netzzugang-Entgelte.html
-10001686,Elektrizitätswerk Max Peissker,kein Preisblatt gefunden,https://max-peissker.de/?page_id=103
-10001215,Elektrizitätswerk Oberwössen eG,kein Preisblatt gefunden,https://www.ew-oberwoessen.de/preisbl%C3%A4tter-tarife/netznutzung/
-10003004,Elektrizitätswerk Rohrdorf Josef Haimmerer,kein Preisblatt gefunden,https://www.e-werk-haimmerer.de/stromnetz
-10003233,Elektrizitätswerk Wörth a. d. Donau Rupert Heider & Co. KG,kein Preisblatt gefunden,https://www.heider-energie.de/elektrizitaetswerk/netznutzung/netznutzungsentgelte?layout=blog
-10001486,Elektrizitätswerk des Kantons Schaffhausen AG,kein Preisblatt gefunden,https://www.eks.ch/downloads
-10003087,Elektrizitätswerke Schönau Netze GmbH,kein Preisblatt gefunden,https://netze.ews-schoenau.de/stromnetz/geschaeftskunden/lieferanten/
-10001337,Energie- und Bäderbetrieb -Elektrizitätsversorgung- Hauenstein,kein Preisblatt gefunden,https://energiehauenstein.de/netz/
-10003017,Energienetze Bayern GmbH,kein Preisblatt gefunden,https://www.energienetze-bayern.com/de/strom/netzzugang.html
-10003671,Energiequelle GmbH & Co. Windpark Feldheim 2006 KG,kein Preisblatt gefunden,https://www.energiequelle.de/wp-feldheim
-10003416,Energieversorgung Putzbrunn GmbH & Co. KG,kein Preisblatt gefunden,https://www.energieversorgung-putzbrunn.de/de/strom/netzzugang/netzentgelte.html
-10001366,Energiewerk Meckenheim,kein Preisblatt gefunden,https://www.ewerk-meckenheim-pfalz.de/html/versorgungsnetz_strom/versorgungsnetz_strom.html
-10001488,Erlanger Stadtwerke Aktiengesellschaft,kein Preisblatt gefunden,https://netze.estw.de/de/Stromnetz/Netzzugang-Entgelte/
+10001607,nvb Nordhorner Versorgungsbetriebe GmbH,Seite nicht erreichbar: Link existiert nicht mehr,https://nvb-netz.de/veroeffentlichungen/
+10001320,Stadtwerke Neustrelitz GmbH,Seite nicht erreichbar: RemoteProtocolError nach 2 Versuchen,https://strom.stadtwerke-neustrelitz.de/netz/
 10000052,EwR - Elektrizitätswerke Rohmund GmbH,kein Preisblatt gefunden,
-10001778,Fischer Strom KG,kein Preisblatt gefunden,https://www.fischerstrom.de/
-10001287,Freitaler Stadtwerke GmbH,kein Preisblatt gefunden,https://www.ftl-stadtwerke.de/netz/netzzugang/strom/
-10011294,GIG energy services GmbH,kein Preisblatt gefunden,https://gig24.com/
-10001436,"Gemeindewerke Dudenhofen, E-Werk",kein Preisblatt gefunden,https://werke.vgrd.de/formularcenter/
-10001523,Gemeindewerke Gangkofen,kein Preisblatt gefunden,https://www.gangkofen.de/netznutzungsentgelte-ab-dem-01012026
-10014059,Gemeindewerke Langenpreising GmbH & Co. KG,kein Preisblatt gefunden,https://www.gemeindewerke-langenpreising.de/stromnetz/netznutzung/
-10001606,Gemeindewerke Nüdlingen,kein Preisblatt gefunden,https://www.nuedlingen.de/gemeindewerke/stromversorgung/netz/1969.Informationen-Netz.html
-10001127,Gemeindewerke Pleinfeld,kein Preisblatt gefunden,https://gw-pleinfeld.de/
-10001853,Gemeindewerke Schwarzenbruck GmbH (GWS),kein Preisblatt gefunden,https://www.schwarzenbruck-gw.de/netze/stromnetz
-10003324,Gemeindewerke Wadgassen GmbH,kein Preisblatt gefunden,https://gemeindewerke-wadgassen.de/strom/
-10001544,Gemeindewerke Waging a. See,kein Preisblatt gefunden,https://www.gemeindewerke-waging.de/netznutzung/
-10003402,Kommunale Energienetze Inn-Salzach GmbH,kein Preisblatt gefunden,https://ken-is.de/downloads/
-10001720,Kraftwerk Köhlgartenwiese GmbH,kein Preisblatt gefunden,https://www.koehlgartenwiese.de/netze/dokumente/
-10001574,Markt Egloffstein,kein Preisblatt gefunden,https://www.egloffstein.de/seite/de/markt/666/-/Netzbetrieb.html
-10001681,Markt Frammersbach,kein Preisblatt gefunden,https://www.frammersbach.de/seite/fm/cns261a66b942c66d/1214/-/Preisblaetter_Netznutzungsentgelte.html
-10001674,Markt Obernzell Elektrizitätsversorgungsunternehmen,kein Preisblatt gefunden,https://www.obernzell.de/buergerservice/einrichtungen/strom/strom-netz?cHash=beb049ee2aa44227c3457b2882a2050d&print=1
-10001645,Mitteldeutsche Netzgesellschaft Strom mbH,kein Preisblatt gefunden,https://www.mitnetz-strom.de/energie-beziehen/netznutzung/entgelte-f%C3%BCr-netznutzung
-10001915,N-ERGIE Netz GmbH,kein Preisblatt gefunden,https://www.n-ergie-netz.de/n-ergie-netz/veroeffentlichungen/netzentgelte/%21ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_QIMPd29gg18_X1c3AzMTBxDDE3DHL3N3cz1C7IdFQGJhrpx/
-10003322,Netzgesellschaft Forst (Lausitz) mbH & Co. KG,kein Preisblatt gefunden,https://www.netzgesellschaft-forst.de/veroeffentlichungspflichten/strom/
-10003148,Netzgesellschaft Lübbecke mbH,kein Preisblatt gefunden,https://www.netzgesellschaft-luebbecke.de/netze/strom
-10013580,Netzgesellschaft Panketal GmbH,kein Preisblatt gefunden,https://www.panketal-netz.de/de/netzgesellschaft_panketal/netzinformation/netzentgelte/netzentgelte.html
-10001813,Netzgesellschaft Schwerin mbH,kein Preisblatt gefunden,https://www.ngs-schwerin.de/fuer-verbraucher/ihre-ansprechpartner/netzentgelte-verbraucher
-10008927,Obermaier & Gerg Grundstücksverwaltungs KG,kein Preisblatt gefunden,https://www.glonntalstrom.de/netzveroeffentlichungen.html
-10013586,Queichtal Energie Offenbach Netz GmbH,kein Preisblatt gefunden,https://qeo-netz.de/strom/netznutzung/
-10001385,Raiffeisenbank Altmühl-Jura eG,kein Preisblatt gefunden,https://stromversorgung-greding.de/netz/netzentgelte/
-10001817,Rheinische NETZGesellschaft mbH,kein Preisblatt gefunden,https://www.rheinnetz.de/netzkunden/energie-beziehen/netzentgelte-strom/
-10001404,SWR Energie GmbH & Co. KG,kein Preisblatt gefunden,https://www.stadtwerke-roedental.de/strom-stromversorger-oekostrom/stromnetz/
-10001470,SWW Wunsiedel GmbH,kein Preisblatt gefunden,https://www.gipsprojekt.de/featureGips/Gips?Anwendung=EnWGKnotenAnzeigen&Mandantkuerzel=SWWWunsiedel&Navigation=J&PrimaryId=311901
-10002941,SachsenNetze GmbH,kein Preisblatt gefunden,https://www.sachsen-netze.de/netzzugang/strom/netzentgelte
-10001726,Stadtwerke Bad Herrenalb GmbH,kein Preisblatt gefunden,https://www.stw-badherrenalb.de/de/stadtwerke/netzbetrieb/
-10001762,Stadtwerke Bad Rodach,kein Preisblatt gefunden,https://www.stw-bad-rodach.de/strom/strom-netz/
-10001194,Stadtwerke Bernau GmbH,kein Preisblatt gefunden,https://www.stadtwerke-bernau.de/netz/stromnetz/netzzugang.html
-10001460,Stadtwerke Borken/Westf. GmbH,kein Preisblatt gefunden,https://www.stadtwerke-borken.de/netze/netzzugang-/-entgelte
-10001594,Stadtwerke Cham GmbH,kein Preisblatt gefunden,https://www.stadtwerke-cham.de/produkte/strom/netz/
-10001855,Stadtwerke Gotha Netz GmbH,kein Preisblatt gefunden,https://www.gothaer-stadtwerke-netz.de/partner/lieferanten-stromnetz/netzentgelte.html
-10001142,Stadtwerke Haltern am See GnbH,kein Preisblatt gefunden,https://stadtwerke-haltern.de/netzbetreiber/strom/
-10001475,Stadtwerke Havelberg GmbH,kein Preisblatt gefunden,https://stadtwerke-havelberg.de/unser-netz/strom/netznutzungsentgelte.html
-10001588,Stadtwerke Lauterbach GmbH,kein Preisblatt gefunden,https://stadtwerke-lauterbach.de/netze/strom/
-10001135,Stadtwerke Lutherstadt Eisleben GmbH,kein Preisblatt gefunden,https://netze.sle24.de/stromnetz/netznutzung/
-10001278,Stadtwerke Nettetal GmbH,kein Preisblatt gefunden,https://www.gipsprojekt.de/featureGips/Gips?Anwendung=EnWGKnotenAnzeigen&Mandantkuerzel=sw_nettetal&Navigation=J&PrimaryId=33902&SessionMandant=sw_nettetal
-10001126,Stadtwerke Neuburg a.d. Donau,kein Preisblatt gefunden,https://stadtwerke-neuburg.de/stromnetz/
-10001441,Stadtwerke Neustadt an der Weinstraße GmbH,kein Preisblatt gefunden,https://www.swneustadt.de/netz/
-10001320,Stadtwerke Neustrelitz GmbH,kein Preisblatt gefunden,https://strom.stadtwerke-neustrelitz.de/netz/
-10001493,Stadtwerke Niesky GmbH,kein Preisblatt gefunden,https://www.stadtwerke-niesky.de/Netznutzungsentgelte.html
 10000930,Stadtwerke Norderstedt,kein Preisblatt gefunden,
-10007113,Stadtwerke Oldenburg in Holstein GmbH,kein Preisblatt gefunden,https://www.swo-holstein.de/Netzzugang_Entgelte.html
-10001325,Stadtwerke Rhede GmbH,kein Preisblatt gefunden,https://netze.stadtwerke-rhede.de/privat-gewerbekunden/netznutzung-strom
-10003010,Stadtwerke Rostock Netzgesellschaft mbH,kein Preisblatt gefunden,https://www.swrng.de/nutzen/netznutzung
 10000192,Stadtwerke Roth,kein Preisblatt gefunden,
-10007064,Stadtwerke Schwarzenbach an der Saale,kein Preisblatt gefunden,https://www.stadtwerke-schwarzenbach.de/pflichtangaben-und-downloads/pflichtangaben-stromnetz
-10001216,Stadtwerke Schüttorf-Emsbüren GmbH,kein Preisblatt gefunden,https://www.swse.de/netz/netzinformationen-strom
-10001183,Stadtwerke Soest GmbH,kein Preisblatt gefunden,https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte
 10000096,Stadtwerke Sulzbach Saar GmbH,kein Preisblatt gefunden,
-10001282,Stadtwerke Treuchtlingen KU,kein Preisblatt gefunden,https://www.sw-trl.de/stromnetz/
-10001285,Stadtwerke Trier Versorgungs-GmbH,kein Preisblatt gefunden,https://www.swt.de/
-10001465,Stadtwerke Unna GmbH,kein Preisblatt gefunden,https://www.swu-netz.de/veroeffentlichungen/netzentgelte/netznutzung-strom
-10001596,Stadtwerke Wachenheim,kein Preisblatt gefunden,https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/
-10001736,Stadtwerke Warburg GmbH,kein Preisblatt gefunden,https://stadtwerke-warburg.de/service/downloads/strom/
-10001469,Stadtwerke Windsbach,kein Preisblatt gefunden,https://www.stadtwerke-windsbach.de/tarife-gebuehren/netzentgelte
-10013681,Stadtwerke Witten Mittelspannungsnetz GmbH,kein Preisblatt gefunden,https://netze.stadtwerke-witten.de/mittelspannung/netznutzung
-10001258,Stadtwerke Zirndorf GmbH,kein Preisblatt gefunden,https://www.stadtwerke-zirndorf.de/netze/strom/netznutzung.html
-10001563,Statdtwerk Jülich GmbH,kein Preisblatt gefunden,https://netz.stadtwerke-juelich.de/fuer-energieverbraucher/fuer-netznutzer-strom/gas
-10014079,Stromnetz Erdinger und Freisinger Land GmbH & Co. KG,kein Preisblatt gefunden,https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/Netz-Stromnetz-Erdinger-Freisinger-Land/Entgelte-Netzzugang.html
-10001725,Stromversorgung Zerbst GmbH & Co. KG,kein Preisblatt gefunden,https://www.stadtwerke-zerbst.de/svz/netzentgelte/
-10001335,Städtische Betriebswerke Luckenwalde GmbH,kein Preisblatt gefunden,https://www.sbl-gmbh.net/netze/luckenwalde-netze-netznutzung/netznutzung-strom/
-10003096,Städtische Werke Borna Netz GmbH,kein Preisblatt gefunden,https://www.stadtwerke-borna-netz.de/stromnetz/netztarife/
-10001481,VW Kraftwerk GmbH,kein Preisblatt gefunden,https://www.vw-kraftwerk.de/transparenz
-10001189,Versorgungsbetrieb Waldbüttelbrunn GmbH,kein Preisblatt gefunden,https://www.vwg-energie.de/portfolio/netz-strom/
-10006794,Vorarlberger Energienetze GmbH,kein Preisblatt gefunden,https://www.vorarlbergnetz.at/entgelte-strom.htm
-10003007,WEMAG Netz GmbH,kein Preisblatt gefunden,https://www.wemag-netz.de/netzentgelte-strom-geschaeftskunden-0
-10008337,WEV Warendorfer Energieversorgung GmbH,kein Preisblatt gefunden,https://www.stadtwerke-warendorf.de/Netze/Stromnetz/Netzentgelte.html
-10003737,Werraenergie GmbH,kein Preisblatt gefunden,https://www.werraenergie.de/de/netz/stromnetz/netzentgelte
-10001406,Westenthanner Energieversorgung GmbH,kein Preisblatt gefunden,https://ew-westenthanner.de/netzzugang/
-10001607,nvb Nordhorner Versorgungsbetriebe GmbH,kein Preisblatt gefunden,https://nvb-netz.de/veroeffentlichungen/
-10007066,swa Netze GmbH,kein Preisblatt gefunden,https://www.swa-netze.de/sparten/strom/netzzugang-strom/
-10001614,Überlandzentrale Wörth/I.-Altheim Netz Aktiengesellschaft,kein Preisblatt gefunden,https://www.uezw-energie.de/uezw-netz/netznutzung/

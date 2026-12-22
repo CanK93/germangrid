@@ -1,0 +1,298 @@
+{
+ "operator_id": "10001470",
+ "operator": "SWW Wunsiedel GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T15:45:14+00:00",
+ "document": {
+  "url": "https://www.gipsprojekt.de/featureGips/SWWWunsiedel/EnWGTool/Stromnetz/Netzzugang__Entgelte/Netzentgelte/Preisblatt-NNE-ohne-Leistungsmessung-2027.pdf",
+  "sha256": "81ab890da5e5af7d9d46dbbda43fa55a4deee13921d86ce383eeb88d06f31c68",
+  "pages": "1",
+  "fetched_at": "2026-12-22T15:33:42+00:00"
+ },
+ "info": {
+  "operator_name": "SWW Wunsiedel GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 0.0,
+   "slp_arbeitspreis": 9.32,
+   "modul1_reduzierung": 137.13,
+   "modul2_arbeitspreis": 3.73,
+   "modul3_standard": 9.32,
+   "modul3_hoch": 12.68,
+   "modul3_niedrig": 1.86,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "0,00",
+   "unit": "€/a",
+   "label": "Grundpreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 0.0,
+   "amount_std": 0.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "9,32",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 9.32,
+   "amount_std": 9.32,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "0,00",
+   "unit": "€/a",
+   "label": "Grundpreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Bestandsanlagen vor 01.01.2024; Nachtspeicherheizungen und sonstige unterbrechbare Verbrauchseinrichtungen",
+   "amount": 0.0,
+   "amount_std": 0.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,69",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Bestandsanlagen vor 01.01.2024; Nachtspeicherheizungen und sonstige unterbrechbare Verbrauchseinrichtungen",
+   "amount": 2.69,
+   "amount_std": 2.69,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "137,13",
+   "unit": "€/a",
+   "label": "Pauschale Netzentgeltreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Gesamtentgelt für die Entnahmestelle kann nicht unter 0 € sinken",
+   "amount": 137.13,
+   "amount_std": 137.13,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,73",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Netznutzung mittels Standardlastprofilen",
+   "amount": 3.73,
+   "amount_std": 3.73,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "9,32",
+   "unit": "ct/kWh",
+   "label": "Standardtarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "06:00–17:00 und 21:00–00:00; Anwendungszeitraum Quartal 1 und Quartal 4",
+   "amount": 9.32,
+   "amount_std": 9.32,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "12,68",
+   "unit": "ct/kWh",
+   "label": "Hochtarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "17:00–21:00; Anwendungszeitraum Quartal 1 und Quartal 4",
+   "amount": 12.68,
+   "amount_std": 12.68,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "1,86",
+   "unit": "ct/kWh",
+   "label": "Niedrigtarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "00:00–06:00; Anwendungszeitraum Quartal 1 und Quartal 4",
+   "amount": 1.86,
+   "amount_std": 1.86,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 9,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "21:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "06:00",
+   "end": "17:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "21:00",
+   "end": "24:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 7071,
+   "output": 1465,
+   "thinking": 879
+  }
+ }
+}
