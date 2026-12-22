@@ -6,28 +6,28 @@ operator_id,operator,reason,page
 10003764,Westnetz GmbH,Automatischer Abruf wird abgelehnt,https://www.westnetz.de/
 10000734,Stadtwerke Deidesheim,"PDF vorhanden, aber nicht verwertbar",https://sw-duerkheim.de/de/Portfolio/Netze1/Stromnetz/
 10000948,Stromversorgung Inzell eG,"PDF vorhanden, aber nicht verwertbar",https://www.stromversorgung-inzell.de/netz/netzentgelte/
-10000779,Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen e.G,Seite erreichbar,https://ewg-vagen.de/
-10000269,Elektrizitätswerk Simbach GmbH,Seite erreichbar,https://www.e-werk-simbach.de/veroeffentlichungen
-10001066,Elektrizitätswerk Wennenmühle Schörger GmbH & Co.KG,Seite erreichbar,https://www.wennenmuehle.de/netzentgelte.html
-10000424,Gemeindewerke Enkenbach-Alsenborn,Seite erreichbar,https://www.werke-enkenbach-alsenborn.de/netzbetrieb-strom/netznutzung-vertrag-und-entgelte/entgelte-nne/
-10001007,Gemeindewerke Haßloch GmbH,Seite erreichbar,https://gwhassloch.de/netze/stromversorgungsnetz/
-10000768,Gemeindewerke Münchweiler/Rodalb,Seite erreichbar,https://www.gw-muenchweiler.de/strom/netz/stromnetzentgelte/
-10000879,Kommunalunternehmen Stadtwerke Klingenberg (Anstalt öffentlichen Rechts),Seite erreichbar,https://www.stadtwerke-klingenberg.de/seite/de/cns46a66b942c66d/033:47:409/-/Preisblaetter_Netznutzung_Strom.html
-10000509,"Licht-, Kraft- und Wasserwerke Kitzingen Gesellschaft mit beschränkter Haftung",Seite erreichbar,https://netz.lkw-kitzingen.de/lieferanten?cid=9170
-10000583,Müller-Mühle GmbH & Co. KG,Seite erreichbar,https://www.mueller-muehle.de/netzentgeld.html
-10000729,Stadtwerke Bad Saulgau,Seite erreichbar,https://www.thuega-netze.de/marktpartner/
-10000330,Stadtwerke Buchen GmbH & Co. KG,Seite erreichbar,https://www.stadtwerke-buchen.de/netze/strom
-10000639,Stadtwerke Buchholz i.d.N. GmbH,Seite erreichbar,https://buchholz-stadtwerke.de/strom.html
-10000217,Stadtwerke Emden GmbH,Seite erreichbar,https://stadtwerke-emden.de/netz/veroeffentlichungspflichten/stromnetz/netzzugang-entgelte
-10000828,Stadtwerke Heilsbronn,Seite erreichbar,https://www.heilsbronn-stadtwerke.de/
-10000484,Stadtwerke Kelheim GmbH & Co KG,Seite erreichbar,https://netz.stadtwerke-kelheim.de/veroeffentlichungspflichten/
-10001064,Stadtwerke Konstanz GmbH,Seite erreichbar,https://www.stadtwerke-konstanz.de/netze/infocenter/
-10000808,Stadtwerke Plattling,Seite erreichbar,https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte
-10001015,Stadtwerke Schlitz,Seite erreichbar,https://www.stadtwerke-schlitz.de/strom/stromnetz/netzung-ab-01-01-2027/
-10000761,Stadtwerke Waldkirchen,Seite erreichbar,https://stadtwerke-waldkirchen.de/strom-stromnetz/netzzugang/netzentgelte/
-10000698,TraveNetz GmbH,Seite erreichbar,https://travenetz.de/netz/netzentgelte/
-10000169,gKU Oberes Egertal,Seite erreichbar,https://g-ku.de/
-10000202,infra fürth GmbH,Seite erreichbar,https://www.infra-fuerth.de/kundenservice/netz/pflichtveroeffentlichungen
+10000779,Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen e.G,"Seite erreichbar, aber kein passendes PDF erkannt",https://ewg-vagen.de/
+10000269,Elektrizitätswerk Simbach GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.e-werk-simbach.de/veroeffentlichungen
+10001066,Elektrizitätswerk Wennenmühle Schörger GmbH & Co.KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.wennenmuehle.de/netzentgelte.html
+10000424,Gemeindewerke Enkenbach-Alsenborn,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.werke-enkenbach-alsenborn.de/netzbetrieb-strom/netznutzung-vertrag-und-entgelte/entgelte-nne/
+10001007,Gemeindewerke Haßloch GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://gwhassloch.de/netze/stromversorgungsnetz/
+10000768,Gemeindewerke Münchweiler/Rodalb,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.gw-muenchweiler.de/strom/netz/stromnetzentgelte/
+10000879,Kommunalunternehmen Stadtwerke Klingenberg (Anstalt öffentlichen Rechts),"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-klingenberg.de/seite/de/cns46a66b942c66d/033:47:409/-/Preisblaetter_Netznutzung_Strom.html
+10000509,"Licht-, Kraft- und Wasserwerke Kitzingen Gesellschaft mit beschränkter Haftung","Seite erreichbar, aber kein passendes PDF erkannt",https://netz.lkw-kitzingen.de/lieferanten?cid=9170
+10000583,Müller-Mühle GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.mueller-muehle.de/netzentgeld.html
+10000729,Stadtwerke Bad Saulgau,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.thuega-netze.de/marktpartner/
+10000330,Stadtwerke Buchen GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-buchen.de/netze/strom
+10000639,Stadtwerke Buchholz i.d.N. GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://buchholz-stadtwerke.de/strom.html
+10000217,Stadtwerke Emden GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://stadtwerke-emden.de/netz/veroeffentlichungspflichten/stromnetz/netzzugang-entgelte
+10000828,Stadtwerke Heilsbronn,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.heilsbronn-stadtwerke.de/
+10000484,Stadtwerke Kelheim GmbH & Co KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://netz.stadtwerke-kelheim.de/veroeffentlichungspflichten/
+10001064,Stadtwerke Konstanz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-konstanz.de/netze/infocenter/
+10000808,Stadtwerke Plattling,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-plattling.de/downloads_strom.aspx?type=netzentgelte
+10001015,Stadtwerke Schlitz,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-schlitz.de/strom/stromnetz/netzung-ab-01-01-2027/
+10000761,Stadtwerke Waldkirchen,"Seite erreichbar, aber kein passendes PDF erkannt",https://stadtwerke-waldkirchen.de/strom-stromnetz/netzzugang/netzentgelte/
+10000698,TraveNetz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://travenetz.de/netz/netzentgelte/
+10000169,gKU Oberes Egertal,"Seite erreichbar, aber kein passendes PDF erkannt",https://g-ku.de/
+10000202,infra fürth GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.infra-fuerth.de/kundenservice/netz/pflichtveroeffentlichungen
 10000231,Gemeindewerke Partenstein,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://vg-partenstein.de/datei/vg/cns88a67b942c66d/-/3790/extLink
 10000875,Stadtwerke Hammelburg GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.stadtwerke-hammelburg.de/
 10000281,Versorgungsbetriebe Zellingen,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.markt-zellingen.de/
