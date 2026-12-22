@@ -191,6 +191,8 @@ def parse_links(html, base):
         except ValueError:
             continue
         link = re.sub(r"[?&](cb|_|ts|tmstv)=\d+$", "", link)  # Zeitstempel gegen Zwischenspeicher: sonst täglich eine "neue" Quelle
+        if viewer := re.search(r"viewer\.html\?file=([^&]+)", link):  # eingebetteter PDF-Betrachter
+            link = urljoin(link, unquote(viewer[1]))
         out.append((re.sub(r"^http://", "https://", link), text))
     return out
 
@@ -267,7 +269,7 @@ def rejection(text, year, url=""):
         return "" if re.search(r"netz|nne", unquote(url.rsplit("/", 1)[-1]).casefold()) else "Scan ohne Netzbezug im Namen"
     if re.search(r"vertriebskosten|beschaffungskosten|beschaffung (und|,) vertrieb|vertragslaufzeit|stromgvv", t) and "jahresleistung" not in t:
         return "Stromtarif für Endkunden"
-    if str(year) not in t:
+    if str(year) not in t and str(year) not in url.rsplit("/", 1)[-1]:
         return f"Jahr {year} fehlt im Text"
     # Schreibweisen schwanken ("Wirkarbeit", "Netz-Entgelt"); zwei von drei Merkmalen genügen, den Rest prüft die Auswertung.
     letters = re.sub(r"[^a-zäöüß]", "", t)

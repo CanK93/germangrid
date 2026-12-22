@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -86,12 +86,6 @@
   }
  ],
  "issues": [
-  {
-   "severity": "error",
-   "code": "wrong_operator",
-   "message": "Dokument nennt 'GWS Gemeindewerke Sinzheim GmbH & Co. KG' statt 'Gemeidewerke Sinzheim'",
-   "page": null
-  },
   {
    "severity": "hint",
    "code": "module_missing",

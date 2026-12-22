@@ -262,6 +262,9 @@ class RuleTest(unittest.TestCase):
         self.assertEqual(to_price(row(2, "31,85", "€/kWh u. Monat", "Mittelspannung", "rlm_monthly", "MS", cap), 2, 2027).unit_std, "EUR/kW/month")
         twice = [row(4, v, u, "Arbeitspreis HT Modul 3", "section14a", "NS", en, module="module3", level="high") for v, u in (("8,40", "ct/kWh"), ("0,08396200", "€/kWh"))]
         self.assertEqual(build_core([to_price(r, 4, 2027) for r in twice])[0][0]["modul3_hoch"], 8.4)
+        days = [row(2, v, "€/kW und Monat", "Mittelspannung", "rlm_monthly", "MS", cap) for v in ("31,30", "1,0097", "1,0433", "1,0793", "1,1179")]
+        core, issues = build_core([to_price(r, 2, 2027) for r in days])
+        self.assertEqual((core[0]["lp_monat"], issues), (31.3, []))
         self.assertTrue(module1_fits(157.35, 12.0))
         price = to_price(row(1, "8,70", "ct/kWh", "Arbeitspreis Nettopreis", "slp", "NS", en), 1, 2027)
         self.assertEqual(locate(price), ("NS", "slp_arbeitspreis"))

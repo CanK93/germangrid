@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -26,7 +26,7 @@
    "ap_unter_2500": 5.77,
    "lp_ab_2500": 153.98,
    "ap_ab_2500": 0.35,
-   "lp_monat": null,
+   "lp_monat": 25.66,
    "ap_monat": 0.35,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -47,7 +47,7 @@
    "ap_unter_2500": 7.19,
    "lp_ab_2500": 187.79,
    "ap_ab_2500": 0.66,
-   "lp_monat": null,
+   "lp_monat": 31.3,
    "ap_monat": 0.66,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -68,7 +68,7 @@
    "ap_unter_2500": 7.75,
    "lp_ab_2500": 198.3,
    "ap_ab_2500": 0.94,
-   "lp_monat": null,
+   "lp_monat": 33.05,
    "ap_monat": 0.94,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -89,7 +89,7 @@
    "ap_unter_2500": 9.91,
    "lp_ab_2500": 249.4,
    "ap_ab_2500": 1.44,
-   "lp_monat": null,
+   "lp_monat": 41.57,
    "ap_monat": 1.44,
    "slp_grundpreis": 108.0,
    "slp_arbeitspreis": 9.0,
@@ -106,32 +106,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "HS_MS lp_monat: widersprüchliche Werte 0.8277, 0.8553, 0.8848, 0.9164, 25.66",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_monat: widersprüchliche Werte 1.0097, 1.0433, 1.0793, 1.1179, 31.3",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_monat: widersprüchliche Werte 1.0661, 1.1017, 1.1397, 1.1804, 33.05",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS lp_monat: widersprüchliche Werte 1.341, 1.3857, 1.4334, 1.4846, 41.57",
-   "page": 2
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,

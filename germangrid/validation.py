@@ -7,7 +7,7 @@ from .models import Issue
 
 GENERIC = {"gmbh", "co", "kg", "ag", "mbh", "eg", "ek", "kommanditgesellschaft", "und", "der", "die", "das", "fuer",
            "für", "netz", "netze", "strom", "stromnetz", "energie", "energienetze", "stadtwerke", "stadtwerk",
-           "gemeindewerke", "versorgung", "netzgesellschaft", "verteilnetz", "infrastruktur", "vereinigte"}
+           "gemeindewerke", "gemeidewerke", "versorgung", "netzgesellschaft", "verteilnetz", "infrastruktur", "vereinigte"}
 
 
 def words(text):

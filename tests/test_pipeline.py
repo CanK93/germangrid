@@ -178,6 +178,10 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(acq.parse_links(html, "https://www.herzowerke.de/de/netz/stromnetz/"),
                          [("https://www.herzowerke.de/files/Preisblatt_Strom_2027.pdf", "Preisblatt")])
 
+    def test_embedded_pdf_viewer(self):
+        html = '<a href="/pdfjs/web/viewer.html?file=%2Ffiles%2Fnetz%2F2027_NNE.pdf">Netzentgelte 2027</a>'
+        self.assertEqual(acq.parse_links(html, "https://netz.lkw-kitzingen.de/lieferanten")[0][0], "https://netz.lkw-kitzingen.de/files/netz/2027_NNE.pdf")
+
     def test_rejection(self):
         self.assertEqual(acq.rejection("Entgelte Netz-Nutzung 2027 Leistungspreis Wirkarbeit Ct/kWh", 2027), "")
         self.assertTrue(acq.rejection("Strom Zuhause 2027 Arbeitspreis Grundpreis kWh Vertragslaufzeit Netzentgelt", 2027))

@@ -92,6 +92,9 @@ def build_core(prices):
     for (area, voltage, field), found in cells.items():
         found = [p for p in found if not p.converted] or found
         values = {round(abs(p.amount_std) if field == "modul1_reduzierung" else p.amount_std, 4): p for p in found}
+        if field == "lp_monat" and len(values) > 1:  # Tagespreise für Monate mit 28 bis 31 Tagen daneben (Bühl)
+            high = max(values)
+            values = {v: p for v, p in values.items() if v == high or not (v and 27.9 < high / v < 31.1)}
         if len(values) == 2:  # Tagespreise mit Jahreseinheit beschriftet (Monheim): 1/365 des Jahrespreises
             low, high = sorted(values)
             if low > 0 and abs(365 * low - high) <= 365 * 0.00051:
