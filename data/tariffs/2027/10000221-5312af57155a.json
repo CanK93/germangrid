@@ -1,0 +1,335 @@
+{
+ "operator_id": "10000221",
+ "operator": "Elektrizitätswerk Dießen Stadler GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:02:37+00:00",
+ "document": {
+  "url": "https://www.ew-diessen.de/wp-content/uploads/2026/10/Preisblatt-sVE-Modul-3-2027.pdf",
+  "sha256": "5312af57155af46d2ade36ffc1e94b86d6c7532b9a18fdf2d0a439b5b6b0fcc0",
+  "pages": "1",
+  "fetched_at": "2026-12-22T16:57:55+00:00"
+ },
+ "info": {
+  "operator_name": "Elektrizitätswerk Dießen Stadler GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": 8.7,
+   "modul3_hoch": 13.08,
+   "modul3_niedrig": 0.99,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "8,70",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis Standardtarif Netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Quartal 1 und 4: 05:00–17:00 Uhr und 21:00–00:00 Uhr; Quartal 2 und 3: 00:00–24:00 Uhr; an allen Tagen",
+   "amount": 8.7,
+   "amount_std": 8.7,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "10,35",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis Standardtarif Brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Quartal 1 und 4: 05:00–17:00 Uhr und 21:00–00:00 Uhr; Quartal 2 und 3: 00:00–24:00 Uhr; an allen Tagen",
+   "amount": 10.35,
+   "amount_std": 10.35,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "13,08",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis Hochtarif Netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Quartal 1 und 4: 17:00–21:00 Uhr; an allen Tagen",
+   "amount": 13.08,
+   "amount_std": 13.08,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "15,57",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis Hochtarif Brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Quartal 1 und 4: 17:00–21:00 Uhr; an allen Tagen",
+   "amount": 15.57,
+   "amount_std": 15.57,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "0,99",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis Niedriglasttarif Netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Quartal 1 und 4: 00:00–05:00 Uhr; an allen Tagen",
+   "amount": 0.99,
+   "amount_std": 0.99,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "1,18",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis Niedriglasttarif Brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Quartal 1 und 4: 00:00–05:00 Uhr; an allen Tagen",
+   "amount": 1.18,
+   "amount_std": 1.18,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "9,20",
+   "unit": "€/a",
+   "label": "Messstellenbetrieb Ein- und Zweirichtungszähler Netto",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 9.2,
+   "amount_std": 9.2,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "10,95",
+   "unit": "€/a",
+   "label": "Messstellenbetrieb Ein- und Zweirichtungszähler Brutto",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 10.95,
+   "amount_std": 10.95,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "12,90",
+   "unit": "€/a",
+   "label": "Messstellenbetrieb Tarif- und Lastschaltung Netto",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 12.9,
+   "amount_std": 12.9,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "15,35",
+   "unit": "€/a",
+   "label": "Messstellenbetrieb Tarif- und Lastschaltung Brutto",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 15.35,
+   "amount_std": 15.35,
+   "unit_std": "EUR/year",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 10,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "21:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "05:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "05:00",
+   "end": "17:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "21:00",
+   "end": "24:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    2,
+    3
+   ],
+   "start": "00:00",
+   "end": "24:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 8152,
+   "output": 1692,
+   "thinking": 1004
+  }
+ }
+}
