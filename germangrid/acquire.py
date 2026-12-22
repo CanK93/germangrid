@@ -7,7 +7,7 @@ oder über einen `acquire`-Lauf von einem Anschluss, den der Betreiber zulässt.
 import re
 import time
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -295,7 +295,8 @@ def discover(data, year, search, limit, http=None, report=print):
         report(f"{state:<12}{oid}  {operator['name']}")
 
     with ThreadPoolExecutor(6) as pool:
-        for future in [pool.submit(find, o) for o in todo[:limit]]:
+        for n, future in enumerate(as_completed([pool.submit(find, o) for o in todo[:limit]]), 1):
+            report(f"--- Suche {n} von {len(todo[:limit])}")
             try:
                 future.result()
             except QuotaExhausted:

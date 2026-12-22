@@ -55,7 +55,8 @@ def run_extract(data, year, provider, escalation=None, operator=None, limit=None
 
     with ThreadPoolExecutor(workers) as pool:
         futures = {pool.submit(work, job): job for job in jobs}
-        for future in as_completed(futures):
+        for n, future in enumerate(as_completed(futures), 1):
+            print(f"--- Auswertung {n} von {len(jobs)}", flush=True)
             name = names[futures[future]["operator_id"]]["name"]
             try:
                 _, record = future.result()
