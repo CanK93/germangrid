@@ -23,6 +23,8 @@ Das PDF enthält die Seiten {shown} des Originals (in dieser Reihenfolge).
 - level: high Hochlasttarif/HT, low Niedriglasttarif/NT, standard Standardtarif/ST.
 - quarters: Quartale, in denen dieses Fenster gilt, z. B. [1, 4]. Ganzjährig: [1, 2, 3, 4]. Nicht angegeben: [].
 - page: Originalseite.
+Ein Zeitraum über Mitternacht bleibt eine Zeile, z. B. start 23:00, end 05:00.
+Steht der Standardtarif nur als Restzeit oder "sonstige Zeiten" da, keine Zeile dafür anlegen.
 Nicht gemeint sind Hochlastzeitfenster für atypische Netznutzung (§ 19 StromNEV), Schwachlast- und Speicherheizungszeiten.
 Nichts ergänzen, was nicht gedruckt ist."""
 
@@ -51,6 +53,18 @@ def overlap(a, b):
     return any(s < y and x < e for s, e in parts(a) for x, y in parts(b))
 
 
+def join_midnight(windows, printed):
+    """Hat die KI 23:00-05:00 an Mitternacht geteilt, wieder zusammensetzen."""
+    out = list(windows)
+    for late in windows:
+        early = next((w for w in windows if w is not late and w["start"] == "00:00" and w["end"] != "24:00"
+                      and (w["level"], w["quarters"], w["page"]) == (late["level"], late["quarters"], late["page"])), None)
+        if late["end"] == "24:00" and early and "00:00" not in printed[late["page"]] and late in out and early in out:
+            out.remove(early)
+            out[out.index(late)] = late | {"end": early["end"]}
+    return out
+
+
 def read_windows(pdf, prices, name, year, provider):
     """-> (Zeitfenster, Auffälligkeiten)"""
     levels = {p["tariff_level"] for p in prices if p["module"] == "module3"} & {"high", "low"}
@@ -63,7 +77,9 @@ def read_windows(pdf, prices, name, year, provider):
     windows, issues = [], []
     for w in provider.generate(WindowResult, prompt, pg.subset(pdf, pages)).windows:
         ends = [clock(*v.strip().split(":")) if re.fullmatch(r"\d{1,2}:[0-5]\d", v.strip()) else None for v in (w.start, w.end)]
-        page = next((n for n in sorted(pages, key=lambda n: abs(n - w.page)) if set(ends) <= printed[n]), None)
+        # Mitternacht darf fehlen: Manche Modelle teilen 23:00-05:00 in zwei Zeilen.
+        needed = {t for t in ends if t != "00:00"} or {"00:00"}
+        page = next((n for n in sorted(pages, key=lambda n: abs(n - w.page)) if needed <= printed[n]), None)
         if page is None:
             issues.append(Issue(severity="hint", code="windows_ungrounded", page=w.page,
                                 message=f"Zeitfenster {w.start}-{w.end} steht nicht auf der Seite; verworfen"))
@@ -72,6 +88,7 @@ def read_windows(pdf, prices, name, year, provider):
                "start": ends[0], "end": "24:00" if ends[1] == "00:00" else ends[1]}
         if row not in windows:
             windows.append(row)
+    windows = join_midnight(windows, printed)
     windows.sort(key=lambda w: (w["level"], w["quarters"], w["start"]))
     for level in sorted(levels - {w["level"] for w in windows}):
         issues.append(Issue(severity="error", code="windows_missing", page=pages[0],

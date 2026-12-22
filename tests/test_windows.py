@@ -43,6 +43,13 @@ class WindowsTest(unittest.TestCase):
         self.assertEqual(as_text(windows, "high"), "Q1+Q4 17:00-22:00")
         self.assertEqual(as_text(windows, "low"), "Q1+Q4 00:00-06:00")
 
+    def test_night_window_split_at_midnight(self):
+        """EWE NETZ 2027: gedruckt ist 23:00 bis 05:00 Uhr, das Modell lieferte 00:00-05:00 und 23:00-24:00."""
+        pdf = sheet("Modul 3 Hochlasttarifstufe 16:30 Uhr bis 20:30 Uhr", "Niedriglasttarifstufe 23:00 Uhr bis 05:00 Uhr")
+        for low in ([("low", [], "00:00", "05:00"), ("low", [], "23:00", "24:00")], [("low", [], "23:00", "05:00")]):
+            windows, issues = read_windows(pdf, PRICES, "X", 2027, model(("high", [], "16:30", "20:30"), *low))
+            self.assertEqual((as_text(windows, "low"), [i.code for i in issues]), ("23:00-05:00", ["windows_quarters"]))
+
     def test_missing_and_overlapping_windows_need_review(self):
         record = {"operator": "X", "year": 2027, "prices": PRICES, "status": "auto_checked", "issues": []}
         missing = add_windows(record, self.PDF, model(("high", [1], "17:00", "22:00")))

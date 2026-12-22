@@ -121,12 +121,43 @@ def ground(row, by_number, targets, left):
     return page
 
 
+CUSTOMER = [(re.compile(p, re.I), c) for p, c in (
+    (r"speicherheiz|elektro-?speicher|nachtspeicher", "storage_heating"), (r"wärmepump", "heat_pump"),
+    (r"straßenbeleucht|strassenbeleucht|öffentliche beleuchtung", "street_lighting"),
+    (r"e-?mobil|elektromobil|elektrofahrzeug|ladeeinricht|ladepunkt|ladesäule|wallbox", "ev"))]
+
+
+def tidy(row, unit):
+    """Merkmale, die sich aus dem Zusammenhang eindeutig ergeben, setzt der Code. Dann hängen sie nicht vom Modell ab."""
+    out, category = {}, row.category
+    if category in ("rlm_annual", "rlm_monthly") and row.module != "none" and row.element == "lump_sum":
+        category = out["category"] = "section14a"
+    if category in ("rlm_annual", "rlm_monthly", "storage", "reserve_capacity"):
+        out |= {"tariff_level": "none", "customer": "none"}
+    if category in ("slp", "section14a"):
+        if row.voltage == "none":
+            out["voltage"] = "NS"
+        named = [c for pattern, c in CUSTOMER if pattern.search(row.label)]
+        if row.customer in ("none", "other") and len(named) == 1:
+            out["customer"] = named[0]
+    if category == "section14a":
+        modules = set(re.findall(r"modul\s*([123])\b", row.label, re.I))
+        combined = re.search(r"modul\s*[123]\s*(?:\+|und|/|&|,|bis|-\s*[123])", row.label, re.I)  # "Modul 1 + 3"
+        if len(modules) == 1 and not combined:
+            out["module"] = f"module{modules.pop()}"
+        elif not modules and re.search(r"bestandsanlage", row.label, re.I):
+            out["module"] = "legacy"
+    if category == "metering" and unit == "EUR/year":
+        out["element"] = "base_price"
+    return out
+
+
 def to_price(row, page, year):
     amount = parse_number(row.value)
     unit = standard_unit(row.unit, row.category, 366 if calendar.isleap(year) else 365)
     std, factor, converted = unit or ("unknown", 1.0, False)
     voltage = voltage_from_label(row.label, row.voltage) if row.category in ("rlm_annual", "rlm_monthly") else row.voltage
-    return Price(**{**row.model_dump(), "page": page, "voltage": voltage}, amount=amount,
+    return Price(**{**row.model_dump(), "page": page, "voltage": voltage, **tidy(row, std)}, amount=amount,
                  amount_std=round(amount * factor, 6), unit_std=std, converted=converted)
 
 

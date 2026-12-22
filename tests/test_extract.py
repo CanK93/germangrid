@@ -5,7 +5,7 @@ import pymupdf
 
 from germangrid.data import read_csv
 from germangrid.core import module1_fits
-from germangrid.extract import extract, voltage_from_label
+from germangrid.extract import extract, to_price, voltage_from_label
 from germangrid.pages import PRICE, key, skip_reason
 from germangrid.providers import Unavailable
 from germangrid.units import parse_number, standard_unit
@@ -102,9 +102,9 @@ class ExtractTest(unittest.TestCase):
         def module(rows, call):
             for r in rows:
                 if r.value == "5,52":
-                    r.module, r.tariff_level = "module2", "none"
+                    r.module, r.tariff_level, r.label = "module2", "none", "Arbeitspreis"  # mit "Modul 3" im Text korrigiert es der Code
                 elif r.value == "1,39":
-                    r.module, r.tariff_level = "module3", "high"
+                    r.module, r.tariff_level, r.label = "module3", "high", "Arbeitspreis"
             return rows
         self.assertLessEqual({"module2", "module3_high"}, errors(self.run_with(FakeModel(self.rows, module))))
 
@@ -209,6 +209,19 @@ class RuleTest(unittest.TestCase):
         for r in rows:
             a, b, c, d = (float(r[f]) for f in ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"))
             self.assertLess(abs(a + 25 * b - c - 25 * d), 0.5, r)
+
+    def test_code_sets_unambiguous_attributes(self):
+        for r, want in (
+                (row(1, "1,87", "ct/kWh", "Arbeitspreis Elektro-Speicherheizung", "section14a"), {"customer": "storage_heating", "voltage": "NS"}),
+                (row(1, "2,87", "ct/kWh", "Wärmepumpe", "slp", "NS", "energy_price", customer="general"), {"customer": "general"}),
+                (row(1, "11,63", "€/kW", "Jahresleistungspreis", "rlm_annual", "MS", level="standard", customer="general"), {"tariff_level": "none", "customer": "none"}),
+                (row(1, "0,00", "€/a", "Grundpreis (Modul 2: separater Zähler)", "section14a", "MS_NS", module="module3"), {"module": "module2", "voltage": "MS_NS"}),
+                (row(1, "96,00", "€/a", "Modul 1 + 3 Grundpreis", "section14a", "NS", module="module3"), {"module": "module3"}),
+                (row(1, "0,00", "€/a", "Grundpreis (Bestandsanlagen bis 31.12.2023)", "section14a", "NS", module="module1"), {"module": "legacy"}),
+                (row(1, "-0,25569863", "€/Tag", "Pauschale Reduzierung nach Modul 1", "rlm_annual", "NS", "lump_sum", module="module1"), {"category": "section14a"}),
+                (row(1, "500,00", "€/a", "MS-Lastprofil", "metering"), {"element": "base_price"})):
+            price = to_price(r, 1, 2027).model_dump()
+            self.assertEqual({k: price[k] for k in want}, want, r.label)
 
     def test_numbers(self):
         for text, value in {"16,52": 16.52, "1.051,37": 1051.37, "− 93,33": -93.33, "4.075": 4075, "18": 18,
