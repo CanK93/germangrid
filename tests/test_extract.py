@@ -248,6 +248,20 @@ class RuleTest(unittest.TestCase):
             self.assertEqual(to_price(r, 1, 2027).unit_std, unit)
         self.assertIsNotNone(locate(to_price(row(2, "80,00", "€/Jahr", "Grundpreis, ohne Kommunalrabatt", "slp", "NS", "base_price"), 2, 2027)))
         self.assertIsNone(locate(to_price(row(2, "72,00", "€/Jahr", "Grundpreis, mit Kommunalrabatt", "slp", "NS", "base_price"), 2, 2027)))
+        # Zweite Runde: 200 Betreiber
+        slp = [row(3, "103,00", "€/Jahr", "Kleinkunden — Grundpreis", "slp", "NS", "base_price", customer="general"),
+               row(3, "92,70", "€/Jahr", "Kommunaler Verbrauch — Grundpreis", "slp", "NS", "base_price", customer="general"),
+               row(3, "0,00", "€/Jahr", "Ohne Leistungsmessung, Mittelspannung, Grundpreis", "slp", "MS", "base_price", customer="general")]
+        core, issues = build_core([to_price(r, 3, 2027) for r in slp])
+        self.assertEqual((core[0]["slp_grundpreis"], issues), (103.0, []))
+        note = row(1, "5,51", "ct/kWh", "Kleinkunden Arbeitspreis", "slp", "NS", en, customer="general").model_copy(
+            update={"conditions": "Für Eigenverbrauch der Gemeinde Kommunalrabatt von 10 % auf den Rechnungsbetrag"})
+        self.assertEqual(locate(to_price(note, 1, 2027)), ("NS", "slp_arbeitspreis"))
+        self.assertEqual(voltage_from_label("Umspannung auf Mspg., Leistungspreis", "MS_NS"), "HS_MS")
+        self.assertEqual(voltage_from_label("Umspannung auf Nspg., Leistungspreis", "MS"), "MS_NS")
+        self.assertEqual(to_price(row(2, "31,85", "€/kWh u. Monat", "Mittelspannung", "rlm_monthly", "MS", cap), 2, 2027).unit_std, "EUR/kW/month")
+        twice = [row(4, v, u, "Arbeitspreis HT Modul 3", "section14a", "NS", en, module="module3", level="high") for v, u in (("8,40", "ct/kWh"), ("0,08396200", "€/kWh"))]
+        self.assertEqual(build_core([to_price(r, 4, 2027) for r in twice])[0][0]["modul3_hoch"], 8.4)
         self.assertTrue(module1_fits(157.35, 12.0))
         price = to_price(row(1, "8,70", "ct/kWh", "Arbeitspreis Nettopreis", "slp", "NS", en), 1, 2027)
         self.assertEqual(locate(price), ("NS", "slp_arbeitspreis"))

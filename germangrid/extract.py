@@ -87,8 +87,8 @@ def ask(provider, pdf, name, year, targets, checklist, feedback=""):
 # "Umspannung Hoch-/Mittelspannung" ist eindeutig; hier verwechseln Modelle gelegentlich die Ebene.
 TRANSFORMER = [(re.compile(p, re.I), v) for p, v in (
     (r"höchst\w*[\s\-]*(?:/|auf|zu)\s*hoch|\bh[öo]s\w*\s*/\s*hs|\b(?:380|220)\s*/\s*110", "EHS_HS"),
-    (r"(?<!höchst-/)(?<!höchst- / )\bhoch\w*[\s\-]*(?:/|auf|zu)\s*mittel|\bhsp?\s*/\s*msp?\b|\b110\s*/\s*[123]0", "HS_MS"),
-    (r"\bmittel\w*[\s\-]*(?:/|auf|zu)\s*nieder|\bmsp?\s*/\s*nsp?\b|\b[123]0\s*/\s*0,4", "MS_NS"))]
+    (r"umspannung\s+auf\s+m|(?<!höchst-/)(?<!höchst- / )\bhoch\w*[\s\-]*(?:/|auf|zu)\s*mittel|\bhsp?\s*/\s*msp?\b|\b110\s*/\s*[123]0", "HS_MS"),
+    (r"umspannung\s+auf\s+n|\bmittel\w*[\s\-]*(?:/|auf|zu)\s*nieder|\bmsp?\s*/\s*nsp?\b|\b[123]0\s*/\s*0,4", "MS_NS"))]
 NO_REASON = re.compile(r"fragment|ocr|zufällig|artefakt|artifact|stray|unklar|unbekannt", re.I)
 
 
@@ -136,6 +136,8 @@ def tidy(row, unit):
     if category in ("rlm_annual", "rlm_monthly", "storage", "reserve_capacity"):
         out |= {"tariff_level": "none", "customer": "none"}
     if category in ("slp", "section14a"):
+        if row.module != "module3" and not re.search(r"\b[HN]T\b|hoch|nieder(?!sp)|niedrig|schwach", row.label, re.I):
+            out["tariff_level"] = "none"
         if row.voltage == "none":
             out["voltage"] = "NS"
         named = [c for pattern, c in CUSTOMER if pattern.search(row.label)]
@@ -159,6 +161,8 @@ def tidy(row, unit):
 
 def to_price(row, page, year):
     amount = parse_number(row.value)
+    if row.element == "capacity_price" and "kwh" in row.unit.casefold():
+        row = row.model_copy(update={"unit": re.sub("kwh", "kW", row.unit, flags=re.I)})  # Druckfehler (Bad Kissingen)
     days = 366 if calendar.isleap(year) else 365
     unit = standard_unit(row.unit, row.category, days)
     if unit is None or unit[0] == "EUR":  # Bezug steht nur in der Zeile: "Grundpreis per anno", "Arbeitspreis je kWh"

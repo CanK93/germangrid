@@ -84,15 +84,15 @@
  "issues": [
   {
    "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
-   "page": 1
-  },
-  {
-   "severity": "hint",
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
    "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "page": 1
   }
  ],
  "prices": [
@@ -107,7 +107,7 @@
    "band": "none",
    "module": "none",
    "net_gross": "net",
-   "tariff_level": "standard",
+   "tariff_level": "none",
    "customer": "general",
    "scenario": "applicable",
    "area": "",
@@ -128,7 +128,7 @@
    "band": "none",
    "module": "none",
    "net_gross": "net",
-   "tariff_level": "standard",
+   "tariff_level": "none",
    "customer": "general",
    "scenario": "applicable",
    "area": "",
@@ -149,7 +149,7 @@
    "band": "none",
    "module": "none",
    "net_gross": "net",
-   "tariff_level": "standard",
+   "tariff_level": "none",
    "customer": "other",
    "scenario": "applicable",
    "area": "",
@@ -170,7 +170,7 @@
    "band": "none",
    "module": "none",
    "net_gross": "net",
-   "tariff_level": "standard",
+   "tariff_level": "none",
    "customer": "none",
    "scenario": "applicable",
    "area": "",

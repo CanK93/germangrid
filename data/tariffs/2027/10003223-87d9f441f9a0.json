@@ -111,7 +111,7 @@
    "slp_grundpreis": 65.0,
    "slp_arbeitspreis": 7.8,
    "modul1_reduzierung": 125.73,
-   "modul2_arbeitspreis": null,
+   "modul2_arbeitspreis": 10.26,
    "modul3_standard": null,
    "modul3_hoch": null,
    "modul3_niedrig": 3.12,
@@ -131,14 +131,8 @@
   },
   {
    "severity": "error",
-   "code": "ambiguous",
-   "message": "NS modul2_arbeitspreis: widersprüchliche Werte 7.8, 10.26",
-   "page": 5
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "code": "module2",
+   "message": "NS: Modul 2 10.26 ist nicht 40 % von 7.8",
    "page": 2
   }
  ],
@@ -1309,7 +1303,7 @@
    "band": "none",
    "module": "module2",
    "net_gross": "net",
-   "tariff_level": "standard",
+   "tariff_level": "none",
    "customer": "none",
    "scenario": "applicable",
    "area": "",

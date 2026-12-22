@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -26,8 +26,8 @@
    "ap_unter_2500": 6.09,
    "lp_ab_2500": 159.53,
    "ap_ab_2500": 0.04,
-   "lp_monat": null,
-   "ap_monat": null,
+   "lp_monat": 26.59,
+   "ap_monat": 0.04,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
    "modul1_reduzierung": null,
@@ -36,7 +36,8 @@
    "modul3_hoch": null,
    "modul3_niedrig": null,
    "pages": [
-    1
+    1,
+    2
    ]
   },
   {
@@ -67,8 +68,8 @@
    "ap_unter_2500": 8.71,
    "lp_ab_2500": 225.72,
    "ap_ab_2500": 0.0,
-   "lp_monat": null,
-   "ap_monat": null,
+   "lp_monat": 37.62,
+   "ap_monat": 0.0,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
    "modul1_reduzierung": null,
@@ -106,18 +107,6 @@
   }
  ],
  "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS lp_monat: widersprüchliche Werte 26.59, 37.62",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS_NS ap_monat: widersprüchliche Werte 0.0, 0.04",
-   "page": 2
-  },
   {
    "severity": "hint",
    "code": "not_a_price",
@@ -1020,7 +1009,7 @@
    "unit": "€/kW und Monat",
    "label": "Umspannung auf Mspg., Leistungspreis, netto",
    "category": "rlm_monthly",
-   "voltage": "MS_NS",
+   "voltage": "HS_MS",
    "element": "capacity_price",
    "band": "none",
    "module": "none",
@@ -1041,7 +1030,7 @@
    "unit": "€/kW und Monat",
    "label": "Umspannung auf Mspg., Leistungspreis, brutto",
    "category": "rlm_monthly",
-   "voltage": "MS_NS",
+   "voltage": "HS_MS",
    "element": "capacity_price",
    "band": "none",
    "module": "none",
@@ -1062,7 +1051,7 @@
    "unit": "ct/kWh",
    "label": "Umspannung auf Mspg., Arbeitspreis, netto",
    "category": "rlm_monthly",
-   "voltage": "MS_NS",
+   "voltage": "HS_MS",
    "element": "energy_price",
    "band": "none",
    "module": "none",
@@ -1083,7 +1072,7 @@
    "unit": "ct/kWh",
    "label": "Umspannung auf Mspg., Arbeitspreis, brutto",
    "category": "rlm_monthly",
-   "voltage": "MS_NS",
+   "voltage": "HS_MS",
    "element": "energy_price",
    "band": "none",
    "module": "none",

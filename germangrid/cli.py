@@ -11,6 +11,7 @@ from pathlib import Path
 from . import acquire as acq
 from .data import REGISTER_URL, Data, now, read_csv
 from .extract import VERSION, extract, recheck
+from .pages import read_pages
 from .providers import OpenAI, ProviderError, QuotaExhausted, make_models
 from .windows import add_windows
 
@@ -164,6 +165,7 @@ def main(argv=None):
     c.add_argument("year", type=int)
     c.add_argument("url", help="PDF-Link; oder die Seite des Betreibers, dann sucht acquire dort selbst")
     c.add_argument("--official-page", default="", help="Seite, auf der der Link steht")
+    command("show", "Text des maßgeblichen Original-PDF zeigen, für Stichproben", "year", "operator")
     command("recheck", "gespeicherte Preise nach den aktuellen Regeln neu prüfen, ohne KI", "year")
     command("build", "CSV und SQLite aus den Daten erzeugen")
     c = command("status", "Stand als Markdown", "year")
@@ -209,6 +211,14 @@ def main(argv=None):
         print("importiert", sha[:12])
     elif a.cmd == "add-source":
         print("eingetragen" if data.add_source(a.operator_id, a.year, a.url, a.official_page or ("" if ".pdf" in a.url.casefold() else a.url)) else "schon vorhanden")
+    elif a.cmd == "show":
+        for r in data.current(a.year):
+            if r["operator_id"] == a.operator:
+                print(f"\n#### {a.operator} {r['operator']} {r['document']['url']}")
+                for page in read_pages(data.document(r["document"]["sha256"]).read_bytes()):
+                    for line in page.text.splitlines():
+                        if line.strip():
+                            print(f"ORIGINAL {a.operator} {page.number}| {' '.join(line.split())}")
     elif a.cmd == "recheck":
         changed = Counter()
         for old in list(data.tariffs(a.year)):

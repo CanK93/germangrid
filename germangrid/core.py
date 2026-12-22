@@ -12,18 +12,24 @@ UNITS = {"lp_unter_2500": "EUR/kW/year", "lp_ab_2500": "EUR/kW/year", "lp_monat"
          "slp_grundpreis": "EUR/year", "modul1_reduzierung": "EUR/year"}
 
 
-MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|(?<!ohne )(?:gemeinderabatt|kommunalrabatt|kommunaler?\s+rabatt)|abnahmestellen der gemeinde|\(kommunal\)|\bkommunal(?:tarif|kunden)", re.I)
+MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|(?<!ohne )(?:gemeinderabatt|kommunalrabatt|kommunaler?\s+rabatt)|abnahmestellen der gemeinde|\(kommunal\)|\bkommunal(?:tarif|kunden)|\bkommunaler verbrauch|stadtverwaltung", re.I)
 
 
 # Eigene Preissysteme und Zuschläge neben der Haupttabelle, ohne Spannungsebene oder Benutzungsdauer.
-ASIDE = re.compile(r"tagespreis|\b30\s*T\b|zuschlag|aufschlag|individuelle\w*\s+(?:netz)?entgelt", re.I)
+ASIDE = re.compile(r"tagespreis|\b30\s*T\b|zuschlag|aufschlag|individuelle\w*\s+(?:netz)?entgelt|singul[äa]r|\bsing\. kunde|§\s*19\s*abs\S*\s*3", re.I)
 # "Sonstiger Verbrauch / Modul 1 und/oder 3" (München, Berlin): ein gedruckter Preis gilt für beides.
 SHARED = re.compile(r"sonstige[rn]?\s+verbrauch", re.I)
 
 
+def municipal(p):
+    # Lange Bedingungen erklären nur, dass es den Rabatt gibt; der Preis daneben ist trotzdem der normale.
+    return bool(MUNICIPAL.search(p.label) or (len(p.conditions) < 40 and MUNICIPAL.search(p.conditions)))
+
+
 def locate(p):
     """Zu welcher Zelle der Kerntabelle gehört dieser Preis? -> (Spannung, Feld) oder None."""
-    if p.scenario != "applicable" or p.net_gross == "gross" or MUNICIPAL.search(f"{p.label} {p.conditions}"):
+    if p.scenario != "applicable" or p.net_gross == "gross" or municipal(p) \
+            or (p.category in ("rlm_annual", "rlm_monthly") and ASIDE.search(p.label)):
         return None
     kind = {"capacity_price": "lp", "energy_price": "ap"}.get(p.element)
     field, voltage = None, p.voltage
@@ -31,7 +37,7 @@ def locate(p):
         field = f"{kind}_{'unter' if p.band == 'below_2500' else 'ab'}_2500"
     elif p.category == "rlm_monthly" and kind:
         field = f"{kind}_monat"
-    elif p.category == "slp" and p.customer == "general" and not re.search(r"erhöhung|mehrpreis", p.label, re.I):
+    elif p.category == "slp" and p.customer == "general" and p.voltage not in ("EHS", "EHS_HS", "HS", "HS_MS", "MS") and not re.search(r"erhöhung|mehrpreis", p.label, re.I):
         field = {"base_price": "slp_grundpreis", "energy_price": "slp_arbeitspreis"}.get(p.element)
         voltage = "NS"
     elif p.category == "section14a":
@@ -80,7 +86,7 @@ def build_core(prices):
         if p.category in ("rlm_annual", "rlm_monthly") and p.element in ("capacity_price", "energy_price") \
                 and p.net_gross == "net" and p.scenario == "applicable" and not p.converted \
                 and p.unit_std != "EUR/kW/day" and not locate(p) \
-                and not ASIDE.search(f"{p.label} {p.conditions}") and not MUNICIPAL.search(f"{p.label} {p.conditions}"):
+                and not ASIDE.search(f"{p.label} {p.conditions}") and not municipal(p):
             issues.append(Issue(severity="error", code="unplaced", page=p.page, message=
                 f"{p.value} {p.unit} ({p.label[:60]}) keiner Spannungsebene oder Benutzungsdauer zuzuordnen"))
     for (area, voltage, field), found in cells.items():
@@ -90,8 +96,15 @@ def build_core(prices):
             low, high = sorted(values)
             if low > 0 and abs(365 * low - high) <= 365 * 0.00051:
                 values = {high: values[high]}
+            elif high - low < 0.0051 and round(high, 2) == round(low, 2):  # gerundet und mit mehr Stellen für den Datenaustausch
+                values = {round(high, 2): values[high]}
         if field == "modul1_reduzierung" and len(values) > 1:
             values = settle_module1(values, cells.get((area, "NS", "slp_arbeitspreis"), []))
+        if field == "modul2_arbeitspreis":  # der volle Arbeitspreis ist nie der auf 40 % gesenkte
+            full = {round(e.amount_std, 4) for e in cells.get((area, "NS", "slp_arbeitspreis"), [])}
+            values = {v: p for v, p in values.items() if v not in full}
+            if not values:
+                continue
         if field == "modul2_arbeitspreis" and len(values) > 1:  # daneben steht oft der volle Arbeitspreis als Bezug
             energy = cells.get((area, "NS", "slp_arbeitspreis"), [])
             values = {v: p for v, p in values.items() if any(abs(v - 0.4 * e.amount_std) < 0.011 for e in energy)} or values

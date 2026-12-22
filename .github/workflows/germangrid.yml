@@ -22,6 +22,9 @@ on:
         type: choice
         options: [gemini, openai]
         default: gemini
+      show:
+        description: Nur Originaltexte dieser Betriebsnummern ins Log schreiben (Stichprobe)
+        default: ''
       force:
         description: Schon ausgewertete Dokumente neu auswerten (nur mit Betriebsnummer)
         type: boolean
@@ -69,10 +72,19 @@ jobs:
             cache/answers
           key: documents-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: documents-
+      - name: Originaltexte zeigen
+        if: inputs.show != ''
+        env:
+          SHOW: ${{ inputs.show }}
+        run: |
+          for id in $SHOW; do python -m germangrid show --year "$YEAR" --operator "$id"; done
+          exit 0
       - name: Betreiberregister
+        if: inputs.show == '' || inputs.show == null
         continue-on-error: true
         run: python -m germangrid register
       - name: Preisblätter beschaffen
+        if: inputs.show == '' || inputs.show == null
         continue-on-error: true
         run: |
           for id in ${OPERATOR:-all}; do
@@ -80,10 +92,11 @@ jobs:
             python -m germangrid acquire --year "$YEAR" ${id:+--operator "$id"}
           done
       - name: Fehlende Quellen suchen
-        if: env.DISCOVER != '0'
+        if: env.DISCOVER != '0' && (inputs.show == '' || inputs.show == null)
         continue-on-error: true
         run: python -m germangrid discover --year "$YEAR" --limit "$DISCOVER"
       - name: Auswerten
+        if: inputs.show == '' || inputs.show == null
         id: extract
         continue-on-error: true
         run: |

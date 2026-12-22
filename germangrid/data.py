@@ -163,6 +163,8 @@ class Data:
             table = self.acquisition()
             k = (row["operator_id"], int(row["year"]), row["url"])
             table[k] = table.get(k, {}) | {"checked_at": now()} | row
+            if row["url"] and row.get("state") in ("ok", "unchanged"):
+                table.pop((*k[:2], ""), None)  # früherer Fehlschlag ist erledigt
             write_csv(self.root / "acquisition.csv", ACQUISITION,
                       sorted(table.values(), key=lambda r: (r["operator_id"], str(r["year"]), r["url"])))
 

@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -68,8 +68,8 @@
    "ap_ab_2500": 0.89,
    "lp_monat": null,
    "ap_monat": null,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_grundpreis": 103.0,
+   "slp_arbeitspreis": 5.93,
    "modul1_reduzierung": 111.7,
    "modul2_arbeitspreis": 2.37,
    "modul3_standard": 5.93,
@@ -82,18 +82,6 @@
   }
  ],
  "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_grundpreis: widersprüchliche Werte 92.7, 103.0",
-   "page": 3
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 5.34, 5.93",
-   "page": 3
-  },
   {
    "severity": "hint",
    "code": "ungrounded",
@@ -111,12 +99,6 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 5,525 (Zuschusshöhe in Milliarden Euro, kein Netzentgeltpreis.)",
    "page": 4
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 3
   }
  ],
  "prices": [

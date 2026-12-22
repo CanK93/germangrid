@@ -744,7 +744,7 @@
    "band": "none",
    "module": "module1",
    "net_gross": "net",
-   "tariff_level": "standard",
+   "tariff_level": "none",
    "customer": "none",
    "scenario": "applicable",
    "area": "",

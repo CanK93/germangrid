@@ -200,7 +200,7 @@ def score(url, text, year, page=""):
     s = re.sub(r"[\W_]+", " ", unquote(f"{urlsplit(url).path} {text}")).casefold()
     name = re.sub(r"[\W_]+", " ", unquote(f"{url.rsplit('/', 1)[-1]} {text}")).casefold()
     if str(year) not in s or re.search(r"fikti|ohne (bundes)?zuschuss|hochlast|hlf|hlzf|xlsx?\b|konzession|"
-                                       r"messstellen|schattenpreis|abnahmef|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
+                                       r"messstellen|schattenpreis|abnahmef|stra(ß|ss)enbeleucht|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
         return 0
     if re.search(r"\bgas|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
         return 0

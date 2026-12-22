@@ -17,16 +17,16 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
    "voltage": "MS",
    "lp_unter_2500": 30.26,
    "ap_unter_2500": 7.71,
-   "lp_ab_2500": null,
-   "ap_ab_2500": null,
-   "lp_monat": null,
+   "lp_ab_2500": 191.07,
+   "ap_ab_2500": 1.27,
+   "lp_monat": 31.85,
    "ap_monat": 1.27,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -47,7 +47,7 @@
    "ap_unter_2500": 9.68,
    "lp_ab_2500": 251.78,
    "ap_ab_2500": 0.58,
-   "lp_monat": null,
+   "lp_monat": 41.96,
    "ap_monat": 0.58,
    "slp_grundpreis": null,
    "slp_arbeitspreis": null,
@@ -68,7 +68,7 @@
    "ap_unter_2500": 9.94,
    "lp_ab_2500": 149.37,
    "ap_ab_2500": 4.9,
-   "lp_monat": null,
+   "lp_monat": 24.9,
    "ap_monat": 4.9,
    "slp_grundpreis": 119.41,
    "slp_arbeitspreis": 8.28,
@@ -84,44 +84,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "31,85 €/kWh u. Monat (Mittelspannung (MS) – Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "41,96 €/kWh u. Monat (Umspannung Mittel- / Niederspannung (USp. MS/NS) – Leistungs) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "unplaced",
-   "message": "24,90 €/kWh u. Monat (Niederspannung (NS) – Leistungspreis) keiner Spannungsebene oder Benutzungsdauer zuzuordnen",
-   "page": 2
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS lp_ab_2500: widersprüchliche Werte 0.0, 191.07",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "MS ap_ab_2500: widersprüchliche Werte 0.0, 1.27",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "rlm_incomplete",
-   "message": "MS: Leistungs- oder Arbeitspreis fehlt",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,
@@ -546,7 +509,7 @@
   {
    "page": 2,
    "value": "31,85",
-   "unit": "€/kWh u. Monat",
+   "unit": "€/kW u. Monat",
    "label": "Mittelspannung (MS) – Leistungspreis",
    "category": "rlm_monthly",
    "voltage": "MS",
@@ -560,8 +523,8 @@
    "area": "",
    "conditions": "",
    "amount": 31.85,
-   "amount_std": 3185.0,
-   "unit_std": "ct/kWh",
+   "amount_std": 31.85,
+   "unit_std": "EUR/kW/month",
    "converted": false
   },
   {
@@ -588,7 +551,7 @@
   {
    "page": 2,
    "value": "41,96",
-   "unit": "€/kWh u. Monat",
+   "unit": "€/kW u. Monat",
    "label": "Umspannung Mittel- / Niederspannung (USp. MS/NS) – Leistungspreis",
    "category": "rlm_monthly",
    "voltage": "MS_NS",
@@ -602,8 +565,8 @@
    "area": "",
    "conditions": "",
    "amount": 41.96,
-   "amount_std": 4196.0,
-   "unit_std": "ct/kWh",
+   "amount_std": 41.96,
+   "unit_std": "EUR/kW/month",
    "converted": false
   },
   {
@@ -630,7 +593,7 @@
   {
    "page": 2,
    "value": "24,90",
-   "unit": "€/kWh u. Monat",
+   "unit": "€/kW u. Monat",
    "label": "Niederspannung (NS) – Leistungspreis",
    "category": "rlm_monthly",
    "voltage": "NS",
@@ -644,8 +607,8 @@
    "area": "",
    "conditions": "",
    "amount": 24.9,
-   "amount_std": 2490.0,
-   "unit_std": "ct/kWh",
+   "amount_std": 24.9,
+   "unit_std": "EUR/kW/month",
    "converted": false
   },
   {

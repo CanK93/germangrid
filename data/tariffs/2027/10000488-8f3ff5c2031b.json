@@ -17,16 +17,71 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
- "core": [],
- "issues": [
+ "status": "auto_checked",
+ "core": [
   {
-   "severity": "error",
-   "code": "no_rlm",
-   "message": "Keine Jahresleistungspreise erkannt",
-   "page": null
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 23.78,
+   "ap_unter_2500": 6.03,
+   "lp_ab_2500": 149.29,
+   "ap_ab_2500": 1.01,
+   "lp_monat": 24.88,
+   "ap_monat": 1.01,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 34.08,
+   "ap_unter_2500": 7.53,
+   "lp_ab_2500": 174.92,
+   "ap_ab_2500": 1.89,
+   "lp_monat": 29.15,
+   "ap_monat": 1.89,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 50.2,
+   "ap_unter_2500": 9.77,
+   "lp_ab_2500": 211.71,
+   "ap_ab_2500": 3.31,
+   "lp_monat": 35.29,
+   "ap_monat": 3.31,
+   "slp_grundpreis": 101.0,
+   "slp_arbeitspreis": 8.89,
+   "modul1_reduzierung": 133.91,
+   "modul2_arbeitspreis": 3.56,
+   "modul3_standard": 8.89,
+   "modul3_hoch": 17.78,
+   "modul3_niedrig": 2.0,
+   "pages": [
+    1,
+    2
+   ]
   }
  ],
+ "issues": [],
  "prices": [
   {
    "page": 1,
