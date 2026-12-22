@@ -14,10 +14,13 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
 import httpx
+from aia_chaser import AiaChaser
+from aia_chaser.exceptions import AiaChaserError
 
 from .data import now
 from .providers import ProviderError, QuotaExhausted
 from .validation import same_operator
+from .webpage import decode, excel_to_pdf, to_pdf
 
 AGENT = "GermanGrid/2.0 (+https://github.com/CanK93/germangrid)"
 LIMIT = 40 * 1024 * 1024
@@ -35,11 +38,16 @@ class Response:
     url: str = ""
 
 
-def client():
-    return httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": AGENT, "Accept-Language": "de"})
+def client(verify=True):
+    return httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": AGENT, "Accept-Language": "de"}, verify=verify)
 
 
-def fetch(http, url, etag="", last_modified="", attempts=3):
+def complete_chain(url):
+    """Manche Server liefern ihr Zwischenzertifikat nicht mit. Wie ein Browser nachladen und dann voll prüfen."""
+    return client(AiaChaser().make_ssl_context_for_url(url))
+
+
+def fetch(http, url, etag="", last_modified="", attempts=3, chain=True):
     if urlsplit(url).scheme != "https":
         return Response("unavailable", detail="nur HTTPS")
     headers = {k: v for k, v in {"If-None-Match": etag, "If-Modified-Since": last_modified}.items() if v}
@@ -71,6 +79,12 @@ def fetch(http, url, etag="", last_modified="", attempts=3):
                                 last_modified=r.headers.get("last-modified", ""), url=str(r.url))
         except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             detail = type(exc).__name__
+            if "unable to get local issuer" in str(exc) and chain:
+                try:
+                    with complete_chain(url) as chained:
+                        return fetch(chained, url, etag, last_modified, attempts, chain=False)
+                except (AiaChaserError, OSError, ValueError):
+                    return Response("unavailable", detail="Zertifikat des Servers nicht prüfbar")
     return Response("unavailable", status, detail=f"{detail} nach {attempts} Versuchen")
 
 
@@ -82,7 +96,12 @@ def acquire_one(data, http, source, known):
     row = base | {"state": r.state, "http_status": r.status, "detail": r.detail}
     if r.state == "ok":
         try:
-            sha, pages = data.store_document(r.body)
+            body = r.body
+            if source.get("origin") == "webpage":
+                body = to_pdf(decode(body), base["year"])
+            elif source.get("origin") == "manual" and ".xlsx" in source["url"].casefold() and body.startswith(b"PK"):
+                body = excel_to_pdf(body)
+            sha, pages = data.store_document(body)
         except ValueError as exc:
             return row | {"state": "not_pdf", "detail": str(exc)}
         fetched = known.get("fetched_at") if known.get("sha256") == sha else None
@@ -94,11 +113,12 @@ def acquire_one(data, http, source, known):
 def acquire(data, year, operator=None, http=None, report=print, missing=False):
     """Alle Quellen eines Jahres abrufen; tote Links über die offizielle Seite des Betreibers ersetzen.
 
-    missing: nur Betreiber, für die noch keine Preise vorliegen.
+    missing: nur Betreiber, für die noch keine Preise vorliegen, und neu eingetragene Quellen.
     """
     http = http or client()
+    by_hand = {(s["operator_id"], s["url"]) for s in data.sources(year) if s["origin"] == "manual"}  # von Hand geprüft
     for (oid, y, url), row in data.acquisition().items():
-        if y == year and operator in (None, oid) and row.get("sha256") and data.document(row["sha256"]).exists() \
+        if y == year and operator in (None, oid) and (oid, url) not in by_hand and row.get("sha256") and data.document(row["sha256"]).exists() \
                 and fictive(read_text(data, row["sha256"]), url):
             page = next((s["official_page"] for s in data.sources(year, oid) if s["url"] == url), "")
             data.drop_source(oid, year, url)
@@ -113,7 +133,7 @@ def acquire(data, year, operator=None, http=None, report=print, missing=False):
     by_host = defaultdict(list)
     wanted = {r["operator_id"] for r in data.missing(year)} if missing else None
     for s in data.sources(year, operator):
-        if wanted is not None and s["operator_id"] not in wanted:
+        if wanted is not None and s["operator_id"] not in wanted and (s["url"] == s["official_page"] or (s["operator_id"], year, s["url"]) in known):
             continue
         by_host[urlsplit(s["url"]).netloc].append(s)
 
@@ -155,7 +175,7 @@ def acquire(data, year, operator=None, http=None, report=print, missing=False):
         for i, source in enumerate(sources):
             if i:
                 time.sleep(1)
-            if source["url"] == source["official_page"]:  # Netzseite statt PDF eingetragen
+            if source["url"] == source["official_page"] and source["origin"] != "webpage":  # Netzseite statt PDF eingetragen
                 if len(data.sources(year, source["operator_id"])) == 1:  # gefundene PDFs führen die Seite selbst mit
                     from_page(source)
                 continue
@@ -163,7 +183,7 @@ def acquire(data, year, operator=None, http=None, report=print, missing=False):
             row = acquire_one(data, http, source, known.get(k, {}))
             data.record(**row)
             report(f"{row['state']:<12}{source['operator_id']}  {source['url'][:110]} {row['detail']}")
-            if source["official_page"] and (row["state"] in ("gone", "not_pdf") or source["url"] in preliminary):
+            if source["official_page"] and source["origin"] != "webpage" and (row["state"] in ("gone", "not_pdf") or source["url"] in preliminary):
                 from_page(source)
 
     with ThreadPoolExecutor(8) as pool:
@@ -218,12 +238,12 @@ def score(url, text, year, page=""):
     s = re.sub(r"[\W_]+", " ", unquote(f"{parts.path} {parts.query} {text}")).casefold()
     name = re.sub(r"[\W_]+", " ", unquote(f"{url.rsplit('/', 1)[-1]} {text}")).casefold()
     if str(year) not in s or re.search(r"fikti|ohne (bundes)?zuschuss|hochlast|hlf|hlzf|konzession|"
-                                       r"messstellen|schattenpreis|abnahmef|stra(ß|ss)enbeleucht|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
+                                       r"messstellen|schattenpreis|zuschuss zu den|transparenzpreis|abnahmef|stra(ß|ss)enbeleucht|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
         return 0
     if re.search(r"\.(xlsx?|zip)$", parts.path.casefold()):
         return 0
     s = re.sub(r"\bpb\b", "preisblatt", s)
-    if re.search(r"\bgas|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
+    if re.search(r"\bgas|gas\b|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
         return 0
     points = 4 * bool(re.search(r"netz ?(zugangs)?entgelt|netznutzung|\bv?nne\b|\bnenu\b", s)) + 3 * ("preisbl" in s) + 2 * ("strom" in s)
     if "preisbl" in s and re.search(r"strom.{0,2}netz|netz(betreiber)?.{0,2}strom|netz.?(entgel[dt]|nutzung|zugang)", unquote(page).casefold()):

@@ -1,6 +1,7 @@
 """Kerntarife: aus allen Preiszeilen eine einheitliche Tabelle je Betreiber und Spannungsebene."""
 import re
 from collections import defaultdict
+from itertools import combinations
 
 from .models import Issue
 
@@ -51,7 +52,9 @@ def locate(p):
             field = "modul2_arbeitspreis"
         elif p.module == "module3" and kind == "ap" and p.tariff_level != "none":
             field = "modul3_" + {"standard": "standard", "high": "hoch", "low": "niedrig"}[p.tariff_level]
-    if not field or voltage not in VOLTAGES or p.unit_std != UNITS.get(field, "ct/kWh"):
+    # "€/Stk.", nur "€" oder "€/a bzw. €/kW": die Pauschale gilt immer je Jahr
+    yearly = field == "modul1_reduzierung" and "ct" not in p.unit_std.casefold()
+    if not field or voltage not in VOLTAGES or not yearly and p.unit_std != UNITS.get(field, "ct/kWh"):
         return None
     return voltage, field
 
@@ -69,7 +72,13 @@ def module1_fits(reduction, energy_price):
 def settle_module1(values, energy):
     """Neben der Reduzierung stehen oft ihre Bestandteile und die Untergrenze 0,00. Die Formel zeigt, welche Zahl es ist."""
     fits = {v: p for v, p in values.items() if any(module1_fits(v, e.amount_std) for e in energy)}
-    return fits if len(fits) == 1 else {v: p for v, p in values.items() if v} or values
+    if len(fits) == 1:
+        return fits
+    top = max(values)  # Blatt ohne Arbeitspreis: die Reduzierung ist die Summe ihrer Bestandteile
+    parts = [v for v in values if 0 < v < top]
+    if any(abs(sum(c) - top) < 0.021 for n in (2, 3) for c in combinations(parts, n)):
+        return {top: values[top]}
+    return {v: p for v, p in values.items() if v} or values
 
 
 def build_core(prices):
@@ -101,6 +110,10 @@ def build_core(prices):
                 values = {high: values[high]}
             elif high - low < 0.0051 and round(high, 2) == round(low, 2):  # gerundet und mit mehr Stellen für den Datenaustausch
                 values = {round(high, 2): values[high]}
+        if field == "modul1_reduzierung":  # einzelne Bestandteile wie 67,23 (Preisobergrenze Steuerbox) sind nicht die Reduzierung
+            values = {v: p for v, p in values.items() if p.unit_std == "EUR/year" or v >= 70 or len(values) > 1}
+            if not values:
+                continue
         if field == "modul1_reduzierung" and len(values) > 1:
             values = settle_module1(values, cells.get((area, "NS", "slp_arbeitspreis"), []))
         if field == "modul2_arbeitspreis":  # der volle Arbeitspreis ist nie der auf 40 % gesenkte
@@ -119,4 +132,8 @@ def build_core(prices):
             for page in sorted({p.page for p in values.values()}):
                 issues.append(Issue(severity="error", code="ambiguous", page=page, message=
                     f"{voltage} {field}: widersprüchliche Werte {', '.join(map(str, sorted(values)))}"))
+    for row in rows.values():
+        # Monatsleistungspreis als Jahreswert gedruckt ("€/kW*a", taggenau berechnet): das Doppelte des Jahrespreises, also 1/12.
+        if row["lp_monat"] and row["lp_ab_2500"] and abs(row["lp_monat"] / row["lp_ab_2500"] - 2) < 0.005:
+            row["lp_monat"] = round(row["lp_monat"] / 12, 2)
     return sorted(rows.values(), key=lambda r: (r["area"], VOLTAGES.index(r["voltage"]))), issues

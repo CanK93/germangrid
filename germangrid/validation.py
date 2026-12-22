@@ -33,6 +33,9 @@ def same_operator(name, found, text, url=""):
         wanted = wanted[:-2]
     ascii_name = wanted.translate({ord("ä"): "ae", ord("ö"): "oe", ord("ü"): "ue"})
     host = urlsplit(url).netloc.casefold()
+    # "EVB Netze GmbH Eisenach": Das Blatt nennt den Ort nicht, aber Kürzel im Blatt und in der Adresse stimmen überein.
+    if any(a.casefold() in words(found) and a.casefold() in words(host) for a in re.findall(r"\b[A-ZÄÖÜ]{3,5}\b", name)):
+        return True
     return wanted in "".join(words(found)) or wanted in "".join(words(text)) or (len(wanted) > 4 and ascii_name in host)
 
 

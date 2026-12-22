@@ -3,6 +3,7 @@
 data/operators.csv      Betreiberregister (BNetzA)
 data/sources.csv        bekannte Preisblatt-Quellen
 data/acquisition.csv    letzter Beschaffungsstand je Quelle
+data/reviewed.csv       von Hand mit dem Original verglichene Blätter, bei Bedarf mit berichtigtem Wert je Zelle
 data/tariffs/JAHR/ID-SHA.json   geprüfte Extraktion eines Dokuments mit allen Preisen
 data/netzentgelte-JAHR.csv      Kerntarife, eine Zeile je Betreiber, Gebiet und Spannungsebene
 cache/documents/SHA.pdf         Original-PDFs, nicht im Repository
@@ -30,6 +31,8 @@ OPERATORS = ["operator_id", "name", "network_no", "registry_year"]
 SOURCES = ["operator_id", "year", "url", "official_page", "origin"]
 ACQUISITION = ["operator_id", "year", "url", "state", "http_status", "sha256", "pages", "etag",
                "last_modified", "fetched_at", "checked_at", "detail"]
+REVIEWED = ["operator_id", "sha256", "cell", "value", "note"]
+CONFIRMED = " (mit dem Original verglichen)"
 GROUPS = (("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500"), ("lp_monat", "ap_monat"), ("slp_grundpreis", "slp_arbeitspreis"),
           ("modul1_reduzierung",), ("modul2_arbeitspreis",), ("modul3_standard", "modul3_hoch", "modul3_niedrig"))
 CORE = ["operator_id", "operator", "year", "area", "voltage", *FIELDS, "modul3_zeit_hoch", "modul3_zeit_niedrig", "publication_status", "valid_from",
@@ -106,7 +109,10 @@ def merge(records, access=()):
                                     and i.code in ("module1", "module2", "module3_high", "module3_low", "monthly_capacity")}
         if not filled or consistency(core) - consistency(main["core"]):
             continue  # passt rechnerisch nicht zusammen, z. B. ein anderes Netzgebiet
-        issues = [i for r in (main, other) for i in r["issues"] if i["code"] in FROM_DOCUMENT | {"rival_sheets"}] + [i.model_dump() for i in check_core(core)]
+        confirmed = {i["message"].removesuffix(CONFIRMED) for r in (main, other) for i in r["issues"] if i["message"].endswith(CONFIRMED)}
+        issues = [i for r in (main, other) for i in r["issues"] if i["code"] in FROM_DOCUMENT | {"rival_sheets"}
+                  and not (r is other and i["code"] == "wrong_kind")] \
+            + [i.model_dump() | ({"severity": "hint", "message": i.message + CONFIRMED} if i.message in confirmed else {}) for i in check_core(core)]
         order = {v: n for n, v in enumerate(VOLTAGES)}
         main |= {"core": sorted(core, key=lambda r: (r["area"], order[r["voltage"]])), "issues": issues,
                  "windows": main.get("windows") or other.get("windows", []),
@@ -198,7 +204,43 @@ class Data:
     def tariff_path(self, operator_id, year, sha):
         return self.root / "tariffs" / str(year) / f"{operator_id}-{sha[:12]}.json"
 
+    def review(self, record):
+        """Ergebnis des Vergleichs mit dem Original anwenden: Werte berichtigen, übrige Rechenproben nur noch als Hinweis.
+
+        cell "NS.slp_grundpreis" setzt einen Wert (leer = steht nicht im Blatt), "windows.high" ein Zeitfenster
+        wie "1,2,3,4 17:00-22:00", eine leere Zelle bestätigt das Blatt, wie es ist.
+        "operator" bestätigt zusätzlich, dass das Blatt trotz anderem Namen für den Betreiber gilt (note nennt den Grund).
+        """
+        rows = [r for r in read_csv(self.root / "reviewed.csv") if r["operator_id"] == record["operator_id"]
+                and record["document"]["sha256"].startswith(r["sha256"])]
+        if not rows:
+            return record
+        core, windows = [dict(r) for r in record["core"]], list(record.get("windows", []))
+        page = next((r["pages"][0] for r in core if r["pages"]), 1)
+        for r in rows:
+            where, _, field = r["cell"].partition(".")
+            if where == "windows":
+                quarters, times = r["value"].split()
+                start, end = times.split("-")
+                w = {"page": page, "level": field, "quarters": [int(q) for q in quarters.split(",")], "start": start, "end": end}
+                windows += [w] if w not in windows else []
+            elif where and where != "operator":
+                row = next((c for c in core if c["voltage"] == where), None)
+                if row is None:
+                    row = {"area": "", "voltage": where, **dict.fromkeys(FIELDS), "pages": [page]}
+                    core.append(row)
+                row[field] = float(r["value"]) if r["value"] else None
+        blocking = {"wrong_operator", "wrong_year", "wrong_kind"} - {"wrong_operator" for r in rows if r["cell"] == "operator"}
+        core = [c for c in core if any(c[f] is not None for f in FIELDS)]
+        core.sort(key=lambda c: (c["area"], VOLTAGES.index(c["voltage"])))
+        issues = [i for i in record["issues"] if i["code"] in FROM_DOCUMENT] + [i.model_dump() for i in check_core(core)]
+        issues = [i | {"severity": "hint", "message": i["message"].removesuffix(CONFIRMED) + CONFIRMED}
+                  if i["severity"] == "error" and i["code"] not in blocking else i for i in issues]
+        return record | {"core": core, "windows": windows, "issues": issues,
+                         "status": "review_required" if any(i["severity"] == "error" for i in issues) else "auto_checked"}
+
     def save_tariff(self, record):
+        record = self.review(record)
         path = self.tariff_path(record["operator_id"], record["year"], record["document"]["sha256"])
         write_atomic(path, lambda f: f.write(json.dumps(record, ensure_ascii=False, indent=1) + "\n"))
         return path
@@ -219,13 +261,17 @@ class Data:
                 newest[k] = r
         access, found = self.acquisition(), {}
         for k, r in newest.items():
-            if not r["core"] or any(i["code"] in ("wrong_operator", "wrong_year", "wrong_kind") for i in r["issues"]):
+            wrong = {i["code"] for i in r["issues"] if i["severity"] == "error"} & {"wrong_operator", "wrong_year", "wrong_kind"}
+            # Ein eigenes Blatt nur für § 14a ist kein allgemeines Preisblatt, darf ein solches aber ergänzen.
+            extra = wrong == {"wrong_kind"} and any(row["modul1_reduzierung"] or row["modul2_arbeitspreis"] for row in r["core"])
+            if not r["core"] or wrong and not extra:
                 continue
-            rank = (any(row["lp_ab_2500"] is not None for row in r["core"]),
+            rank = (not extra, any(row["lp_ab_2500"] is not None for row in r["core"]),
                     r["info"]["publication_status"] != "preliminary", access.get(k, {}).get("state") != "gone",
                     r["document"]["fetched_at"][:10], r["status"] == "auto_checked", r["document"]["url"])
             found.setdefault(k[:2], []).append((rank, r))
-        return [merge([r for _, r in sorted(rows, key=lambda x: x[0], reverse=True)], access) for rows in found.values()]
+        return [merge([r for _, r in sorted(rows, key=lambda x: x[0], reverse=True)], access)
+                for rows in found.values() if any(rank[0] for rank, _ in rows)]
 
     def core_rows(self, year=None):
         for r in self.current(year):

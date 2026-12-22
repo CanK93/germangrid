@@ -1,9 +1,12 @@
-"""Betreiber, die Netzentgelte nur als Webseite veröffentlichen: Text und Tabellen als PDF ablegen.
+"""Betreiber, die Netzentgelte nur als Webseite oder Excel-Datei veröffentlichen: Text und Tabellen als PDF ablegen.
 
 Gleicher Inhalt ergibt dasselbe PDF, damit unveränderte Seiten nicht täglich neu ausgewertet werden.
 """
+import io
+import re
 from html.parser import HTMLParser
 
+import openpyxl
 import pymupdf
 
 SKIP = {"script", "style", "nav", "header", "footer", "noscript", "template", "svg", "select", "button"}
@@ -55,9 +58,54 @@ def lines_of(html):
     return parser.lines
 
 
-def to_pdf(html):
+def of_year(lines, year):
+    """Stehen Preisblätter mehrerer Jahre untereinander, nur das gesuchte behalten."""
+    heads = [(i, m[1]) for i, line in enumerate(lines) if len(line) < 120 and re.search(r"preisblatt|entgelt", line, re.I)
+             and (m := re.search(r"g(?:ü|ue)ltig ab (?:dem )?0?1\. ?(?:0?1\.|januar) ?(20\d\d)", line, re.I))]
+    for n, (start, y) in enumerate(heads):
+        if y == str(year):
+            return lines[start:next((i for i, other in heads[n:] if other != y), None)]
+    return lines
+
+
+def decode(body):
+    try:
+        return body.decode("utf-8")
+    except UnicodeDecodeError:
+        return body.decode("cp1252", "replace")
+
+
+def lines_of_excel(body):
+    """Zahlen so, wie Excel sie anzeigt: deutsches Komma, zwei bis vier Nachkommastellen."""
+    def text(cell):
+        if isinstance(cell.value, float) or (isinstance(cell.value, int) and "0.0" in cell.number_format):
+            shown = f"{cell.value:.4f}"
+            return (shown[:-2] if shown.endswith("00") else shown).replace(".", ",")
+        return "" if cell.value is None else " ".join(str(cell.value).split())
+
+    book = openpyxl.load_workbook(io.BytesIO(body), data_only=True)
+    out = []
+    for sheet in book.worksheets:
+        if sheet.sheet_state == "visible":
+            out.append(sheet.title)
+            for row in sheet.iter_rows():
+                cells = [t for c in row if (t := text(c))]
+                if cells:
+                    out.append(" | ".join(cells))
+    return out
+
+
+def to_pdf(html, year):
+    return write(of_year(lines_of(html), year))
+
+
+def excel_to_pdf(body):
+    return write(lines_of_excel(body))
+
+
+def write(lines):
     font, out, y, writer = pymupdf.Font("helv"), pymupdf.open(), HEIGHT, None
-    for line in lines_of(html):
+    for line in lines:
         rows, row = [], ""
         for word in line.split(" "):
             if row and font.text_length(f"{row} {word}", SIZE) > WIDTH - 2 * MARGIN:
@@ -74,7 +122,7 @@ def to_pdf(html):
                 writer, y = pymupdf.TextWriter(page.rect), MARGIN + SIZE
             writer.append((MARGIN, y), text, font=font, fontsize=SIZE)
     if not writer:
-        raise ValueError("Webseite ohne Text")
+        raise ValueError("ohne Text")
     writer.write_text(out[-1])
     out.set_metadata({})
     return out.tobytes(garbage=3, deflate=True, no_new_id=True)
