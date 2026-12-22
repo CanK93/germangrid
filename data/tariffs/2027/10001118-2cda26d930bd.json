@@ -1,0 +1,296 @@
+{
+ "operator_id": "10001118",
+ "operator": "Gemeindewerke Neuendettelsau",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T13:35:02+00:00",
+ "document": {
+  "url": "https://www.gw-neuendettelsau.de/download.php?file=GWNStromPreisblattvorlNNE01012027.pdf",
+  "sha256": "2cda26d930bd9939d28c23f1b6af98edfae02899e66327053a9c1b1a8c04054b",
+  "pages": "3",
+  "fetched_at": "2026-12-22T13:04:51+00:00"
+ },
+ "info": {
+  "operator_name": "Gemeindewerke Neuendettelsau",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": 2.62,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": 2.62,
+   "pages": [
+    3
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,56' (Modul 3 – Standardtarifstufe – Quartal 1) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,22' (Modul 3 – Hochlasttarifstufe – Quartal 1) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,56' (Modul 3 – Standardtarifstufe – Quartal 2) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,22' (Modul 3 – Hochlasttarifstufe – Quartal 2) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,56' (Modul 3 – Standardtarifstufe – Quartal 3) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,22' (Modul 3 – Hochlasttarifstufe – Quartal 3) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,56' (Modul 3 – Standardtarifstufe – Quartal 4) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,22' (Modul 3 – Hochlasttarifstufe – Quartal 4) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "windows_not_printed",
+   "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
+   "page": null
+  }
+ ],
+ "prices": [
+  {
+   "page": 3,
+   "value": "67,23",
+   "unit": "€",
+   "label": "Modul 1 – Einrichtung der Steuerbarkeit",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "other",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 67.23,
+   "amount_std": 67.23,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "49,20",
+   "unit": "€",
+   "label": "Modul 1 – Stabilitätsprämie",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "other",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 49.2,
+   "amount_std": 49.2,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "116,43",
+   "unit": "€",
+   "label": "Modul 1 – Pauschale Reduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 116.43,
+   "amount_std": 116.43,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,62",
+   "unit": "ct/kWh",
+   "label": "Modul 2 – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.62,
+   "amount_std": 2.62,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,62",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Niedriglasttarifstufe – Quartal 1",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "01.01.–31.03.; 11:00–15:00",
+   "amount": 2.62,
+   "amount_std": 2.62,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,62",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Niedriglasttarifstufe – Quartal 2",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "01.04.–30.06.; 11:00–15:00",
+   "amount": 2.62,
+   "amount_std": 2.62,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,62",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Niedriglasttarifstufe – Quartal 3",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "01.07.–30.09.; 11:00–15:00",
+   "amount": 2.62,
+   "amount_std": 2.62,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,62",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Niedriglasttarifstufe – Quartal 4",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "01.10.–31.12.; 11:00–15:00",
+   "amount": 2.62,
+   "amount_std": 2.62,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 4,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 1,
+   "input": 9233,
+   "output": 2490,
+   "thinking": 744
+  }
+ }
+}
