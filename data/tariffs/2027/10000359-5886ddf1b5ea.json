@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -68,8 +68,8 @@
    "ap_ab_2500": 3.44,
    "lp_monat": null,
    "ap_monat": null,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_grundpreis": 96.48,
+   "slp_arbeitspreis": 6.58,
    "modul1_reduzierung": 133.38,
    "modul2_arbeitspreis": 2.63,
    "modul3_standard": 6.58,
@@ -81,26 +81,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_grundpreis: widersprüchliche Werte 48.24, 96.48",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "ambiguous",
-   "message": "NS slp_arbeitspreis: widersprüchliche Werte 3.29, 6.58",
-   "page": 1
-  },
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 1
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,
@@ -513,7 +494,7 @@
    "module": "none",
    "net_gross": "net",
    "tariff_level": "none",
-   "customer": "general",
+   "customer": "other",
    "scenario": "applicable",
    "area": "",
    "conditions": "Unterbrechbare Versorgungseinrichtungen",
@@ -534,7 +515,7 @@
    "module": "none",
    "net_gross": "net",
    "tariff_level": "none",
-   "customer": "general",
+   "customer": "other",
    "scenario": "applicable",
    "area": "",
    "conditions": "Unterbrechbare Versorgungseinrichtungen",

@@ -1218,7 +1218,7 @@
    "label": "Messstellenbetrieb ohne Lastgangzählung, Eintarifzähler / Altanlagen – jährlich",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1229,7 +1229,7 @@
    "conditions": "jährlich",
    "amount": 9.72,
    "amount_std": 9.72,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1302,7 +1302,7 @@
    "label": "Messstellenbetrieb ohne Lastgangzählung, Zweitarifzähler / Altanlagen – jährlich",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1313,7 +1313,7 @@
    "conditions": "jährlich",
    "amount": 30.2,
    "amount_std": 30.2,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1386,7 +1386,7 @@
    "label": "Messstellenbetrieb ohne Lastgangzählung, Mehrtarifzähler (>=3) – jährlich",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1397,7 +1397,7 @@
    "conditions": "jährlich",
    "amount": 30.2,
    "amount_std": 30.2,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1470,7 +1470,7 @@
    "label": "Messstellenbetrieb ohne Lastgangzählung, Zweitarif-2-Richtungszähler / Neuanlagen / PV-Zähler – jährlich",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1481,7 +1481,7 @@
    "conditions": "jährlich",
    "amount": 36.0,
    "amount_std": 36.0,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1554,7 +1554,7 @@
    "label": "Messstellenbetrieb ohne Lastgangzählung, Messwandlerzähler – jährlich",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1565,7 +1565,7 @@
    "conditions": "jährlich",
    "amount": 36.0,
    "amount_std": 36.0,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1638,7 +1638,7 @@
    "label": "Messstellenbetrieb ohne Lastgangzählung, Prepaymentzähler – jährlich",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1649,7 +1649,7 @@
    "conditions": "jährlich",
    "amount": 11.16,
    "amount_std": 11.16,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {

@@ -16,7 +16,6 @@ operator_id,year,url,official_page,origin
 10000100,2027,https://likra.de/fileadmin/user_upload/netz/Veroeffentlichungen/2027/Preisblatt_Netznutzung_Strom_ab_01.01.2027.pdf,https://likra.de/,official_page
 10000109,2027,https://www.burgbernheim.de/,https://www.burgbernheim.de/,manual
 10000109,2027,https://www.burgbernheim.de/tools/downloads/?archiv=288,https://www.burgbernheim.de/,official_page
-10000109,2027,https://www.burgbernheim.de/tools/downloads/?archiv=297,https://www.burgbernheim.de/,official_page
 10000110,2027,https://stadtwerke-sw.de/_Resources/Persistent/3/a/5/8/3a582aa22169ea834c02661ea928cc377154ff5a/Preisblatt%20Netzentgelte%20Strom%202027.pdf,https://stadtwerke-sw.de/netze/stromnetz,search
 10000118,2027,https://eg-roethenbach.de/wp-content/uploads/2026/10/NNS_2027_1a-BR_Roethenbach_20251015_vl.pdf,https://eg-roethenbach.de/netznutzungsentgelt-2027/,search
 10000120,2027,https://www.stst.de/,https://www.stst.de/,manual
@@ -104,7 +103,6 @@ operator_id,year,url,official_page,origin
 10000301,2027,https://www.trifelsversorger.de/wp-content/uploads/2026/12/SWA-2027-Preisblatt-FINAL.pdf,https://www.trifelsversorger.de/stromnetz/,search
 10000302,2027,https://www.kreuznacherstadtwerke.de/fileadmin/user_upload/_Energie-fuer-Ihr-Zuhause/Netz/Preisblaetter_Stromnetz_2027_Stadtwerke_GmbH_Bad_Kreuznach.pdf,https://www.kreuznacherstadtwerke.de/energie-fuer-ihr-zuhause/netz,search
 10000307,2027,https://www.gw-hengersberg.de/download/27/1-0-preisblaetter-netznutzung/3337/preisblatt-netznutzung-gueltig-ab-01-01-2027.pdf,https://www.gw-hengersberg.de/wpfd_file/preisblatt-netznutzung-gueltig-ab-01-01-2027/,search
-10000307,2027,https://www.gw-hengersberg.de/wp-content/uploads/2026/11/Sonderstrompreise-Haushalt-Preisblatt-01.01.2027.pdf,https://www.gw-hengersberg.de/wpfd_file/preisblatt-netznutzung-gueltig-ab-01-01-2027/,official_page
 10000308,2027,https://netze.stadtwerke-rinteln.de/fileadmin/Netzbetreiber_Rinteln/Netzzugang_Strom/Netzentgelte/20261015_vorlaeufige_Netzentgelte_Strom_2027_.pdf,https://netze.stadtwerke-rinteln.de/strom/netzentgelte,search
 10000310,2027,https://netze.stadtwerke-ratingen.de/fileadmin/Netze/Dokumente/Netzentgelte_2027/Strom/Strom_Preisblatt_SLP_Netznutzung_01012027.pdf,https://netze.stadtwerke-ratingen.de/fuer-partner/lieferanten/-messstellenbetreiber/abrechnungsinformationen,search
 10000310,2027,https://netze.stadtwerke-ratingen.de/fileadmin/Netze/Dokumente/Netzentgelte_2027/Strom/Strom_Preisblatt_RLM_Netznutzung_01012027.pdf,https://netze.stadtwerke-ratingen.de/fuer-partner/lieferanten/-messstellenbetreiber/abrechnungsinformationen,official_page
@@ -195,10 +193,10 @@ operator_id,year,url,official_page,origin
 10001002,2027,https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/netznutzungsvertraege/netzzugang-hb/nenu_hb_104_120_preisblatt_1_strom_netznutzung_2027_web.pdf,https://www.wesernetz.de/,official_page
 10001002,2027,https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/netznutzungsvertraege/netzzugang-hb/nenu_hb_106_preisblatt-3-strom-sonstige-entgelte-2027_web.pdf,https://www.wesernetz.de/,official_page
 10001002,2027,https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/netznutzungsvertraege/netzzugang-hb/nenu_hb_108_008_preisblatt_5_strom_paragraph_14a_enwg_web.pdf,https://www.wesernetz.de/,official_page
-10001002,2027,https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/netznutzungsvertraege/netzzugang-bhv/nenu_bhv_104_120_preisblatt_1_strom_netznutzung_2027_web.pdf,https://www.wesernetz.de/,official_page
 10001016,2027,https://www.swm-infrastruktur.de/dam/swm-infrastruktur/dokumente/strom/netzzugang-netznutzungsentgelte/preisblaetter-2027/strom-preisblatt-2027.pdf,https://www.swm-infrastruktur.de/netzzugang/strom/netzentgelte,manual
 10001196,2027,https://www.bielefelder-netz.de/fileadmin/user_upload/Preisblatt_Strom_2027.pdf,https://www.bielefelder-netz.de/stromnetz/netzzugang/entgelte-netznutzung/,manual
 10001254,2027,https://www.ulm-netze.de/fileadmin/content/downloadcenter/Strom/Preisblaetter/Ulm-Netze-Strom-Netznutzungspreise-2027.pdf,https://www.ulm-netze.de/service/entgelte-netznutzung,manual
+10001432,2027,https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/netznutzungsvertraege/netzzugang-bhv/nenu_bhv_104_120_preisblatt_1_strom_netznutzung_2027_web.pdf,,official_page
 10001757,2027,https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2026_10_15_VORLAEUFIGE_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2027.pdf,https://www.netze-solingen.de/,manual
 10001798,2027,https://www.vereinigte-stadtwerke.de/wp-content/uploads/2026/10/Vorlaeufiges_Preisblatt_Netzentgelte_Strom_Stand_01.01.2027.pdf,https://www.vereinigte-stadtwerke.de/,manual
 10001798,2027,https://www.vereinigte-stadtwerke.de/wp-content/uploads/2026/12/Preisblatt_Netzentgelte-Strom_Stand-01.01.2027.pdf,https://www.vereinigte-stadtwerke.de/,official_page

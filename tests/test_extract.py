@@ -243,6 +243,11 @@ class RuleTest(unittest.TestCase):
         for rows in (base + rabatt, base + aside, base + daily, wrong_unit):
             core, issues = build_core([to_price(r, 1, 2027) for r in rows])
             self.assertEqual(([core[0][f] for f in ("lp_unter_2500", "ap_unter_2500", "lp_ab_2500", "ap_ab_2500")], issues), (want, []))
+        for r, unit in ((row(3, "8,85", "Ct.", "Arbeitspreis je kWh", "slp", "NS", en), "ct/kWh"), (row(3, "108,00", "€", "Grundpreis per anno", "slp", "NS", "base_price"), "EUR/year"),
+                        (row(1, "15,80", "€", "Eintarifzähler halbjährlich", "metering"), "EUR")):
+            self.assertEqual(to_price(r, 1, 2027).unit_std, unit)
+        self.assertIsNotNone(locate(to_price(row(2, "80,00", "€/Jahr", "Grundpreis, ohne Kommunalrabatt", "slp", "NS", "base_price"), 2, 2027)))
+        self.assertIsNone(locate(to_price(row(2, "72,00", "€/Jahr", "Grundpreis, mit Kommunalrabatt", "slp", "NS", "base_price"), 2, 2027)))
         self.assertTrue(module1_fits(157.35, 12.0))
         price = to_price(row(1, "8,70", "ct/kWh", "Arbeitspreis Nettopreis", "slp", "NS", en), 1, 2027)
         self.assertEqual(locate(price), ("NS", "slp_arbeitspreis"))

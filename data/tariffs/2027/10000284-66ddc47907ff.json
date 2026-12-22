@@ -1768,7 +1768,7 @@
    "label": "Eintarifzähler – jährliche Messung",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1779,7 +1779,7 @@
    "conditions": "",
    "amount": 14.2,
    "amount_std": 14.2,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1852,7 +1852,7 @@
    "label": "Zweitarifzähler – jährliche Messung",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1863,7 +1863,7 @@
    "conditions": "",
    "amount": 29.12,
    "amount_std": 29.12,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1936,7 +1936,7 @@
    "label": "Smart Meter – jährliche Messung",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -1947,7 +1947,7 @@
    "conditions": "",
    "amount": 44.0,
    "amount_std": 44.0,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -2020,7 +2020,7 @@
    "label": "NS – sonstige Leistungsmessung ohne TK-Komponente – jährliche Messung",
    "category": "metering",
    "voltage": "NS",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "net",
@@ -2031,7 +2031,7 @@
    "conditions": "",
    "amount": 115.2,
    "amount_std": 115.2,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -2146,7 +2146,7 @@
    "label": "Eintarifzähler – jährliche Messung",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "gross",
@@ -2157,7 +2157,7 @@
    "conditions": "",
    "amount": 16.9,
    "amount_std": 16.9,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -2230,7 +2230,7 @@
    "label": "Zweitarifzähler – jährliche Messung",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "gross",
@@ -2241,7 +2241,7 @@
    "conditions": "",
    "amount": 34.65,
    "amount_std": 34.65,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -2314,7 +2314,7 @@
    "label": "Smart Meter – jährliche Messung",
    "category": "metering",
    "voltage": "none",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "gross",
@@ -2325,7 +2325,7 @@
    "conditions": "",
    "amount": 52.36,
    "amount_std": 52.36,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -2398,7 +2398,7 @@
    "label": "NS – sonstige Leistungsmessung ohne TK-Komponente – jährliche Messung",
    "category": "metering",
    "voltage": "NS",
-   "element": "other",
+   "element": "base_price",
    "band": "none",
    "module": "none",
    "net_gross": "gross",
@@ -2409,7 +2409,7 @@
    "conditions": "",
    "amount": 137.09,
    "amount_std": 137.09,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {

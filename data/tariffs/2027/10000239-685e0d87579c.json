@@ -17,7 +17,7 @@
   "publication_status": "final",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -68,8 +68,8 @@
    "ap_ab_2500": 6.2,
    "lp_monat": 21.2,
    "ap_monat": 6.2,
-   "slp_grundpreis": null,
-   "slp_arbeitspreis": null,
+   "slp_grundpreis": 108.0,
+   "slp_arbeitspreis": 8.85,
    "modul1_reduzierung": 133.6,
    "modul2_arbeitspreis": 3.54,
    "modul3_standard": 8.85,
@@ -77,18 +77,13 @@
    "modul3_niedrig": 3.54,
    "pages": [
     2,
+    3,
     4,
     5
    ]
   }
  ],
  "issues": [
-  {
-   "severity": "error",
-   "code": "slp_incomplete",
-   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
-   "page": 2
-  },
   {
    "severity": "hint",
    "code": "windows_quarters",
@@ -682,7 +677,7 @@
    "conditions": "",
    "amount": 108.0,
    "amount_std": 108.0,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -702,8 +697,8 @@
    "area": "",
    "conditions": "",
    "amount": 8.85,
-   "amount_std": 0.0885,
-   "unit_std": "EUR",
+   "amount_std": 8.85,
+   "unit_std": "ct/kWh",
    "converted": false
   },
   {
@@ -976,7 +971,7 @@
    "conditions": "",
    "amount": 108.0,
    "amount_std": 108.0,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {

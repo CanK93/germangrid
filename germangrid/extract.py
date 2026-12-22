@@ -141,6 +141,8 @@ def tidy(row, unit):
         named = [c for pattern, c in CUSTOMER if pattern.search(row.label)]
         if row.customer in ("none", "other") and len(named) == 1:
             out["customer"] = named[0]
+        elif row.customer in ("none", "general") and category == "slp" and re.search(r"(?<!nicht )unterbrechbar|(?<!nicht )steuerbar", row.label, re.I):
+            out["customer"] = "other"
         elif row.customer == "none" and category == "slp" and not named:
             out["customer"] = "general"
     if category == "section14a":
@@ -157,7 +159,13 @@ def tidy(row, unit):
 
 def to_price(row, page, year):
     amount = parse_number(row.value)
-    unit = standard_unit(row.unit, row.category, 366 if calendar.isleap(year) else 365)
+    days = 366 if calendar.isleap(year) else 365
+    unit = standard_unit(row.unit, row.category, days)
+    if unit is None or unit[0] == "EUR":  # Bezug steht nur in der Zeile: "Grundpreis per anno", "Arbeitspreis je kWh"
+        for pattern, per in ((r"\bje kwh|pro kwh", "/kWh"), (r"per anno|pro jahr|je jahr|jährlich(?<!vierteljährlich)(?<!halbjährlich)", "/Jahr")):
+            if re.search(pattern, row.label, re.I):
+                unit = standard_unit(row.unit.rstrip(". ") + per, row.category, days) or unit
+                break
     std, factor, converted = unit or ("unknown", 1.0, False)
     if row.category == "rlm_annual" and row.element == "energy_price" and std == "EUR/kW/year":
         std = "ct/kWh"  # Druckfehler in der Einheit (Erkrath); die Probe bei 2.500 h deckt echte Verwechslungen auf

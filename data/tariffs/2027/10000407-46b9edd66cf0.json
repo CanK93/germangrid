@@ -70,7 +70,7 @@
    "ap_monat": null,
    "slp_grundpreis": 35.0,
    "slp_arbeitspreis": 10.58,
-   "modul1_reduzierung": null,
+   "modul1_reduzierung": 146.58,
    "modul2_arbeitspreis": 4.23,
    "modul3_standard": 10.58,
    "modul3_hoch": 14.0,
@@ -85,12 +85,6 @@
    "severity": "hint",
    "code": "windows_quarters",
    "message": "Modul 3: Quartale nicht angegeben",
-   "page": 1
-  },
-  {
-   "severity": "hint",
-   "code": "module_missing",
-   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
    "page": 1
   }
  ],
@@ -449,7 +443,7 @@
    "conditions": "Neuanlagen ab 01.01.2024",
    "amount": -146.58,
    "amount_std": -146.58,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1289,7 +1283,7 @@
    "conditions": "Neuanlagen ab 01.01.2024",
    "amount": -40.16,
    "amount_std": -0.4016,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {

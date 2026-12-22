@@ -764,7 +764,7 @@
    "conditions": "Fußnote 1",
    "amount": 80.0,
    "amount_std": 80.0,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {

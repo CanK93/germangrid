@@ -74,9 +74,20 @@ def check_pdf(data):
         raise ValueError("PDF beschädigt") from None
 
 
-def merge(records):
+def annual(record):
+    return {(c["area"], c["voltage"]): (c["lp_ab_2500"], c["ap_ab_2500"]) for c in record["core"] if c["lp_ab_2500"] is not None}
+
+
+def merge(records, access=()):
     """Preise mit und ohne Leistungsmessung stehen manchmal in getrennten PDFs. Das zweite füllt nur leere Felder."""
     main = {**records[0], "prices": [p | {"sha256": records[0]["document"]["sha256"]} for p in records[0]["prices"]]}
+    rivals = [r for r in records[1:] if r["info"]["publication_status"] == main["info"]["publication_status"]
+              and annual(r) and annual(main) and any(annual(main).get(k, v) != v for k, v in annual(r).items())
+              and access and access.get((r["operator_id"], r["year"], r["document"]["url"]), {}).get("state") in ("ok", "unchanged")]
+    if rivals:  # zwei gültige Preisblätter mit verschiedenen Preisen: anderes Netzgebiet oder überholte Fassung
+        main |= {"status": "review_required", "issues": main["issues"] + [{"severity": "error", "code": "rival_sheets", "page": None,
+                 "message": f"Weiteres Preisblatt mit anderen Preisen: {rivals[0]['document']['url']}"}]}
+        records = [r for r in records if r not in rivals]
     for other in records[1:]:
         core, filled = [dict(row) for row in main["core"]], False
         for row in other["core"]:
@@ -89,9 +100,11 @@ def merge(records):
                 if all(own[f] is None for f in group) and any(row[f] is not None for f in group):
                     own |= {f: row[f] for f in group}
                     filled = True
-        if not filled:
-            continue
-        issues = [i for r in (main, other) for i in r["issues"] if i["code"] in FROM_DOCUMENT] + [i.model_dump() for i in check_core(core)]
+        consistency = lambda rows: {(i.code, i.message.split(":")[0]) for i in check_core(rows) if i.severity == "error"
+                                    and i.code in ("module1", "module2", "module3_high", "module3_low", "monthly_capacity")}
+        if not filled or consistency(core) - consistency(main["core"]):
+            continue  # passt rechnerisch nicht zusammen, z. B. ein anderes Netzgebiet
+        issues = [i for r in (main, other) for i in r["issues"] if i["code"] in FROM_DOCUMENT | {"rival_sheets"}] + [i.model_dump() for i in check_core(core)]
         order = {v: n for n, v in enumerate(VOLTAGES)}
         main |= {"core": sorted(core, key=lambda r: (r["area"], order[r["voltage"]])), "issues": issues,
                  "windows": main.get("windows") or other.get("windows", []),
@@ -196,7 +209,7 @@ class Data:
                     r["info"]["publication_status"] != "preliminary", access.get(k, {}).get("state") != "gone",
                     r["document"]["fetched_at"][:10], r["status"] == "auto_checked", r["document"]["url"])
             found.setdefault(k[:2], []).append((rank, r))
-        return [merge([r for _, r in sorted(rows, key=lambda x: x[0], reverse=True)]) for rows in found.values()]
+        return [merge([r for _, r in sorted(rows, key=lambda x: x[0], reverse=True)], access) for rows in found.values()]
 
     def core_rows(self, year=None):
         for r in self.current(year):

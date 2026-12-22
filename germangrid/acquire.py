@@ -108,12 +108,21 @@ def acquire(data, year, operator=None, http=None, report=print):
         have = {s["url"] for s in data.sources(year, oid)} - {page}
         links = find_links(http, page, year)
         covered = set()
+        known_parts = [parts_of(read_text(data, r["sha256"])) for k, r in data.acquisition().items()
+                       if k[:2] == (oid, year) and k[2] in have and r.get("sha256") and data.document(r["sha256"]).exists()]
         for url in links:
             if url in have:
                 continue
             found = acquire_one(data, http, {**source, "url": url}, {})
             text = read_text(data, found["sha256"]) if found["state"] == "ok" else ""
-            if text and (not looks_like_price_sheet(text, year) or (covered and parts_of(text) <= covered)):
+            reason = found["detail"] if found["state"] != "ok" else rejection(text, year, url)
+            parts = parts_of(text)
+            if not reason and covered and parts <= covered:
+                reason = "Teil schon vorhanden"
+            if not reason and known_parts and "rlm" not in parts and parts not in known_parts and parts <= set().union(*known_parts):
+                reason = "ergänzt nichts"
+            if reason and found["state"] != "blocked":
+                report(f"{'verworfen':<12}{oid}  {reason}: {url[:110]}")
                 continue
             if found["state"] == "ok" or (found["state"] == "blocked" and not have and not covered):
                 data.add_source(oid, year, url, page, "official_page")
@@ -248,11 +257,18 @@ def read_text(data, sha):
     return "\n".join(p.text for p in pg.read_pages(data.document(sha).read_bytes()))
 
 
-def looks_like_price_sheet(text, year):
-    t = text.casefold()
+def rejection(text, year, url=""):
+    """Warum ist das PDF nicht das Netzentgelt-Preisblatt des Jahres? Leer = passt."""
+    t = " ".join(text.casefold().split())
+    if not t:  # Scan: nur der Link sagt etwas aus
+        return "" if re.search(r"netz|nne", unquote(url.rsplit("/", 1)[-1]).casefold()) else "Scan ohne Netzbezug im Namen"
     if re.search(r"vertriebskosten|beschaffungskosten|beschaffung (und|,) vertrieb|vertragslaufzeit|stromgvv", t) and "jahresleistung" not in t:
-        return False  # Stromtarif für Endkunden, nicht das Preisblatt des Netzes
-    return str(year) in t and bool(re.search(r"netzentgelt|netznutzung", t)) and "arbeitspreis" in t and "kwh" in t
+        return "Stromtarif für Endkunden"
+    for what, pattern in ((f"Jahr {year}", str(year)), ("Netzentgelt", r"netz ?entgelt|netz ?nutzung|netz ?zugang"),
+                          ("Arbeitspreis", r"arbeits ?preis|arbeit\b"), ("kWh", r"kwh")):
+        if not re.search(pattern, t):
+            return f"{what} fehlt im Text"
+    return ""
 
 
 def parts_of(text):
@@ -294,7 +310,9 @@ def discover(data, year, search, limit, http=None, report=print):
             if row["state"] != "ok":
                 continue
             text = read_text(data, row["sha256"])
-            if looks_like_price_sheet(text, year) and same_operator(operator["name"], "", text) \
+            if reason := rejection(text, year, url):
+                report(f"{'verworfen':<12}{oid}  {reason}: {url[:110]}")
+            elif same_operator(operator["name"], "", text) \
                     and not (covered and parts_of(text) <= covered):
                 data.add_source(oid, year, url, official, "search")
                 data.record(**row)

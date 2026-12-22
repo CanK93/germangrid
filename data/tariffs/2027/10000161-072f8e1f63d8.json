@@ -1108,7 +1108,7 @@
    "conditions": "jährlich",
    "amount": 13.57,
    "amount_std": 13.57,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {
@@ -1192,7 +1192,7 @@
    "conditions": "jährlich",
    "amount": 27.16,
    "amount_std": 27.16,
-   "unit_std": "EUR",
+   "unit_std": "EUR/year",
    "converted": false
   },
   {

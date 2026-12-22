@@ -12,11 +12,11 @@ UNITS = {"lp_unter_2500": "EUR/kW/year", "lp_ab_2500": "EUR/kW/year", "lp_monat"
          "slp_grundpreis": "EUR/year", "modul1_reduzierung": "EUR/year"}
 
 
-MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|gemeinderabatt|kommunalrabatt|kommunaler?\s+rabatt|abnahmestellen der gemeinde", re.I)
+MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|(?<!ohne )(?:gemeinderabatt|kommunalrabatt|kommunaler?\s+rabatt)|abnahmestellen der gemeinde", re.I)
 
 
 # Eigene Preissysteme und Zuschläge neben der Haupttabelle, ohne Spannungsebene oder Benutzungsdauer.
-ASIDE = re.compile(r"tagespreis|\b30\s*T\b|zuschlag|aufschlag", re.I)
+ASIDE = re.compile(r"tagespreis|\b30\s*T\b|zuschlag|aufschlag|individuelle\w*\s+(?:netz)?entgelt", re.I)
 # "Sonstiger Verbrauch / Modul 1 und/oder 3" (München, Berlin): ein gedruckter Preis gilt für beides.
 SHARED = re.compile(r"sonstige[rn]?\s+verbrauch", re.I)
 
