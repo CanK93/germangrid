@@ -133,7 +133,7 @@ def acquire(data, year, operator=None, http=None, report=print):
                     return
         if source["url"] == page and not have and not covered:
             data.record(operator_id=oid, year=year, url="", state="not_found",
-                        detail="Seite erreichbar, Preisblatt noch nicht online" if (r := fetch(http, page, attempts=2)).state == "ok"
+                        detail="Seite erreichbar, aber kein passendes PDF erkannt" if (r := fetch(http, page, attempts=2)).state == "ok"
                         else f"Seite nicht erreichbar: {r.detail}")
             report(f"{'not_found':<12}{oid}  {page[:90]} {r.state} {r.detail}")
 

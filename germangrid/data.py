@@ -224,11 +224,25 @@ class Data:
                        "quality": r["status"], "source_url": r["document"]["url"],
                        "sha256": r["document"]["sha256"], "fetched_at": r["document"]["fetched_at"]}
 
+    def missing(self, year):
+        """Netzbetreiber ohne Preise für das Jahr, mit Grund und bekannter Seite."""
+        have = {r["operator_id"] for r in self.current(year)}
+        tried, pages = {}, {}
+        for (oid, y, _), row in self.acquisition().items():
+            if y == year:
+                tried[oid] = "PDF vorhanden, aber nicht verwertbar" if row["state"] in ("ok", "unchanged") else row.get("detail") or row["state"]
+        for s in self.sources(year):
+            pages[s["operator_id"]] = s["official_page"] or s["url"]
+        rows = [{"operator_id": oid, "operator": o["name"], "reason": tried.get(oid, "noch nicht gesucht"), "page": pages.get(oid, "")}
+                for oid, o in self.operators().items() if oid not in have]
+        return sorted(rows, key=lambda r: (r["reason"] == "noch nicht gesucht", r["reason"], r["operator"]))
+
     def build(self, database=None):
         """CSV-Exporte und SQLite vollständig aus den Dateien neu erzeugen."""
         core = list(self.core_rows())
         for year in sorted({r["year"] for r in core}):
             write_csv(self.root / f"netzentgelte-{year}.csv", CORE, [r for r in core if r["year"] == year])
+            write_csv(self.root / f"fehlend-{year}.csv", ["operator_id", "operator", "reason", "page"], self.missing(year))
         path = Path(database or self.cache / "germangrid.sqlite")
         path.parent.mkdir(parents=True, exist_ok=True)
         temp = path.with_suffix(".tmp")

@@ -166,6 +166,7 @@ class PipelineTest(unittest.TestCase):
         self.data.add_source(EWE, 2027, page, page)
         acq.acquire(self.data, 2027, http=http({page: httpx.Response(200, text='<a href="/Netzentgelte_Strom_2026.pdf">2026</a>')}), report=QUIET)
         self.assertEqual(self.states(), {"": "not_found"})
+        self.assertIn("kein passendes PDF", next(r["reason"] for r in self.data.missing(2027) if r["operator_id"] == EWE))
         make = lambda pdf: http({page: httpx.Response(200, text=f'<a href="{sheet}">2027</a>'), sheet: httpx.Response(200, content=pdf)})
         acq.acquire(self.data, 2027, http=make(make_pdf([], 1, "Netzbilanz 2027")), report=QUIET)
         self.assertNotIn(sheet, self.states())  # anderes PDF wird nicht übernommen
