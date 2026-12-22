@@ -130,7 +130,8 @@ CUSTOMER = [(re.compile(p, re.I), c) for p, c in (
 def tidy(row, unit):
     """Merkmale, die sich aus dem Zusammenhang eindeutig ergeben, setzt der Code. Dann hängen sie nicht vom Modell ab."""
     out, category = {}, row.category
-    if category in ("rlm_annual", "rlm_monthly") and row.module != "none" and row.element == "lump_sum":
+    if category in ("rlm_annual", "rlm_monthly") and row.element == "lump_sum" \
+            and (row.module != "none" or re.search(r"modul\s*[123]\b", row.label, re.I)):
         category = out["category"] = "section14a"
     if category in ("rlm_annual", "rlm_monthly", "storage", "reserve_capacity"):
         out |= {"tariff_level": "none", "customer": "none"}

@@ -146,7 +146,7 @@ class OpenAI(Provider):
         if client is None and not secret:
             raise QuotaExhausted("OPENAI_API_KEY fehlt")
         super().__init__(client or httpx.Client(headers={"Authorization": f"Bearer {secret}"}, timeout=240),
-                         model or os.getenv("GERMANGRID_OPENAI_MODEL") or "gpt-5.2", **kw)
+                         model or os.getenv("GERMANGRID_OPENAI_MODEL") or "gpt-6-luna", **kw)
 
     def respond(self, schema, content, tools=None):
         body = {"model": self.model, "store": False, "max_output_tokens": 32000,
