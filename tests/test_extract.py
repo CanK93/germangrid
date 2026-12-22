@@ -4,7 +4,7 @@ from pathlib import Path
 import pymupdf
 
 from germangrid.data import read_csv
-from germangrid.core import module1_fits
+from germangrid.core import locate, module1_fits
 from germangrid.extract import extract, to_price, voltage_from_label
 from germangrid.pages import PRICE, key, skip_reason
 from germangrid.providers import Unavailable
@@ -222,6 +222,12 @@ class RuleTest(unittest.TestCase):
                 (row(1, "500,00", "€/a", "MS-Lastprofil", "metering"), {"element": "base_price"})):
             price = to_price(r, 1, 2027).model_dump()
             self.assertEqual({k: price[k] for k in want}, want, r.label)
+
+    def test_price_shared_with_module1_is_the_general_energy_price(self):
+        r = row(4, "6,33", "ct/kWh", "Arbeitspreis sonstiger Verbrauch / Modul 1 und/oder 3", "section14a", "NS", "energy_price")
+        self.assertEqual(locate(to_price(r, 4, 2027)), ("NS", "slp_arbeitspreis"))
+        r = row(4, "1,68", "ct/kWh", "Arbeitspreis steuerbare Speicherheizung", "section14a", "NS", "energy_price")
+        self.assertIsNone(locate(to_price(r, 4, 2027)))
 
     def test_numbers(self):
         for text, value in {"16,52": 16.52, "1.051,37": 1051.37, "− 93,33": -93.33, "4.075": 4075, "18": 18,

@@ -15,6 +15,10 @@ UNITS = {"lp_unter_2500": "EUR/kW/year", "lp_ab_2500": "EUR/kW/year", "lp_monat"
 MUNICIPAL = re.compile(r"§\s*3\s*(?:abs\S*\s*\d\s*)?KAV|gemeinderabatt|kommunalrabatt|abnahmestellen der gemeinde", re.I)
 
 
+# "Sonstiger Verbrauch / Modul 1 und/oder 3" (München, Berlin): ein gedruckter Preis gilt für beides.
+SHARED = re.compile(r"sonstige[rn]?\s+verbrauch", re.I)
+
+
 def locate(p):
     """Zu welcher Zelle der Kerntabelle gehört dieser Preis? -> (Spannung, Feld) oder None."""
     if p.scenario != "applicable" or p.net_gross == "gross":
@@ -30,7 +34,10 @@ def locate(p):
         voltage = "NS"
     elif p.category == "section14a":
         voltage = "NS"
-        if p.module == "module1" and p.element == "lump_sum":
+        if kind == "ap" and p.module in ("none", "module1") and p.customer in ("none", "general") \
+                and SHARED.search(f"{p.label} {p.conditions}"):
+            field = "slp_arbeitspreis"
+        elif p.module == "module1" and p.element == "lump_sum":
             field = "modul1_reduzierung"
         elif p.module == "module2" and kind == "ap":
             field = "modul2_arbeitspreis"

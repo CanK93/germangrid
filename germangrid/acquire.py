@@ -258,7 +258,7 @@ def discover(data, year, search, limit, http=None, report=print):
 
     def find(operator):
         oid, page = operator["operator_id"], pages_by_operator.get(operator["operator_id"], "")
-        urls = [(u, page) for u in find_links(http, page, year)] if page else []
+        urls, hits = [(u, page) for u in find_links(http, page, year)] if page else [], []
         if not urls and search:
             try:
                 hits = search.search(operator["name"], year).documents[:4]
@@ -288,6 +288,9 @@ def discover(data, year, search, limit, http=None, report=print):
             data.record(**blocked[2])
             state = "blocked"
         if state == "not_found":
+            seen = next((c.official_page for c in hits if c.official_page.startswith("https://") and ".pdf" not in c.official_page.casefold()), "")
+            if seen and not page:  # Seite merken: acquire schaut dort künftig ohne KI nach
+                data.add_source(oid, year, seen, seen, "search")
             data.record(operator_id=oid, year=year, url="", state=state, detail="kein Preisblatt gefunden")
         report(f"{state:<12}{oid}  {operator['name']}")
 

@@ -168,12 +168,14 @@ class PipelineTest(unittest.TestCase):
 
             def search(self, name, year):
                 self.asked.append(name)
-                hit = [Candidate(url=URL, official_page="https://ewe.example/")] if "EWE" in name else []
+                hit = [Candidate(url=URL, official_page="https://ewe.example/")] if "EWE" in name else \
+                    [Candidate(url="https://bi.example/netz/", official_page="https://bi.example/netz/")]
                 return Discovery(documents=hit)
         c, search = http({URL: httpx.Response(200, content=make_pdf(self.rows, 12))}), Search()
         for _ in range(2):
             acq.discover(self.data, 2027, search, 10, http=c, report=QUIET)
         self.assertEqual(len(search.asked), 2)  # Fehlschlag wird 14 Tage nicht erneut bezahlt
+        self.assertIn("https://bi.example/netz/", [x["url"] for x in self.data.sources(2027)])  # Seite bleibt vorgemerkt
         self.assertEqual(self.states(), {URL: "ok", "": "not_found"})
 
     def test_final_sheet_replaces_preliminary_and_api(self):
