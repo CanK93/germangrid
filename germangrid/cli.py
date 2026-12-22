@@ -145,7 +145,8 @@ def main(argv=None):
         return c
     c = command("register", "Betreiberregister der BNetzA laden")
     c.add_argument("--xlsx")
-    command("acquire", "bekannte Quellen abrufen (ohne KI)", "year", "operator")
+    c = command("acquire", "bekannte Quellen abrufen (ohne KI)", "year", "operator")
+    c.add_argument("--missing", action="store_true", help="nur Betreiber ohne Preise")
     c = command("discover", "fehlende Quellen suchen", "year")
     c.add_argument("--limit", type=int, default=25)
     c = command("extract", "beschaffte PDFs auswerten (ohne Downloads)", "year", "operator")
@@ -187,7 +188,7 @@ def main(argv=None):
                 path.write_bytes(r.body)
                 print(data.import_register(path), "Betreiber")
     elif a.cmd == "acquire":
-        rows = acq.acquire(data, a.year, a.operator)
+        rows = acq.acquire(data, a.year, a.operator, missing=a.missing)
         print(dict(Counter(r["state"] for r in rows)))
     elif a.cmd == "discover":
         search = OpenAI() if os.getenv("OPENAI_API_KEY") else None

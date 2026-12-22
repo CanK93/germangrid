@@ -1,13 +1,21 @@
 """Fachliche Prüfungen, die ohne Referenzwerte für jeden Netzbetreiber funktionieren."""
 import re
 import unicodedata
+from urllib.parse import urlsplit
 
 from .core import module1_fits
 from .models import Issue
 
 GENERIC = {"gmbh", "co", "kg", "ag", "mbh", "eg", "ek", "kommanditgesellschaft", "und", "der", "die", "das", "fuer",
            "für", "netz", "netze", "strom", "stromnetz", "energie", "energienetze", "stadtwerke", "stadtwerk",
-           "gemeindewerke", "gemeidewerke", "versorgung", "netzgesellschaft", "verteilnetz", "infrastruktur", "vereinigte"}
+           "gemeindewerke", "gemeidewerke", "versorgung", "gesellschaft", "beschränkter", "haftung", "mit", "aktiengesellschaft",
+           "genossenschaft", "eingetragene", "elektrizitätswerk", "elektrizitätswerke", "elektrizitäts", "elektrizitätsgenossenschaft",
+           "elektrizitätsversorgung", "elektrizitätsversorgungsunternehmen", "elektrizitätsvereinigung", "stromversorgung",
+           "energieversorgung", "wasserversorgung", "wasserwerke", "versorgungsbetriebe", "versorgungsbetrieb", "umgebung",
+           "lutherstadt", "bäderbetrieb", "überlandzentrale", "überlandwerk", "kraftwerk", "raiffeisenbank",
+           "versorgungs", "wasserversorgungs", "energieversorgungs", "kommunalunternehmen", "städtische", "werke", "service",
+           "energieversrogung", "statdtwerk",  # Tippfehler im Register
+           "netzgesellschaft", "verteilnetz", "infrastruktur", "vereinigte"}
 
 
 def words(text):
@@ -15,13 +23,15 @@ def words(text):
     return re.findall(r"[^\W\d_]+", text)
 
 
-def same_operator(name, found, text):
-    """Rechtsform und Schreibweise dürfen abweichen, der eigentliche Name nicht."""
+def same_operator(name, found, text, url=""):
+    """Rechtsform und Schreibweise dürfen abweichen, der eigentliche Name nicht. Der Name im Link des Betreibers zählt auch."""
     distinctive = [w for w in words(name) if w not in GENERIC and len(w) > 1]
     if not distinctive:
         return "".join(words(name)) == "".join(words(found))
     wanted = max(distinctive, key=len)
-    return wanted in "".join(words(found)) or wanted in "".join(words(text))
+    ascii_name = wanted.translate({ord("ä"): "ae", ord("ö"): "oe", ord("ü"): "ue"})
+    host = urlsplit(url).netloc.casefold()
+    return wanted in "".join(words(found)) or wanted in "".join(words(text)) or (len(wanted) > 4 and ascii_name in host)
 
 
 # Befunde aus dem Dokument selbst; alle anderen lassen sich aus den gespeicherten Preisen neu berechnen.

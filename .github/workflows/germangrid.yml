@@ -26,9 +26,10 @@ on:
         description: Nur Originaltexte dieser Betriebsnummern ins Log schreiben (Stichprobe)
         default: ''
       refresh:
-        description: Bekannte Quellen zuerst auf Änderungen prüfen (dauert rund 10 Minuten, ohne KI)
-        type: boolean
-        default: true
+        description: Bekannte Quellen vorher abrufen (ohne KI); "fehlende" nur für Betreiber ohne Preise
+        type: choice
+        options: [alle, fehlende, keine]
+        default: alle
       force:
         description: Schon ausgewertete Dokumente neu auswerten (nur mit Betriebsnummer)
         type: boolean
@@ -51,6 +52,7 @@ jobs:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       YEAR: ${{ inputs.year }}
       OPERATOR: ${{ inputs.operator }}
+      MISSING: ${{ inputs.refresh == 'fehlende' && '1' || '' }}
       DISCOVER: ${{ inputs.discover || (github.event_name == 'schedule' && '25') || '0' }}
       MINUTES: ${{ inputs.minutes || '60' }}
       BRANCH: ${{ github.ref_name }}
@@ -88,12 +90,12 @@ jobs:
         continue-on-error: true
         run: python -m germangrid register
       - name: Preisblätter beschaffen
-        if: (inputs.show == '' || inputs.show == null) && (github.event_name != 'workflow_dispatch' || inputs.refresh)
+        if: (inputs.show == '' || inputs.show == null) && inputs.refresh != 'keine'
         continue-on-error: true
         run: |
           for id in ${OPERATOR:-all}; do
             [ "$id" = all ] && id=
-            python -m germangrid acquire --year "$YEAR" ${id:+--operator "$id"}
+            python -m germangrid acquire --year "$YEAR" ${id:+--operator "$id"} ${MISSING:+--missing}
           done
       - name: Fehlende Quellen suchen
         if: env.DISCOVER != '0' && (inputs.show == '' || inputs.show == null)

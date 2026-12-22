@@ -168,7 +168,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.states(), {"": "not_found"})
         self.assertIn("kein passendes PDF", next(r["reason"] for r in self.data.missing(2027) if r["operator_id"] == EWE))
         make = lambda pdf: http({page: httpx.Response(200, text=f'<a href="{sheet}">2027</a>'), sheet: httpx.Response(200, content=pdf)})
-        acq.acquire(self.data, 2027, http=make(make_pdf([], 1, "Netzbilanz 2027")), report=QUIET)
+        acq.acquire(self.data, 2027, http=make(make_pdf([], 1, "Netzbilanz 2027")), report=QUIET, missing=True)
         self.assertNotIn(sheet, self.states())  # anderes PDF wird nicht übernommen
         acq.acquire(self.data, 2027, http=make(make_pdf(self.rows, 12)), report=QUIET)
         self.assertEqual(self.states()[sheet], "ok")
@@ -182,6 +182,25 @@ class PipelineTest(unittest.TestCase):
     def test_embedded_pdf_viewer(self):
         html = '<a href="/pdfjs/web/viewer.html?file=%2Ffiles%2Fnetz%2F2027_NNE.pdf">Netzentgelte 2027</a>'
         self.assertEqual(acq.parse_links(html, "https://netz.lkw-kitzingen.de/lieferanten")[0][0], "https://netz.lkw-kitzingen.de/files/netz/2027_NNE.pdf")
+
+    def test_sheet_behind_download_page_and_plain_names(self):
+        base = "https://werk.example"
+        sheet = base + "/download/netzentgelte-strom-2027/?wpdmdl=7"
+        c = http({base + "/": httpx.Response(200, text='<a href="/download/netzentgelte-strom-2027/">Netzentgelte Strom 2027</a>'),
+                  base + "/download/netzentgelte-strom-2027/": httpx.Response(
+                      200, text='<a href="#" data-downloadurl="/download/netzentgelte-strom-2027/?wpdmdl=7&refresh=6ab1">Download</a>')})
+        self.assertEqual(acq.find_links(c, base + "/", 2027)[0], sheet)
+        for url, text, page in ((base + "/?download_dokument=5", "Preisblatt 2027", base + "/netzbetreiber/strom/"),
+                                (base + "/PB-Strom-2027.pdf", "PDF-Ansicht", base + "/netznutzung-strom/"),
+                                (base + "/v?file=Netznutzungsentgelte/2027%20Preisblatt.pdf", "", base + "/v")):
+            self.assertGreater(acq.score(url, text, 2027, page), 0, url)
+        self.assertEqual(acq.score(base + "/NNE_2027.xlsx", "Netzentgelte Strom 2027", 2027), 0)
+
+    def test_operator_name_ignores_legal_form_and_accepts_own_host(self):
+        same = acq.same_operator
+        self.assertTrue(same("Elektrizitätswerk Oberwössen eG", "", "Elektrizitätsgenossenschaft Oberwössen"))
+        self.assertTrue(same("Gemeindewerke Pleinfeld", "", "Entgelte 2027", "https://gw-pleinfeld.de/x.pdf"))
+        self.assertFalse(same("Stadtwerke Deidesheim", "", "Stadtwerke Bad Dürkheim GmbH", "https://sw-duerkheim.de/x.pdf"))
 
     def test_rejection(self):
         self.assertEqual(acq.rejection("Entgelte Netz-Nutzung 2027 Leistungspreis Wirkarbeit Ct/kWh", 2027), "")

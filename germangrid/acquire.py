@@ -91,8 +91,11 @@ def acquire_one(data, http, source, known):
     return row
 
 
-def acquire(data, year, operator=None, http=None, report=print):
-    """Alle Quellen eines Jahres abrufen; tote Links über die offizielle Seite des Betreibers ersetzen."""
+def acquire(data, year, operator=None, http=None, report=print, missing=False):
+    """Alle Quellen eines Jahres abrufen; tote Links über die offizielle Seite des Betreibers ersetzen.
+
+    missing: nur Betreiber, für die noch keine Preise vorliegen.
+    """
     http = http or client()
     known = data.acquisition()
     # Solange nur vorläufige Entgelte vorliegen, auch nach dem endgültigen Preisblatt schauen.
@@ -100,7 +103,10 @@ def acquire(data, year, operator=None, http=None, report=print):
     preliminary = {r["document"]["url"] for r in data.current(year) if r["info"]["publication_status"] == "preliminary"
                    or not any(row["lp_ab_2500"] is not None for row in r["core"])}
     by_host = defaultdict(list)
+    wanted = {r["operator_id"] for r in data.missing(year)} if missing else None
     for s in data.sources(year, operator):
+        if wanted is not None and s["operator_id"] not in wanted:
+            continue
         by_host[urlsplit(s["url"]).netloc].append(s)
 
     def from_page(source):
@@ -168,7 +174,8 @@ class Links(HTMLParser):
         if tag == "base" and not self.base:
             self.base = dict(attrs).get("href") or ""
         if tag == "a":
-            self.href, self.text = dict(attrs).get("href"), [dict(attrs).get("title") or ""]
+            a = dict(attrs)  # data-downloadurl: Knopf des WordPress Download Managers
+            self.href, self.text = a.get("data-downloadurl") or a.get("href"), [a.get("title") or ""]
 
     def handle_data(self, data):
         if self.href:
@@ -187,10 +194,10 @@ def parse_links(html, base):
     out = []
     for href, text in parser.links:
         try:
-            link = urljoin(base, href.strip()).split("#")[0]
+            link = urljoin(base, href.strip(" \t\r\n\"'")).split("#")[0]
         except ValueError:
             continue
-        link = re.sub(r"[?&](cb|_|ts|tmstv)=\d+$", "", link)  # Zeitstempel gegen Zwischenspeicher: sonst täglich eine "neue" Quelle
+        link = re.sub(r"[?&](cb|_|ts|tmstv|refresh)=\w+$", "", link)  # Zeitstempel gegen Zwischenspeicher: sonst täglich eine "neue" Quelle
         if viewer := re.search(r"viewer\.html\?file=([^&]+)", link):  # eingebetteter PDF-Betrachter
             link = urljoin(link, unquote(viewer[1]))
         out.append((re.sub(r"^http://", "https://", link), text))
@@ -199,15 +206,19 @@ def parse_links(html, base):
 
 def score(url, text, year, page=""):
     """Wie wahrscheinlich ist der Link das allgemeine Strom-Preisblatt des Jahres? 0 = nein."""
-    s = re.sub(r"[\W_]+", " ", unquote(f"{urlsplit(url).path} {text}")).casefold()
+    parts = urlsplit(url)
+    s = re.sub(r"[\W_]+", " ", unquote(f"{parts.path} {parts.query} {text}")).casefold()
     name = re.sub(r"[\W_]+", " ", unquote(f"{url.rsplit('/', 1)[-1]} {text}")).casefold()
-    if str(year) not in s or re.search(r"fikti|ohne (bundes)?zuschuss|hochlast|hlf|hlzf|xlsx?\b|konzession|"
+    if str(year) not in s or re.search(r"fikti|ohne (bundes)?zuschuss|hochlast|hlf|hlzf|konzession|"
                                        r"messstellen|schattenpreis|abnahmef|stra(ß|ss)enbeleucht|zuhause|grundversorg|ersatzversorg|baukosten|vermieden|referenzpreis", name):
         return 0
+    if re.search(r"\.(xlsx?|zip)$", parts.path.casefold()):
+        return 0
+    s = re.sub(r"\bpb\b", "preisblatt", s)
     if re.search(r"\bgas|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
         return 0
-    points = 4 * bool(re.search(r"netz ?entgelt|netznutzung|\bv?nne\b|\bnenu\b", s)) + 3 * ("preisbl" in s) + 2 * ("strom" in s)
-    if "preisbl" in s and re.search(r"strom.{0,2}netz|netz.{0,2}strom|netz.?(entgelt|nutzung|zugang)", unquote(page).casefold()):
+    points = 4 * bool(re.search(r"netz ?(zugangs)?entgelt|netznutzung|\bv?nne\b|\bnenu\b", s)) + 3 * ("preisbl" in s) + 2 * ("strom" in s)
+    if "preisbl" in s and re.search(r"strom.{0,2}netz|netz(betreiber)?.{0,2}strom|netz.?(entgel[dt]|nutzung|zugang)", unquote(page).casefold()):
         points += 2  # "Preisblatt 2027" auf der Seite Stromnetz genügt
     if points < 4:
         return 0
@@ -241,16 +252,20 @@ def find_links(http, page, year, max_pages=12):
         r = fetch(http, url, attempts=2)
         if r.state != "ok" or b"%PDF-" in r.body[:1024]:
             continue
+        own = max(score(url, "", year), found.get(url, 0))
         for link, text in parse_links(r.body.decode("utf-8", "replace"), r.url or url):
             if urlsplit(link).scheme != "https":
                 continue
             points = score(link, text, year, url)
-            if points and re.search(r"pdf|download", f"{link} {text}".casefold()):
+            if "wpdmdl=" in link and urlsplit(link).path == urlsplit(url).path:  # Knopf auf der Seite des Preisblatts selbst
+                points = max(points, own and own + 1)
+            pdf = points and re.search(r"pdf|download", f"{link} {text}".casefold())
+            if pdf:
                 found[link] = max(points, found.get(link, 0))
-            elif depth < 3 and link not in seen and urlsplit(link).netloc.removeprefix("www.") == host:
+            if (not pdf or "/download/" in link and ".pdf" not in link) and depth < 3 and link not in seen and urlsplit(link).netloc.removeprefix("www.") == host:
                 if rank := relevance(link, text):
                     seen.add(link)
-                    queue.append((link, depth + 1, rank))
+                    queue.append((link, depth + 1, rank + bool(points)))
         if found and max(found.values()) >= 6 and not any(q[2] >= 4 for q in queue):
             break
         time.sleep(0.5)
@@ -265,8 +280,9 @@ def read_text(data, sha):
 def rejection(text, year, url=""):
     """Warum ist das PDF nicht das Netzentgelt-Preisblatt des Jahres? Leer = passt."""
     t = " ".join(text.casefold().split())
+    name = unquote(url.rsplit("/", 1)[-1]).casefold()
     if not t:  # Scan: nur der Link sagt etwas aus
-        return "" if re.search(r"netz|nne", unquote(url.rsplit("/", 1)[-1]).casefold()) else "Scan ohne Netzbezug im Namen"
+        return "" if re.search(r"netz|nne", name) else "Scan ohne Netzbezug im Namen"
     if re.search(r"vertriebskosten|beschaffungskosten|beschaffung (und|,) vertrieb|vertragslaufzeit|stromgvv", t) and "jahresleistung" not in t:
         return "Stromtarif für Endkunden"
     if str(year) not in t and str(year) not in url.rsplit("/", 1)[-1]:
@@ -274,7 +290,13 @@ def rejection(text, year, url=""):
     # Schreibweisen schwanken ("Wirkarbeit", "Netz-Entgelt"); zwei von drei Merkmalen genügen, den Rest prüft die Auswertung.
     letters = re.sub(r"[^a-zäöüß]", "", t)
     signs = [re.search(p, letters) for p in (r"netz(ent|nutz|zug)", r"arbeit", r"(leistung|grund)s?preis")]
-    return "" if "kwh" in letters and sum(map(bool, signs)) >= 2 else "keine Netzentgelte im Text"
+    if "kwh" in letters and sum(map(bool, signs)) >= 2:
+        return ""
+    # Tabellen als Bild oder mit unlesbarer Schrift: Es bleibt kaum Text, dann entscheidet der Link.
+    if len(t) < 800 and str(year) in name and re.search(r"netz.?entgelt|nne|preisblatt.{0,3}strom", name) \
+            and not re.search(r"umlage|messpreis|sonstige|individuell|information|bilanz|strukturdaten", f"{name} {t}"):
+        return ""
+    return "keine Netzentgelte im Text"
 
 
 def parts_of(text):
@@ -318,7 +340,7 @@ def discover(data, year, search, limit, http=None, report=print):
             text = read_text(data, row["sha256"])
             if reason := rejection(text, year, url):
                 report(f"{'verworfen':<12}{oid}  {reason}: {url[:110]}")
-            elif same_operator(operator["name"], "", text) \
+            elif same_operator(operator["name"], "", text, url) \
                     and not (covered and parts_of(text) <= covered):
                 data.add_source(oid, year, url, official, "search")
                 data.record(**row)
