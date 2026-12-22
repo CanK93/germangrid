@@ -1495,5 +1495,31 @@
  ],
  "not_prices": [],
  "values_on_pages": 67,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "17:00",
+   "end": "20:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "23:00",
+   "end": "05:00"
+  }
+ ]
 }

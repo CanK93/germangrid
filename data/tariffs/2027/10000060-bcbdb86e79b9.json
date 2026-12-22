@@ -1161,5 +1161,55 @@
  ],
  "not_prices": [],
  "values_on_pages": 51,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 15,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "15:45",
+   "end": "19:30"
+  },
+  {
+   "page": 15,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "22:00",
+   "end": "06:00"
+  },
+  {
+   "page": 15,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "06:00",
+   "end": "15:45"
+  },
+  {
+   "page": 15,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "19:30",
+   "end": "22:00"
+  }
+ ]
 }

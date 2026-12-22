@@ -80,7 +80,14 @@
    ]
   }
  ],
- "issues": [],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "windows_not_printed",
+   "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
+   "page": null
+  }
+ ],
  "prices": [
   {
    "page": 1,
@@ -1474,5 +1481,6 @@
  ],
  "not_prices": [],
  "values_on_pages": 66,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": []
 }

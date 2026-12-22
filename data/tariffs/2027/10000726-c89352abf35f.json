@@ -1179,5 +1179,67 @@
   }
  ],
  "values_on_pages": 55,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 7,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "11:30",
+   "end": "13:30"
+  },
+  {
+   "page": 7,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "page": 7,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "05:00"
+  },
+  {
+   "page": 7,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "05:00",
+   "end": "11:30"
+  },
+  {
+   "page": 7,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "13:30",
+   "end": "17:00"
+  },
+  {
+   "page": 7,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "19:00",
+   "end": "24:00"
+  }
+ ]
 }

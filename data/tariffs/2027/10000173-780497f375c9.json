@@ -157,6 +157,12 @@
    "code": "rlm_incomplete",
    "message": "MS_NS: Leistungs- oder Arbeitspreis fehlt",
    "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "windows_not_printed",
+   "message": "Modul 3 ohne Uhrzeiten im Preisblatt",
+   "page": null
   }
  ],
  "prices": [
@@ -3842,5 +3848,6 @@
  ],
  "not_prices": [],
  "values_on_pages": 0,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": []
 }

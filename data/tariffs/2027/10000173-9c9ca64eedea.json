@@ -1718,5 +1718,37 @@
   }
  ],
  "values_on_pages": 78,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "08:30",
+   "end": "15:15"
+  },
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:15",
+   "end": "21:15"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "23:00",
+   "end": "06:45"
+  }
+ ]
 }

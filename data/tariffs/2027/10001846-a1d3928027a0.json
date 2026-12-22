@@ -110,7 +110,14 @@
    ]
   }
  ],
- "issues": [],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
+   "page": 8
+  }
+ ],
  "prices": [
   {
    "page": 4,
@@ -2260,5 +2267,21 @@
  ],
  "not_prices": [],
  "values_on_pages": 102,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 8,
+   "level": "high",
+   "quarters": [],
+   "start": "16:30",
+   "end": "20:30"
+  },
+  {
+   "page": 8,
+   "level": "low",
+   "quarters": [],
+   "start": "23:00",
+   "end": "05:00"
+  }
+ ]
 }

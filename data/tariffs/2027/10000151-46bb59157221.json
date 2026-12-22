@@ -1308,5 +1308,27 @@
  ],
  "not_prices": [],
  "values_on_pages": 58,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 3,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "08:30",
+   "end": "12:30"
+  },
+  {
+   "page": 3,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "22:15",
+   "end": "07:00"
+  }
+ ]
 }

@@ -1569,5 +1569,55 @@
   }
  ],
  "values_on_pages": 72,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 3,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "18:00",
+   "end": "20:00"
+  },
+  {
+   "page": 3,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "01:30",
+   "end": "07:00"
+  },
+  {
+   "page": 3,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "07:00",
+   "end": "18:00"
+  },
+  {
+   "page": 3,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "20:00",
+   "end": "01:30"
+  }
+ ]
 }

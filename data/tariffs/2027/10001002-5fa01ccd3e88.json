@@ -58,6 +58,12 @@
    "code": "slp_incomplete",
    "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
    "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
+   "page": 1
   }
  ],
  "prices": [
@@ -256,5 +262,21 @@
  ],
  "not_prices": [],
  "values_on_pages": 9,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [],
+   "start": "17:00",
+   "end": "19:30"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [],
+   "start": "01:00",
+   "end": "05:00"
+  }
+ ]
 }

@@ -88,6 +88,12 @@
    "code": "not_a_price",
    "message": "Vom Modell nicht als Preis gewertet: 0,9 (Leistungsfaktor (cos phi))",
    "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "windows_quarters",
+   "message": "Modul 3: Quartale nicht angegeben",
+   "page": 3
   }
  ],
  "prices": [
@@ -2981,5 +2987,21 @@
   }
  ],
  "values_on_pages": 138,
- "skipped_pages": []
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 3,
+   "level": "high",
+   "quarters": [],
+   "start": "17:00",
+   "end": "20:00"
+  },
+  {
+   "page": 3,
+   "level": "low",
+   "quarters": [],
+   "start": "22:00",
+   "end": "06:00"
+  }
+ ]
 }
