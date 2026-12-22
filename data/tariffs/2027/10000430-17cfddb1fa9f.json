@@ -17,7 +17,7 @@
   "publication_status": "preliminary",
   "valid_from": "2027-01-01"
  },
- "status": "review_required",
+ "status": "auto_checked",
  "core": [
   {
    "area": "",
@@ -82,14 +82,7 @@
    ]
   }
  ],
- "issues": [
-  {
-   "severity": "error",
-   "code": "windows_missing",
-   "message": "Modul 3: keine Uhrzeiten zum Niedertarif erkannt",
-   "page": 2
-  }
- ],
+ "issues": [],
  "prices": [
   {
    "page": 1,
@@ -1029,5 +1022,47 @@
    "output": 6225,
    "thinking": 1075
   }
- }
+ },
+ "windows": [
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "14:45",
+   "end": "18:00"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "22:00",
+   "end": "06:00"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "06:00",
+   "end": "14:45"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "18:00",
+   "end": "22:00"
+  }
+ ]
 }
