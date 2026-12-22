@@ -147,8 +147,9 @@ class OpenAI(Provider):
             f"Finde das Preisblatt Netzentgelte Strom {year} des deutschen Verteilnetzbetreibers {name}. "
             "Nur die offizielle Website des Betreibers. url: direkter PDF-Link. official_page: die Seite, auf der "
             "der Link steht. Endgültige Fassung vor vorläufiger. Kein Gas, keine fiktiven Entgelte ohne "
-            "Bundeszuschuss, keine reinen Hochlastzeitfenster. URLs nie raten; ohne Treffer leere Liste. "
-            "Ist nur die Seite mit den Netzentgelten auffindbar, trage sie in beide Felder ein."}],
+            "Bundeszuschuss, keine reinen Hochlastzeitfenster. URLs nie raten. "
+            "Findest du das PDF nicht, trage die Seite mit den Netzentgelten in beide Felder ein, sonst die Startseite "
+            "des Betreibers: Von dort wird automatisch weitergesucht. Nur ohne jede offizielle Website leere Liste."}],
             [{"type": "web_search"}])
 
 

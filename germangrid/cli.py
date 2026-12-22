@@ -149,8 +149,8 @@ def main(argv=None):
     c = sub.add_parser("add-source", help="Quelle eintragen")
     c.add_argument("operator_id")
     c.add_argument("year", type=int)
-    c.add_argument("url")
-    c.add_argument("--official-page", default="")
+    c.add_argument("url", help="PDF-Link; oder die Seite des Betreibers, dann sucht acquire dort selbst")
+    c.add_argument("--official-page", default="", help="Seite, auf der der Link steht")
     command("build", "CSV und SQLite aus den Daten erzeugen")
     c = command("status", "Stand als Markdown", "year")
     c.add_argument("--strict", action="store_true", help="Fehlercode bei falschen Referenzwerten")
@@ -194,7 +194,7 @@ def main(argv=None):
                     pages=pages, etag="", last_modified="", fetched_at=now(), detail="von Hand importiert")
         print("importiert", sha[:12])
     elif a.cmd == "add-source":
-        print("eingetragen" if data.add_source(a.operator_id, a.year, a.url, a.official_page) else "schon vorhanden")
+        print("eingetragen" if data.add_source(a.operator_id, a.year, a.url, a.official_page or ("" if ".pdf" in a.url.casefold() else a.url)) else "schon vorhanden")
     elif a.cmd == "build":
         print(data.build())
     elif a.cmd == "status":

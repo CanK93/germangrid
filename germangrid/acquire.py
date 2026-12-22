@@ -101,22 +101,39 @@ def acquire(data, year, operator=None, http=None, report=print):
     for s in data.sources(year, operator):
         by_host[urlsplit(s["url"]).netloc].append(s)
 
+    def from_page(source):
+        oid, page = source["operator_id"], source["official_page"]
+        have = {s["url"] for s in data.sources(year, oid)} - {page}
+        links = find_links(http, page, year)
+        for url in links:
+            if url in have:
+                continue
+            found = acquire_one(data, http, {**source, "url": url}, {})
+            if found["state"] == "ok" and not looks_like_price_sheet(read_text(data, found["sha256"]), year):
+                continue
+            if found["state"] == "ok" or (found["state"] == "blocked" and not have):
+                data.add_source(oid, year, url, page, "official_page")
+                data.record(**found)
+                report(f"{found['state']:<12}{oid}  neu gefunden: {url[:100]}")
+                return
+        if source["url"] == page and not have:
+            data.record(operator_id=oid, year=year, url="", state="not_found", detail="Seite bekannt, Preisblatt noch nicht online")
+            report(f"{'not_found':<12}{oid}  {page[:90]} ({len(links)} Links geprüft)")
+
     def run(sources):  # je Server nacheinander, mit Pause
         for i, source in enumerate(sources):
             if i:
                 time.sleep(1)
+            if source["url"] == source["official_page"]:  # Netzseite statt PDF eingetragen
+                if len(data.sources(year, source["operator_id"])) == 1:  # gefundene PDFs führen die Seite selbst mit
+                    from_page(source)
+                continue
             k = (source["operator_id"], int(source["year"]), source["url"])
             row = acquire_one(data, http, source, known.get(k, {}))
             data.record(**row)
             report(f"{row['state']:<12}{source['operator_id']}  {source['url'][:110]} {row['detail']}")
             if source["official_page"] and (row["state"] in ("gone", "not_pdf") or source["url"] in preliminary):
-                for url in find_links(http, source["official_page"], year):
-                    if data.add_source(source["operator_id"], year, url, source["official_page"], "official_page"):
-                        found = acquire_one(data, http, {**source, "url": url}, {})
-                        data.record(**found)
-                        report(f"{found['state']:<12}{source['operator_id']}  neu gefunden: {url[:100]}")
-                        if found["state"] == "ok":
-                            break
+                from_page(source)
 
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(run, by_host.values()))
@@ -147,7 +164,15 @@ class Links(HTMLParser):
 def parse_links(html, base):
     parser = Links()
     parser.feed(html)
-    return [(urljoin(base, h).split("#")[0], t) for h, t in parser.links]
+    out = []
+    for href, text in parser.links:
+        try:
+            link = urljoin(base, href.strip()).split("#")[0]
+        except ValueError:
+            continue
+        link = re.sub(r"[?&](cb|_|ts)=\d+$", "", link)  # Zeitstempel gegen Zwischenspeicher: sonst täglich eine "neue" Quelle
+        out.append((re.sub(r"^http://", "https://", link), text))
+    return out
 
 
 def score(url, text, year):
@@ -155,7 +180,7 @@ def score(url, text, year):
     s = re.sub(r"[\W_]+", " ", unquote(f"{urlsplit(url).path} {text}")).casefold()
     name = re.sub(r"[\W_]+", " ", unquote(f"{url.rsplit('/', 1)[-1]} {text}")).casefold()
     if str(year) not in s or re.search(r"fikti|ohne (bundes)?zuschuss|hochlast|hlf|hlzf|xlsx?\b|konzession|"
-                                       r"messstellen|baukosten|vermieden|referenzpreis", name):
+                                       r"messstellen|schattenpreis|abnahmef|baukosten|vermieden|referenzpreis", name):
         return 0
     if re.search(r"\bgas|gasnetz|erdgas|wasser|fernw", name) and "strom" not in name:
         return 0
@@ -166,33 +191,51 @@ def score(url, text, year):
     return points + 2 * (str(year) in name) - 2 * bool(re.search(r"vorl(ae|ä)ufig|\bvorl\b", name))
 
 
-def find_links(http, page, year, max_pages=8):
-    """Von der offiziellen Seite aus höchstens zwei Ebenen tief nach passenden PDF-Links suchen."""
+def relevance(link, text):
+    """Führt der Menüpunkt zu den Stromnetzentgelten? 0 = nein, sonst je höher desto eher."""
+    label = f"{unquote(urlsplit(link).path)} {text}".casefold()
+    if re.search(r"\.(pdf|zip|xlsx?|docx?|jpe?g|png)$|/(news|aktuelles|karriere|stellen)", urlsplit(link).path.casefold()):
+        return 0
+    if re.search(r"\bgas|gasnetz|erdgas|wärmenetz|waermenetz|wasser", label) and not re.search("strom|stadtwerke", label):
+        return 0
+    for points, pattern in ((4, r"netz-?entgelt|netznutzung|preisbl"), (3, r"netzzugang|ver(ö|oe)ffentlichung|marktpartner"),
+                            (2, r"strom-?(netz|versorgung)|netz(e|betrieb|gebiet)?[/_-]+strom"), (1, r"\bnetze?\b|stadtwerke\b(?!.*\.de)|/strom/?\s")):
+        if re.search(pattern, label):
+            return points
+    return 0
+
+
+def find_links(http, page, year, max_pages=12):
+    """Von der offiziellen Seite aus höchstens drei Ebenen tief suchen, vielversprechende Menüpunkte zuerst."""
     host = urlsplit(page).netloc.removeprefix("www.")
-    queue, seen, found = [(page, 0)], {page}, {}
+    queue, seen, found = [(page, 0, 9)], {page}, {}
     for _ in range(max_pages):
         if not queue:
             break
-        url, depth = queue.pop(0)
+        queue.sort(key=lambda q: -q[2])
+        url, depth, _ = queue.pop(0)
         r = fetch(http, url, attempts=2)
         if r.state != "ok" or b"%PDF-" in r.body[:1024]:
             continue
-        deeper = []
         for link, text in parse_links(r.body.decode("utf-8", "replace"), r.url or url):
             if urlsplit(link).scheme != "https":
                 continue
             points = score(link, text, year)
-            if points and (".pdf" in link.casefold() or "pdf" in text.casefold()):
+            if points and re.search(r"pdf|download", f"{link} {text}".casefold()):
                 found[link] = max(points, found.get(link, 0))
-            elif depth < 2 and link not in seen and urlsplit(link).netloc.removeprefix("www.") == host:
-                label = f"{urlsplit(link).path} {text}".casefold()
-                if re.search(r"netz-?entgelt|netznutzung|netzzugang|preisbl|veröffentlichung|veroeffentlichung", label) \
-                        and not re.search(r"\bgas|gasnetz", label):
+            elif depth < 3 and link not in seen and urlsplit(link).netloc.removeprefix("www.") == host:
+                if rank := relevance(link, text):
                     seen.add(link)
-                    deeper.append((not re.search(r"entgelt|preisbl", label), link))
-        queue += [(link, depth + 1) for _, link in sorted(deeper)]
+                    queue.append((link, depth + 1, rank))
+        if found and max(found.values()) >= 6 and not any(q[2] >= 4 for q in queue):
+            break
         time.sleep(0.5)
     return sorted(found, key=lambda u: -found[u])[:3]
+
+
+def read_text(data, sha):
+    from . import pages as pg
+    return "\n".join(p.text for p in pg.read_pages(data.document(sha).read_bytes()))
 
 
 def looks_like_price_sheet(text, year):
@@ -202,7 +245,6 @@ def looks_like_price_sheet(text, year):
 
 def discover(data, year, search, limit, http=None, report=print):
     """Quellen für Betreiber ohne Dokument suchen. search: Provider mit Websuche. Nur geprüfte PDFs werden übernommen."""
-    from . import pages as pg
     http = http or client()
     recent = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
     have = {k[0] for k, r in data.acquisition().items() if k[1] == year
@@ -233,7 +275,7 @@ def discover(data, year, search, limit, http=None, report=print):
                 blocked = blocked or (url, official, row)
             if row["state"] != "ok":
                 continue
-            text = "\n".join(p.text for p in pg.read_pages(data.document(row["sha256"]).read_bytes()))
+            text = read_text(data, row["sha256"])
             if looks_like_price_sheet(text, year) and same_operator(operator["name"], "", text):
                 data.add_source(oid, year, url, official, "search")
                 data.record(**row)

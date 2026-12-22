@@ -103,6 +103,48 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(acq.find_links(c, base + "/", 2027), [base + "/fileadmin/user_upload/Preisblatt_Strom_2027.pdf"])
         self.assertFalse(any("gasnetz" in str(r.url) for r in c.calls))
 
+    def test_link_search_on_sites_missed_in_december(self):
+        """Echte Menüs vom 22.12.2026: Hier fand die erste Fassung nichts."""
+        sites = {
+            "https://www.stst.de": ({"/": '<a href="/strom/">Strom</a><a href="/gas/">Gas</a><a href="/netze/">Netze</a>',
+                "/netze/": '<a href="/netze/gasnetz/">Mehr erfahren</a><a href="/netze/stromnetz/">Mehr erfahren</a>',
+                "/netze/stromnetz/": '<a href="/f/Preisblatt_Stein_Strom_2027_final.pdf">Netznutzungsentgelte gültig ab 01.01.2027</a>'
+                    '<a href="/f/Wiederverkaeufernachweis-Strom-2024-bis-2027.pdf">Wiederverkäufernachweis</a>'}, "/f/Preisblatt_Stein_Strom_2027_final.pdf"),
+            "https://werke-cadolzburg.de": ({"/": '<a href="/strom/">Strom C</a><a href="/wasser/">Wasser C</a>',
+                "/strom/": '<a href="/strom/stromnetz/">Stromnetz</a><a href="/veroeffentlichungen/">Veröffentlichungen</a>',
+                "/strom/stromnetz/": '<a href="/u/vorl.-Netzentgelte-2027.pdf">vorl. Netzentgelte 2027</a><a href="/u/Hochlastzeitfenster-2027.pdf">Hochlastzeitfenster 2027</a>',
+                "/veroeffentlichungen/": ""}, "/u/vorl.-Netzentgelte-2027.pdf"),
+            "https://www.stadtwerke-altdorf.de": ({"/": '<a href="/stromvertrieb">Stromvertrieb</a><a href="/stromnetz">Stromnetz</a>',
+                "/stromnetz": '<a href="/stromnetz/veroeffentlichungen">Netzzugang und Entgelte</a>',
+                "/stromnetz/veroeffentlichungen": '<a href="/f/2026_Netznutzungsentgelte_zum_15.10.2026_vorlaeufig_fuer_2027.pdf">vorläufig für 2027 (pdf)</a>'},
+                "/f/2026_Netznutzungsentgelte_zum_15.10.2026_vorlaeufig_fuer_2027.pdf"),
+            "https://likra.de": ({"/": '<a href="/netz/erdgas/netzentgelte/">Netzentgelte</a><a href="/netz/strom/netzentgelte/">Netzentgelte</a>',
+                "/netz/strom/netzentgelte/": '<a href="/f/2027/Preisblatt_Netznutzung_Strom_ab_01.01.2027.pdf">Preisblatt Netznutzung Strom ab 01.01.2027</a>'
+                    '<a href="/f/2027/Preisblatt_Netznutzung_Strom_-_ohne_Zuschuss-_ab_01.01.2027.pdf">Schattenpreisblatt Netznutzung Strom ab 01.01.2027</a>'},
+                "/f/2027/Preisblatt_Netznutzung_Strom_ab_01.01.2027.pdf"),
+            "https://www.burgbernheim.de": ({"/": '<a href="/rathaus/">Rathaus</a><a href="/stadtwerke-erdgas/">Stadtwerke &amp; Erdgas GmbH</a>',
+                "/stadtwerke-erdgas/": '<a href="/stadtwerke-erdgas/stromnetz/">Stromnetz</a><a href="/stadtwerke-erdgas/wasser/">Wasserversorgung</a>',
+                "/stadtwerke-erdgas/stromnetz/": '<a href="/tools/downloads/?archiv=288&amp;cb=1797919463906">Vorläufiges Preisblatt Netzentgelte ab 01.01.2027 PDF</a>'
+                    '<a href="/tools/downloads/?archiv=279&amp;cb=1797919463906">Preisblatt Netzentgelte ab 01.01.2026 PDF</a>'}, "/tools/downloads/?archiv=288"),
+            "https://g-ku.de": ({"/": '<a href="http://g-ku.de/wasser/">Wasserversorgung</a><a href="http://g-ku.de/strom/">Stromversorgung</a>',
+                "/strom/": '<a href="http://g-ku.de/informationen-fuer-marktpartner/">Marktpartner-Informationen</a>',
+                "/informationen-fuer-marktpartner/": '<a href="https://g-ku.de/u/2026/12/Netznutzungsentgelt-ab-01.01.-2027.pdf">Netznutzungsentgelt ab 01.01.2027</a>'
+                    '<a href="https://g-ku.de/u/Fiktive-Netzentgelte-2027.pdf">Fiktive Netzentgelte 2027</a>'}, "/u/2026/12/Netznutzungsentgelt-ab-01.01.-2027.pdf")}
+        for base, (pages, expected) in sites.items():
+            c = http({base + path: httpx.Response(200, text=html) for path, html in pages.items()})
+            self.assertEqual(acq.find_links(c, base + "/", 2027), [base + expected])
+
+    def test_page_as_source_is_watched_until_the_sheet_appears(self):
+        page, sheet = "https://ewe.example/", "https://ewe.example/Preisblatt_Netzentgelte_Strom_2027.pdf"
+        self.data.add_source(EWE, 2027, page, page)
+        acq.acquire(self.data, 2027, http=http({page: httpx.Response(200, text='<a href="/Netzentgelte_Strom_2026.pdf">2026</a>')}), report=QUIET)
+        self.assertEqual(self.states(), {"": "not_found"})
+        make = lambda pdf: http({page: httpx.Response(200, text=f'<a href="{sheet}">2027</a>'), sheet: httpx.Response(200, content=pdf)})
+        acq.acquire(self.data, 2027, http=make(make_pdf([], 1, "Netzbilanz 2027")), report=QUIET)
+        self.assertNotIn(sheet, self.states())  # anderes PDF wird nicht übernommen
+        acq.acquire(self.data, 2027, http=make(make_pdf(self.rows, 12)), report=QUIET)
+        self.assertEqual(self.states()[sheet], "ok")
+
     def test_scores(self):
         for url in ("https://www.ulm-netze.de/fileadmin/Strom/Preisblaetter/Ulm-Netze-Strom-Netznutzungspreise-2027.pdf",
                     "https://x.de/nne-b-2027_20261215.pdf", "https://x.de/wp-content/uploads/2026/12/Preisblatt-2027-Netzentgelte-Strom.pdf"):
