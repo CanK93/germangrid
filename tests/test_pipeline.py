@@ -172,6 +172,18 @@ class PipelineTest(unittest.TestCase):
         acq.acquire(self.data, 2027, http=make(make_pdf(self.rows, 12)), report=QUIET)
         self.assertEqual(self.states()[sheet], "ok")
 
+    def test_base_href(self):
+        """Passau, Herzogenaurach, Neuffen: relative Links beziehen sich auf <base>, nicht auf die Seite."""
+        html = '<base href="https://www.herzowerke.de/"><a href="files/Preisblatt_Strom_2027.pdf">Preisblatt</a>'
+        self.assertEqual(acq.parse_links(html, "https://www.herzowerke.de/de/netz/stromnetz/"),
+                         [("https://www.herzowerke.de/files/Preisblatt_Strom_2027.pdf", "Preisblatt")])
+
+    def test_rejection(self):
+        self.assertEqual(acq.rejection("Entgelte Netz-Nutzung 2027 Leistungspreis Wirkarbeit Ct/kWh", 2027), "")
+        self.assertTrue(acq.rejection("Strom Zuhause 2027 Arbeitspreis Grundpreis kWh Vertragslaufzeit Netzentgelt", 2027))
+        self.assertTrue(acq.rejection("Netzstrukturdaten 2027 Jahresarbeit kWh", 2027))
+        self.assertTrue(acq.rejection("", 2027, "https://x.de/Sonderstrompreise-Haushalt.pdf"))
+
     def test_scores(self):
         for url in ("https://www.ulm-netze.de/fileadmin/Strom/Preisblaetter/Ulm-Netze-Strom-Netznutzungspreise-2027.pdf",
                     "https://x.de/nne-b-2027_20261215.pdf", "https://x.de/wp-content/uploads/2026/12/Preisblatt-2027-Netzentgelte-Strom.pdf"):

@@ -162,9 +162,11 @@ def acquire(data, year, operator=None, http=None, report=print):
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.links, self.href, self.text = [], None, []
+        self.links, self.href, self.text, self.base = [], None, [], ""
 
     def handle_starttag(self, tag, attrs):
+        if tag == "base" and not self.base:
+            self.base = dict(attrs).get("href") or ""
         if tag == "a":
             self.href, self.text = dict(attrs).get("href"), [dict(attrs).get("title") or ""]
 
@@ -181,6 +183,7 @@ class Links(HTMLParser):
 def parse_links(html, base):
     parser = Links()
     parser.feed(html)
+    base = urljoin(base, parser.base)  # <base href="/">: relative Links beziehen sich nicht auf die Seite selbst
     out = []
     for href, text in parser.links:
         try:
@@ -264,11 +267,12 @@ def rejection(text, year, url=""):
         return "" if re.search(r"netz|nne", unquote(url.rsplit("/", 1)[-1]).casefold()) else "Scan ohne Netzbezug im Namen"
     if re.search(r"vertriebskosten|beschaffungskosten|beschaffung (und|,) vertrieb|vertragslaufzeit|stromgvv", t) and "jahresleistung" not in t:
         return "Stromtarif für Endkunden"
-    for what, pattern in ((f"Jahr {year}", str(year)), ("Netzentgelt", r"netz ?entgelt|netz ?nutzung|netz ?zugang"),
-                          ("Arbeitspreis", r"arbeits ?preis|arbeit\b"), ("kWh", r"kwh")):
-        if not re.search(pattern, t):
-            return f"{what} fehlt im Text"
-    return ""
+    if str(year) not in t:
+        return f"Jahr {year} fehlt im Text"
+    # Schreibweisen schwanken ("Wirkarbeit", "Netz-Entgelt"); zwei von drei Merkmalen genügen, den Rest prüft die Auswertung.
+    letters = re.sub(r"[^a-zäöüß]", "", t)
+    signs = [re.search(p, letters) for p in (r"netz(ent|nutz|zug)", r"arbeit", r"(leistung|grund)s?preis")]
+    return "" if "kwh" in letters and sum(map(bool, signs)) >= 2 else "keine Netzentgelte im Text"
 
 
 def parts_of(text):
