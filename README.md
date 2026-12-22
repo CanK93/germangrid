@@ -26,6 +26,7 @@ Ein Preisblatt braucht etwa fünf bis zehn KI-Aufrufe. Im kostenlosen Gemini-Tar
 - **Keine erfundenen Werte:** Jeder Preis muss auf der angegebenen Seite stehen, sonst wird er verworfen.
 - **Rechenprobe bei 2.500 h:** Beide Preisreihen müssen dort dasselbe Entgelt ergeben. Vertauschte Spalten fallen so ohne Referenzwert auf.
 - **§ 14a EnWG:** Modul 1 und Modul 2 müssen rechnerisch zum Arbeitspreis passen.
+- **Zeitfenster zu Modul 3:** Jede Uhrzeit muss auf der Seite stehen. Fehlt ein Fenster zum Hoch- oder Niedertarif, geht das Blatt in die Prüfung.
 - **Widersprüche** zwischen zwei Tabellen eines Preisblatts bleiben leer und werden gemeldet.
 
 Seiten mit Auffälligkeiten liest ein stärkeres Modell noch einmal. Übernommen wird das nur, wenn danach weniger Fehler übrig sind. Einheiten rechnet der Code um, nicht die KI.
@@ -62,6 +63,6 @@ Danach `data/` committen. Oft genügt auch `acquire` vom eigenen Rechner.
 
 ## Aufbau
 
-`acquire.py` Beschaffung und Suche · `pages.py` PDF-Text und Zahleninventar · `extract.py` Auswertung · `providers.py` Gemini und OpenAI · `units.py` Zahlen und Einheiten · `core.py` Kerntabelle · `validation.py` Prüfungen · `data.py` Dateien und SQLite · `api.py` · `cli.py`
+`acquire.py` Beschaffung und Suche · `pages.py` PDF-Text und Zahleninventar · `extract.py` Auswertung · `providers.py` Gemini und OpenAI · `units.py` Zahlen und Einheiten · `core.py` Kerntabelle · `windows.py` Zeitfenster Modul 3 · `validation.py` Prüfungen · `data.py` Dateien und SQLite · `api.py` · `cli.py`
 
 Tests: `python -m unittest discover -s tests -t .`

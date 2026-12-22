@@ -39,6 +39,7 @@ def create_app(database):
         documents = query("SELECT * FROM documents WHERE operator_id=? AND year=?", key)
         return {"core": query("SELECT * FROM core WHERE operator_id=? AND year=?", key),
                 "prices": query("SELECT * FROM prices WHERE operator_id=? AND year=?", key),
+                "windows": query("SELECT * FROM windows WHERE operator_id=? AND year=?", key),
                 "documents": [d | {"issues": json.loads(d["issues"])} for d in documents]}
 
     @app.get("/coverage")

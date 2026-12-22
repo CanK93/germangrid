@@ -1,11 +1,13 @@
 """Gemini und OpenAI hinter einer Schnittstelle: generate(schema, prompt, pdf) -> Modellobjekt."""
 import base64
 import hashlib
+import json
 import os
 import random
 import re
 import threading
 import time
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import httpx
@@ -50,12 +52,23 @@ class Provider:
         self.calls = 0
         self.paused_until = 0.0
         self.exhausted = False
+        self.local = threading.local()  # Verbrauch des laufenden Aufrufs, je Thread
+
+    def count(self, **amounts):
+        if not hasattr(self.local, "usage"):
+            self.local.usage = Counter()
+        self.local.usage.update({k: v or 0 for k, v in amounts.items()})
+
+    def take_usage(self):
+        usage, self.local.usage = getattr(self.local, "usage", Counter()), Counter()
+        return usage
 
     def post(self, url, body):
         last = ""
         for attempt in range(self.attempts):
             self.limiter.wait()
             self.calls += 1
+            self.count(requests=1)
             wait = 0.0
             try:
                 r = self.client.post(url, json=body)
@@ -69,7 +82,9 @@ class Provider:
                 last = f"HTTP {r.status_code}"
                 if r.status_code in (401, 403) or (r.status_code == 429 and
                                                    re.search(r"PerDay|insufficient_quota", r.text)):
-                    raise QuotaExhausted(f"{self.model}: {last} (Schlüssel oder Tageskontingent prüfen)")
+                    limit = re.search(r'"quotaValue":\s*"(\d+)"', r.text)
+                    raise QuotaExhausted(f"{self.model}: {last} (" + (f"Tageslimit {limit[1]} Anfragen" if limit else
+                                         "Schlüssel, Guthaben oder Tageskontingent prüfen") + ")")
                 if r.status_code not in RETRYABLE:
                     raise ProviderError(f"{self.model}: {last}")
                 header = r.headers.get("Retry-After", "")
@@ -103,6 +118,8 @@ class Gemini(Provider):
                 "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 32000,
                                      "responseJsonSchema": schema.model_json_schema()}}
         data = self.post(f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent", body)
+        used = data.get("usageMetadata", {})
+        self.count(input=used.get("promptTokenCount"), output=used.get("candidatesTokenCount"), thinking=used.get("thoughtsTokenCount"))
         candidate = (data.get("candidates") or [{}])[0]
         reason = candidate.get("finishReason")
         if reason == "MAX_TOKENS":
@@ -111,6 +128,14 @@ class Gemini(Provider):
             raise ProviderError(f"{self.model}: keine vollständige Antwort ({reason})")
         parts = candidate.get("content", {}).get("parts", [])
         return self.parse(schema, "".join(p.get("text", "") for p in parts if not p.get("thought")))
+
+
+def all_required(schema):
+    """OpenAI verlangt im strengen Modus alle Felder als Pflichtfelder ohne Vorgabewert."""
+    if isinstance(schema, dict):
+        out = {k: all_required(v) for k, v in schema.items() if k != "default"}
+        return out | {"required": list(out["properties"])} if "properties" in out else out
+    return [all_required(v) for v in schema] if isinstance(schema, list) else schema
 
 
 class OpenAI(Provider):
@@ -127,10 +152,13 @@ class OpenAI(Provider):
         body = {"model": self.model, "store": False, "max_output_tokens": 32000,
                 "input": [{"role": "user", "content": content}],
                 "text": {"format": {"type": "json_schema", "name": schema.__name__, "strict": True,
-                                    "schema": schema.model_json_schema()}}}
+                                    "schema": all_required(schema.model_json_schema())}}}
         if tools:
             body["tools"] = tools
         data = self.post(self.URL, body)
+        used = data.get("usage") or {}
+        thinking = (used.get("output_tokens_details") or {}).get("reasoning_tokens") or 0
+        self.count(input=used.get("input_tokens"), output=(used.get("output_tokens") or 0) - thinking, thinking=thinking)
         if data.get("status") != "completed":
             reason = (data.get("incomplete_details") or {}).get("reason")
             raise (Truncated if reason == "max_output_tokens" else ProviderError)(f"{self.model}: {reason}")
@@ -161,6 +189,7 @@ class Models:
 
     def __init__(self, providers, folder=None):
         self.providers, self.folder, self.used = providers, folder and Path(folder), set()
+        self.usage = defaultdict(Counter)
 
     def for_document(self, folder):
         return Models(self.providers, folder)
@@ -168,8 +197,10 @@ class Models:
     def generate(self, schema, prompt, pdf):
         path = self.folder and self.folder / f"{hashlib.sha256(prompt.encode()).hexdigest()[:32]}.json"
         if path and path.exists():
-            model, _, text = path.read_text(encoding="utf-8").partition("\n")
+            head, _, text = path.read_text(encoding="utf-8").partition("\n")
+            model, _, usage = head.partition("\t")
             self.used.add(model)
+            self.usage[model].update(json.loads(usage or "{}"))
             return schema.model_validate_json(text)
         error = None
         for round_ in range(3):
@@ -178,8 +209,13 @@ class Models:
                 if p.exhausted or (pause > 0 and round_ == 0):
                     continue
                 time.sleep(max(0, pause))  # ab der zweiten Runde das Ende der Störung abwarten
+                p.take_usage()
                 try:
-                    result = p.generate(schema, prompt, pdf)
+                    try:
+                        result = p.generate(schema, prompt, pdf)
+                    finally:
+                        spent = p.take_usage()
+                        self.usage[p.model].update(spent)
                 except QuotaExhausted as exc:
                     p.exhausted, error = True, exc
                 except Unavailable as exc:
@@ -188,7 +224,7 @@ class Models:
                     self.used.add(p.model)
                     if path:
                         path.parent.mkdir(parents=True, exist_ok=True)
-                        path.write_text(f"{p.model}\n{result.model_dump_json()}", encoding="utf-8")
+                        path.write_text(f"{p.model}\t{json.dumps(spent)}\n{result.model_dump_json()}", encoding="utf-8")
                     return result
             if all(p.exhausted for p in self.providers):
                 raise error if isinstance(error, QuotaExhausted) else QuotaExhausted("Kontingent aller Modelle verbraucht")

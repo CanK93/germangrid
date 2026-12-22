@@ -3,7 +3,7 @@ import re
 
 import pymupdf
 
-from germangrid.models import ChunkResult, DocumentInfo, Row
+from germangrid.models import ChunkResult, DocumentInfo, Row, WindowResult
 from germangrid.providers import Truncated
 
 LEVELS = {"HS_MS": "Umspannung 110/20 kV", "MS": "Mittelspannungsnetz 20 kV", "MS_NS": "Umspannung 20/0,4 kV",
@@ -72,11 +72,14 @@ class FakeModel:
                                  publication_status=status, valid_from=f"{year}-01-01")
         self.prompts, self.other, self.used = [], [], {model}
         self.exhausted, self.paused_until = False, 0.0
+        self.windows = []
 
     def for_document(self, folder):
         return self
 
     def generate(self, schema, prompt, pdf):
+        if schema is WindowResult:
+            return WindowResult(windows=self.windows)
         assert schema is ChunkResult
         self.prompts.append(prompt)
         targets = [int(n) for n in re.search(r"nur Preise der Seiten ([\d, ]+)", prompt)[1].split(",")]

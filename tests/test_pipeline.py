@@ -14,7 +14,7 @@ from germangrid.api import create_app
 from germangrid.cli import check_reference, main, pending, run_extract, summary
 from germangrid.data import OPERATORS, Data, write_csv
 from germangrid.models import Candidate, ChunkResult, Discovery
-from germangrid.providers import Gemini, Models, OpenAI, ProviderError, QuotaExhausted, Truncated, Unavailable
+from germangrid.providers import Gemini, Models, OpenAI, ProviderError, QuotaExhausted, Truncated, Unavailable, all_required
 from tests.fakes import FakeModel, ewe_rows, make_pdf
 
 EWE, URL = "10001846", "https://ewe.example/2026/preisblatt-strom-2027.pdf"
@@ -68,6 +68,17 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(run_extract(self.data, 2027, FakeModel(self.rows)), {"auto_checked": 1})
             self.assertEqual(run_extract(self.data, 2027, FakeModel(self.rows)), {})  # nichts doppelt bezahlen
         self.assertEqual(len(pending(self.data, 2027, force=True)), 1)
+
+    def test_windows_are_added_to_earlier_results(self):
+        self.test_acquire_then_extract_are_independent()
+        record = next(self.data.tariffs(2027))
+        del record["windows"]
+        self.data.save_tariff(record)
+        model = FakeModel(self.rows)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(run_extract(self.data, 2027, model), {"auto_checked": 1})
+        self.assertEqual(model.prompts, [])  # Preise werden nicht erneut bezahlt
+        self.assertEqual(next(self.data.tariffs(2027))["windows"], [])
 
     def test_not_modified(self):
         self.data.add_source(EWE, 2027, URL)
@@ -247,6 +258,16 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(model.generate(ChunkResult, "x", b"%PDF-").prices, [])
         self.assertEqual(model.calls, 3)
 
+    def test_usage_and_daily_limit(self):
+        answer = httpx.Response(200, json=self.ok().json() | {"usageMetadata": {"promptTokenCount": 9, "candidatesTokenCount": 5, "thoughtsTokenCount": 2}})
+        with tempfile.TemporaryDirectory() as folder:
+            for responses in ((httpx.Response(503), answer), ()):  # zweiter Durchgang aus dem Zwischenspeicher
+                models = Models([self.gemini(*responses)], folder)
+                models.generate(ChunkResult, "x", b"%PDF-")
+                self.assertEqual(dict(models.usage["gemini-3.5-flash-lite"]), {"requests": 2, "input": 9, "output": 5, "thinking": 2})
+        with self.assertRaisesRegex(QuotaExhausted, "Tageslimit 500 Anfragen"):
+            self.gemini(httpx.Response(429, text='{"quotaId": "RequestsPerDay", "quotaValue": "500"}')).generate(ChunkResult, "x", b"")
+
     def test_errors(self):
         for response, error in ((httpx.Response(429, text="GenerateRequestsPerDayPerProject"), QuotaExhausted),
                                 (httpx.Response(403), QuotaExhausted), (httpx.Response(400, text="geheim"), ProviderError),
@@ -290,7 +311,7 @@ class ProviderTest(unittest.TestCase):
             elif isinstance(node, list):
                 for v in node:
                     walk(v)
-        walk(ChunkResult.model_json_schema())
+        walk(all_required(ChunkResult.model_json_schema()))
 
 
 if __name__ == "__main__":

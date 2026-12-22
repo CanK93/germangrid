@@ -12,19 +12,20 @@ from . import acquire as acq
 from .data import REGISTER_URL, Data, now, read_csv
 from .extract import VERSION, extract
 from .providers import OpenAI, ProviderError, QuotaExhausted, make_models
+from .windows import add_windows
 
 
 def pending(data, year, operator=None, force=False):
-    """Beschaffte Dokumente, für die es noch keine Extraktion mit dieser Version gibt."""
-    done = {} if force else {(r["operator_id"], r["document"]["sha256"]) for r in data.tariffs(year)
-                             if r["extractor"] == VERSION}
+    """Beschaffte Dokumente ohne Extraktion mit dieser Version. known: Preise liegen vor, nur die Zeitfenster fehlen."""
+    old = {} if force else {(r["operator_id"], r["document"]["sha256"]): r for r in data.tariffs(year) if r["extractor"] == VERSION}
+    done = {k for k, r in old.items() if "windows" in r}
     jobs = {}
     for r in data.acquisition().values():
         k = (r["operator_id"], r.get("sha256"))
         if int(r["year"]) == year and r.get("sha256") and k not in done and (operator in (None, r["operator_id"])) \
                 and data.document(r["sha256"]).exists():
-            jobs[k] = r
-    return list(jobs.values())
+            jobs[k] = r | {"known": old.get(k)}
+    return sorted(jobs.values(), key=lambda j: j["known"] is None)
 
 
 def run_extract(data, year, provider, escalation=None, operator=None, limit=None, minutes=None, force=False, workers=6):
@@ -40,9 +41,17 @@ def run_extract(data, year, provider, escalation=None, operator=None, limit=None
         pdf = data.document(job["sha256"]).read_bytes()
         answers = data.cache / "answers" / job["sha256"]
         first, second = (m and m.for_document(answers) for m in (provider, escalation))
-        return job, {"operator_id": job["operator_id"], "operator": name, "year": year, "extractor": VERSION,
+        if job["known"]:
+            return job, add_windows(job["known"], pdf, first)
+        record = {"operator_id": job["operator_id"], "operator": name, "year": year, "extractor": VERSION,
                      "extracted_at": now(), "document": {k: job[k] for k in ("url", "sha256", "pages", "fetched_at")},
                      **extract(pdf, name, year, first, second)}
+        record = add_windows(record, pdf, first)
+        usage = {}
+        for models in (first, second):
+            for model, spent in getattr(models, "usage", {}).items():
+                usage[model] = dict(Counter(usage.get(model, {})) + spent)
+        return job, record | {"usage": usage}
 
     with ThreadPoolExecutor(workers) as pool:
         futures = {pool.submit(work, job): job for job in jobs}
@@ -65,8 +74,11 @@ def run_extract(data, year, provider, escalation=None, operator=None, limit=None
             data.save_tariff(record)
             shutil.rmtree(data.cache / "answers" / record["document"]["sha256"], ignore_errors=True)
             outcome[record["status"]] += 1
-            print(f"{record['status']:<16}{name}: {len(record['prices'])} Preise, {record['values_on_pages']} Zahlen im PDF",
-                  flush=True)
+            spent = "" if futures[future]["known"] else "".join(
+                f" | {m}: {u.get('requests', 0)} Anfragen, Tokens {u.get('input', 0)} ein, {u.get('output', 0)} aus, {u.get('thinking', 0)} Denken"
+                for m, u in record.get("usage", {}).items())
+            print(f"{record['status']:<16}{name}: {len(record['prices'])} Preise, {record['values_on_pages']} Zahlen im PDF, "
+                  f"{len(record['windows'])} Zeitfenster{spent}", flush=True)
             for i in record["issues"]:
                 if i["severity"] == "error":
                     print(f"    S. {i['page'] or '-'}: {i['message']}", flush=True)

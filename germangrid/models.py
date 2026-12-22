@@ -28,12 +28,13 @@ class Row(Strict):
     element: Element
     band: Band
     module: Module
-    tariff_level: Level
-    customer: Customer
     net_gross: Literal["net", "gross"]
-    scenario: Literal["applicable", "hypothetical"]
-    area: str
-    conditions: str
+    # Meist leer, deshalb darf die KI sie weglassen: Das spart rund ein Viertel der Ausgabe.
+    tariff_level: Level = "none"
+    customer: Customer = "none"
+    scenario: Literal["applicable", "hypothetical"] = "applicable"
+    area: str = ""
+    conditions: str = ""
 
 
 class DocumentInfo(Strict):
@@ -54,6 +55,18 @@ class ChunkResult(Strict):
     document: DocumentInfo
     prices: list[Row]
     not_prices: list[NotPrice]
+
+
+class TimeWindow(Strict):
+    page: int
+    level: Literal["high", "low", "standard"]
+    quarters: list[int]
+    start: str
+    end: str
+
+
+class WindowResult(Strict):
+    windows: list[TimeWindow]
 
 
 class Price(Row):

@@ -20,13 +20,14 @@ import openpyxl
 import pymupdf
 
 from .core import FIELDS
+from .windows import as_text
 
 REGISTER_URL = "https://www.netzentgelttransparenz.de/990270"
 OPERATORS = ["operator_id", "name", "network_no", "registry_year"]
 SOURCES = ["operator_id", "year", "url", "official_page", "origin"]
 ACQUISITION = ["operator_id", "year", "url", "state", "http_status", "sha256", "pages", "etag",
                "last_modified", "fetched_at", "checked_at", "detail"]
-CORE = ["operator_id", "operator", "year", "area", "voltage", *FIELDS, "publication_status", "valid_from",
+CORE = ["operator_id", "operator", "year", "area", "voltage", *FIELDS, "modul3_zeit_hoch", "modul3_zeit_niedrig", "publication_status", "valid_from",
         "quality", "source_url", "sha256", "fetched_at"]
 
 
@@ -171,8 +172,9 @@ class Data:
 
     def core_rows(self, year=None):
         for r in self.current(year):
+            hours = {f"modul3_zeit_{k}": as_text(r.get("windows", []), level) for k, level in (("hoch", "high"), ("niedrig", "low"))}
             for row in r["core"]:
-                yield {**row, "operator_id": r["operator_id"], "operator": r["operator"], "year": r["year"],
+                yield {**row, **(hours if row["voltage"] == "NS" else {}), "operator_id": r["operator_id"], "operator": r["operator"], "year": r["year"],
                        "publication_status": r["info"]["publication_status"], "valid_from": r["info"]["valid_from"],
                        "quality": r["status"], "source_url": r["document"]["url"],
                        "sha256": r["document"]["sha256"], "fetched_at": r["document"]["fetched_at"]}
@@ -189,7 +191,7 @@ class Data:
         db = sqlite3.connect(temp)
 
         def table(name, fields, rows):
-            db.execute(f"CREATE TABLE {name}({', '.join(fields)})")
+            db.execute(f"CREATE TABLE {name}({', '.join(f'[{f}]' for f in fields)})")
             db.executemany(f"INSERT INTO {name} VALUES({','.join('?' * len(fields))})",
                            [[r.get(f) for f in fields] for r in rows])
         years = {"year": int}
@@ -202,6 +204,9 @@ class Data:
         chosen = self.current()
         table("prices", price_fields, [p | {"operator_id": r["operator_id"], "operator": r["operator"],
               "year": r["year"], "sha256": r["document"]["sha256"]} for r in chosen for p in r["prices"]])
+        table("windows", ["operator_id", "year", "sha256", "page", "level", "quarters", "start", "end"],
+              [w | {"operator_id": r["operator_id"], "year": r["year"], "sha256": r["document"]["sha256"],
+                    "quarters": ",".join(map(str, w["quarters"]))} for r in chosen for w in r.get("windows", [])])
         table("documents", ["operator_id", "year", "url", "sha256", "pages", "fetched_at", "status", "issues", "models"],
               [{**r["document"], "operator_id": r["operator_id"], "year": r["year"], "status": r["status"],
                 "issues": json.dumps(r["issues"], ensure_ascii=False), "models": ", ".join(r["models"])} for r in self.tariffs()])

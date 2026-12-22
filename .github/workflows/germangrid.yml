@@ -22,6 +22,13 @@ on:
         type: choice
         options: [gemini, openai]
         default: gemini
+      force:
+        description: Schon ausgewertete Dokumente neu auswerten (nur mit Betriebsnummer)
+        type: boolean
+        default: false
+      openai_model:
+        description: Anderes OpenAI-Modell (leer = Standard)
+        default: ''
   push:
 permissions:
   contents: write
@@ -41,6 +48,8 @@ jobs:
       MINUTES: ${{ inputs.minutes || '60' }}
       BRANCH: ${{ github.ref_name }}
       GERMANGRID_PROVIDER: ${{ inputs.provider || 'gemini' }}
+      FORCE: ${{ inputs.force && inputs.operator && '1' || '' }}
+      GERMANGRID_OPENAI_MODEL: ${{ inputs.openai_model }}
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v5
@@ -73,7 +82,7 @@ jobs:
       - name: Auswerten
         id: extract
         continue-on-error: true
-        run: python -m germangrid extract --year "$YEAR" --max-minutes "$MINUTES" ${OPERATOR:+--operator "$OPERATOR"}
+        run: python -m germangrid extract --year "$YEAR" --max-minutes "$MINUTES" ${OPERATOR:+--operator "$OPERATOR"} ${FORCE:+--force}
       - name: PDFs und Zwischenstände sichern
         if: always()
         uses: actions/cache/save@v4

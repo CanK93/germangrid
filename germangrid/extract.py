@@ -43,6 +43,7 @@ REGELN
 13. conditions: Zeitfenster, Mengengrenzen und Sonderbedingungen, die für genau diesen Preis gelten, sonst leer.
 14. not_prices: ausschließlich Zahlen der Checkliste, die eindeutig kein Preis sind (Leistungsfaktor, Prozentsatz, Mengenangabe, Datum), mit kurzem Grund. Im Zweifel ist es ein Preis und gehört in prices.
 document beschreibt das Dokument selbst: tatsächlicher Betreibername, Gültigkeitsjahr, valid_from als JJJJ-MM-TT, vorläufig (preliminary) oder endgültig (final), sonst unknown.
+tariff_level, customer, scenario, area und conditions weglassen, wenn sie none, applicable oder leer wären. Alle anderen Felder immer angeben.
 {checklist}{feedback}"""
 
 
