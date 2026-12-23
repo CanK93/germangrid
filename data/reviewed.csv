@@ -19,6 +19,7 @@ operator_id,sha256,cell,value,note
 10000173,780497f375c9,MS_NS.lp_monat,22.15,am Bild des Originals abgelesen
 10000173,780497f375c9,MS_NS.ap_monat,1.93,am Bild des Originals abgelesen
 10000191,05258fae8664,,,wie gedruckt
+10000204,108dcec9c18c,operator,,"SWK Stadtwerke Kaiserslautern Versorgungs-AG betreibt das Netz jetzt als ""Netzteil Kusel (ehemals Stadtwerke Kusel GmbH)"""
 10000217,06e55ff74e3e,NS.slp_grundpreis,40,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
 10000217,06e55ff74e3e,NS.slp_arbeitspreis,9.51,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
 10000221,9e428f38f59f,,,im Blatt so gedruckt
