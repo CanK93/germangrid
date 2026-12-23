@@ -8,6 +8,7 @@ from pathlib import Path
 from germangrid.core import FIELDS
 from germangrid.data import OPERATORS, Data, write_csv
 from germangrid.model import HLF, check, load
+from germangrid.postcodes import FIELDS as POSTCODES
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -79,6 +80,14 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(self.rows("SELECT saison, hat_fenster FROM hlf_abdeckung ORDER BY 1"), [("sommer", 0), ("winter", 1)])
         self.assertEqual(self.rows("SELECT monate, von_min, bis_min, tage FROM zeitfenster ORDER BY von_min"),
                          [(0b100000000011, 570, 750, "werktage"), (0b100000000011, 975, 1155, "werktage")])
+
+    def test_postcode_with_two_networks_and_unknown_operator(self):
+        row = {"plz": "12345", "ags": "05315000", "gemeinde": "Köln", "anlagen": 9, "anteil": 0.5, "stand": "2026-12-23"}
+        write_csv(self.data.root / "plz.csv", POSTCODES, [row | {"operator_id": o, "operator": f"Netz {o}"} for o in ("1", "2", "9")])
+        notes = self.load()
+        self.assertEqual(self.rows("SELECT betreiber_id, plz, gemeinde, quelle FROM netzgebiet_ort JOIN netzgebiet USING (netzgebiet_id) ORDER BY 1"),
+                         [("1", "12345", "Köln", "MaStR 2026-12-23"), ("2", "12345", "Köln", "MaStR 2026-12-23")])
+        self.assertEqual(notes["PLZ ohne bekannten Betreiber: 9 Netz 9"], 1)
 
 
 class RepositoryTest(unittest.TestCase):

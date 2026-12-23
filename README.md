@@ -9,6 +9,7 @@ Die Daten liegen direkt in diesem Repository:
 
 - `data/hlf.csv`: Hochlastzeitfenster (§ 19 Abs. 2 StromNEV), bisher für fünf Betreiber. Ein leeres Feld `windows` heißt „kein Fenster“, eine fehlende Zeile „nicht bekannt“
 - `data/abgaben.csv`: bundesweite Umlagen
+- `data/plz.csv`: welcher Netzbetreiber in welcher PLZ und Gemeinde das Niederspannungsnetz betreibt
 
 Die Spalte `quality` sagt, wie belastbar eine Zeile ist: `auto_checked` hat alle Prüfungen unten bestanden, `review_required` hat offene Auffälligkeiten. Letztere nicht ungeprüft verwenden. Alle Preise sind netto, ohne Umlagen, Konzessionsabgabe und Messung.
 
@@ -44,9 +45,21 @@ Seiten mit Auffälligkeiten liest ein stärkeres Modell noch einmal. Übernommen
 - Eine **Fassung** ist ein Preisstand mit Gültigkeit und Status (vorläufig oder endgültig). Kommt der endgültige, bleibt der vorläufige erhalten; `v_aktuell` wählt den besten.
 - `entgelt` hat eine Zeile je Preis mit Ebene, Preisart, Kundengruppe und Beleg. Neue Preisarten sind neue Zeilen in `entgeltart`.
 - `zeitfenster` enthält § 14a Modul 3 und Hochlastzeitfenster. `monate` ist eine Bitmaske (Januar = 1, Februar = 2, März = 4 ...), leer heißt „im Blatt nicht angegeben“.
-- `netzgebiet_ort` ist für die Zuordnung der Postleitzahlen vorgesehen und noch leer.
+- `netzgebiet_ort` ordnet PLZ und Gemeinden den Netzen zu. Eine PLZ kann mehrere Netze haben.
 
 Für Anwendungen gibt es `v_haushalt` und `v_gewerbe`. Jeder `build` vergleicht das Modell mit der Kerntabelle und meldet Abweichungen.
+
+## Postleitzahlen
+
+`data/plz.csv` ist aus dem [Marktstammdatenregister](https://www.marktstammdatenregister.de/MaStR/Datendownload) abgeleitet: Gezählt wird, an welchem Netz die Anlagen einer PLZ und Gemeinde hängen. `anteil` ist der Anteil eines Betreibers daran. Das ist eine Näherung, keine amtliche Zuständigkeit. Bei mehreren Betreibern entscheidet die Adresse.
+
+Auffrischen, etwa einmal im Quartal (der Export hat gut 3 GB, der Dateiname muss bleiben):
+
+```bash
+python -m germangrid postcodes Gesamtdatenexport_20261223_26.2.zip
+```
+
+Quelle: Bundesnetzagentur, Marktstammdatenregister, [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0), Daten verändert. Dieser Vermerk muss bei jeder Weitergabe dabei sein.
 
 ## Benutzen
 
@@ -79,6 +92,6 @@ Danach `data/` committen. Oft genügt auch `acquire` vom eigenen Rechner.
 
 ## Aufbau
 
-`acquire.py` Beschaffung und Suche · `pages.py` PDF-Text und Zahleninventar · `extract.py` Auswertung · `providers.py` Gemini und OpenAI · `units.py` Zahlen und Einheiten · `core.py` Kerntabelle · `windows.py` Zeitfenster Modul 3 · `validation.py` Prüfungen · `data.py` Dateien und SQLite · `model.py` und `schema.sql` Datenmodell · `api.py` · `cli.py`
+`acquire.py` Beschaffung und Suche · `pages.py` PDF-Text und Zahleninventar · `extract.py` Auswertung · `providers.py` Gemini und OpenAI · `units.py` Zahlen und Einheiten · `core.py` Kerntabelle · `windows.py` Zeitfenster Modul 3 · `validation.py` Prüfungen · `postcodes.py` PLZ-Zuordnung · `data.py` Dateien und SQLite · `model.py` und `schema.sql` Datenmodell · `api.py` · `cli.py`
 
 Tests: `python -m unittest discover -s tests -t .`

@@ -1,5 +1,6 @@
 import argparse
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -9,9 +10,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import acquire as acq
-from .data import REGISTER_URL, Data, now, read_csv
+from .data import REGISTER_URL, Data, now, read_csv, write_csv
 from .extract import VERSION, extract, recheck
 from .pages import read_pages
+from .postcodes import FIELDS, assign, read_export
 from .providers import OpenAI, ProviderError, QuotaExhausted, make_models
 from .windows import add_windows
 
@@ -170,6 +172,8 @@ def main(argv=None):
     c.add_argument("--webpage", action="store_true", help="Die Preise stehen direkt auf der Seite, es gibt kein PDF")
     command("show", "Text des maßgeblichen Original-PDF zeigen, für Stichproben", "year", "operator")
     command("recheck", "gespeicherte Preise nach den aktuellen Regeln neu prüfen, ohne KI", "year")
+    c = sub.add_parser("postcodes", help="PLZ den Netzbetreibern zuordnen, aus dem Gesamtdatenexport des Marktstammdatenregisters")
+    c.add_argument("file", help="ZIP von https://www.marktstammdatenregister.de/MaStR/Datendownload")
     command("build", "CSV und SQLite aus den Daten erzeugen")
     c = command("status", "Stand als Markdown", "year")
     c.add_argument("--strict", action="store_true", help="Fehlercode bei falschen Referenzwerten")
@@ -232,6 +236,13 @@ def main(argv=None):
                 data.save_tariff(new)
                 changed[f"{old['status']} -> {new['status']}"] += 1
         print(dict(changed))
+    elif a.cmd == "postcodes":
+        date = re.search(r"_(\d{4})(\d\d)(\d\d)_", Path(a.file).name)
+        if not date:
+            sys.exit("Der Dateiname muss das Datum des Exports enthalten, wie beim Original")
+        rows = assign(*read_export(a.file), data.operators(), "-".join(date.groups()))
+        write_csv(data.root / "plz.csv", FIELDS, rows)
+        print(f"{len({r['plz'] for r in rows})} PLZ, {len({r['operator_id'] for r in rows})} Netzbetreiber")
     elif a.cmd == "build":
         print(data.build())
     elif a.cmd == "status":

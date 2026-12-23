@@ -28,6 +28,7 @@ CREATE TABLE netzgebiet_ort (                         -- PLZ-Suche. Eine PLZ kan
   netzgebiet_id  INTEGER NOT NULL REFERENCES netzgebiet,
   plz            TEXT NOT NULL CHECK (length(plz) = 5),
   gemeinde_ags   TEXT NOT NULL CHECK (length(gemeinde_ags) = 8),
+  gemeinde       TEXT NOT NULL,                       -- hilft bei der Auswahl, wenn eine PLZ mehrere Netze hat
   anlagen        INTEGER,                             -- so viele Anlagen am Ort hängen laut Register an diesem Netz
   anteil         REAL CHECK (anteil > 0 AND anteil <= 1),  -- deren Anteil an allen Anlagen am Ort
   quelle         TEXT NOT NULL,

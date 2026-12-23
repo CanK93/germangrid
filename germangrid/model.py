@@ -206,6 +206,16 @@ class Loader:
                 self.add("zeitfenster", fassung_id=fid, ebene=row["voltage"], zweck="hlf", monate=month_bits(SAISON[row["season"]]),
                          von_min=a, bis_min=b, tage=row["days"], dokument_id=row["sha256"])
 
+    def postcodes(self):
+        """PLZ und Gemeinden je Netz aus data/plz.csv."""
+        names = self.data.operators()
+        for row in self.data.table("plz.csv"):
+            if row["operator_id"] not in names:  # meist Industrienetze ohne eigenes Preisblatt
+                self.notes[f"PLZ ohne bekannten Betreiber: {row['operator_id']} {row['operator']}"] += 1
+                continue
+            self.try_add("netzgebiet_ort", "PLZ abgelehnt", netzgebiet_id=self.area(row["operator_id"]), plz=row["plz"], gemeinde_ags=row["ags"],
+                         gemeinde=row["gemeinde"], anlagen=int(row["anlagen"]), anteil=float(row["anteil"]), quelle=f"MaStR {row['stand']}")
+
 
 def load(data, db):
     """Tabellen anlegen und füllen. -> Counter mit allem, was nicht übernommen wurde."""
@@ -216,6 +226,7 @@ def load(data, db):
     loader.operators(records)
     loader.tariffs(records)
     loader.peak_windows()
+    loader.postcodes()
     return loader.notes
 
 
