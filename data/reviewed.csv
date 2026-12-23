@@ -1,0 +1,404 @@
+operator_id,sha256,cell,value,note
+10000154,8522303c6528,,,Arbeitspreis MS/NS ab 2.500 h fehlt im Blatt
+10000173,780497f375c9,HS.lp_unter_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS.ap_unter_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS.lp_ab_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS.ap_ab_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS.lp_monat,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS.ap_monat,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS_MS.lp_unter_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS_MS.ap_unter_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS_MS.lp_ab_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS_MS.ap_ab_2500,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS_MS.lp_monat,,am Bild des Originals abgelesen
+10000173,780497f375c9,HS_MS.ap_monat,,am Bild des Originals abgelesen
+10000173,780497f375c9,MS_NS.lp_unter_2500,36.21,am Bild des Originals abgelesen
+10000173,780497f375c9,MS_NS.ap_unter_2500,5.79,am Bild des Originals abgelesen
+10000173,780497f375c9,MS_NS.lp_ab_2500,132.88,am Bild des Originals abgelesen
+10000173,780497f375c9,MS_NS.ap_ab_2500,1.93,am Bild des Originals abgelesen
+10000173,780497f375c9,MS_NS.lp_monat,22.15,am Bild des Originals abgelesen
+10000173,780497f375c9,MS_NS.ap_monat,1.93,am Bild des Originals abgelesen
+10000191,05258fae8664,,,wie gedruckt
+10000204,108dcec9c18c,operator,,"SWK Stadtwerke Kaiserslautern Versorgungs-AG betreibt das Netz jetzt als ""Netzteil Kusel (ehemals Stadtwerke Kusel GmbH)"""
+10000217,06e55ff74e3e,NS.slp_grundpreis,40,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
+10000217,06e55ff74e3e,NS.slp_arbeitspreis,9.51,"Haushalt/Kleingewerbe; 36,00/8,56 gilt nur für Kommunalanlagen"
+10000221,9e428f38f59f,,,im Blatt so gedruckt
+10000275,877f12b16ebd,,,wie gedruckt
+10000346,e73b98a417ee,,,wie gedruckt
+10000406,4ba2b955a02e,NS.modul1_reduzierung,154.38,"im Blatt als Grundpreis beschriftet, entspricht der Formel 80/1,19 + 750 kWh x 11,62 ct"
+10000417,32f927c54f0f,,,wie gedruckt
+10000441,cafecaa203cb,,,wie gedruckt
+10000497,e651eff64657,,,wie gedruckt
+10000514,a6daf94aa5ab,NS.modul1_reduzierung,122.73,"42,02 + 25,21 + 55,50; brutto 146,05"
+10000514,a6daf94aa5ab,NS.modul3_hoch,11.69,"brutto 13,91"
+10000530,c238a935f42b,,,wie gedruckt
+10000534,ce4bcecf420f,,,im Blatt so gedruckt
+10000577,f5c0ac4ba58a,,,wie gedruckt
+10000698,8d56026fb4e9,HS.lp_monat,21.02,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,HS_MS.lp_monat,26.89,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,MS.lp_monat,23.94,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,MS_NS.lp_monat,25.17,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000698,8d56026fb4e9,NS.lp_monat,20.59,"Monatspreis im Blatt irrtümlich mit Cent beschriftet, gemeint EUR/kW"
+10000712,b0a0d214cb6e,,,wie gedruckt
+10000729,2711d095ed4f,operator,,ab 01.01.2027 ist ThügaNETZE Netzbetreiber in Bad Saulgau
+10000734,0aae7f5f5290,operator,,ab 01.01.2027 ist die Stadtwerke Bad Dürkheim GmbH Netzbetreiber (Fusion)
+10000761,ac1391466763,MS.lp_unter_2500,21.20,am Bild des Originals abgelesen
+10000761,ac1391466763,MS.ap_unter_2500,2.60,am Bild des Originals abgelesen
+10000761,ac1391466763,MS.lp_ab_2500,78.04,am Bild des Originals abgelesen
+10000761,ac1391466763,MS.ap_ab_2500,0.33,am Bild des Originals abgelesen
+10000761,ac1391466763,MS_NS.lp_unter_2500,28.73,am Bild des Originals abgelesen
+10000761,ac1391466763,MS_NS.ap_unter_2500,3.18,am Bild des Originals abgelesen
+10000761,ac1391466763,MS_NS.lp_ab_2500,93.91,am Bild des Originals abgelesen
+10000761,ac1391466763,MS_NS.ap_ab_2500,0.58,am Bild des Originals abgelesen
+10000761,ac1391466763,NS.lp_unter_2500,33.63,am Bild des Originals abgelesen
+10000761,ac1391466763,NS.ap_unter_2500,4.49,am Bild des Originals abgelesen
+10000761,ac1391466763,NS.lp_ab_2500,105.63,am Bild des Originals abgelesen
+10000761,ac1391466763,NS.ap_ab_2500,1.61,am Bild des Originals abgelesen
+10000761,ac1391466763,NS.slp_grundpreis,30,am Bild des Originals abgelesen
+10000761,ac1391466763,NS.slp_arbeitspreis,5.11,am Bild des Originals abgelesen
+10000766,8f33de44e3f6,HS_MS.lp_unter_2500,,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000766,8f33de44e3f6,HS_MS.ap_unter_2500,,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000766,8f33de44e3f6,HS_MS.lp_ab_2500,,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000766,8f33de44e3f6,HS_MS.ap_ab_2500,,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000766,8f33de44e3f6,MS_NS.lp_unter_2500,20.25,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000766,8f33de44e3f6,MS_NS.ap_unter_2500,5.71,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000766,8f33de44e3f6,MS_NS.lp_ab_2500,147.33,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000766,8f33de44e3f6,MS_NS.ap_ab_2500,0.63,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
+10000802,4db5cc5f063d,,,wie gedruckt
+10000831,79c762b535f7,windows.quartale,"1,2,3,4",Tabelle zur Gültigkeit der Tarifstufen
+10000844,5e7f744fe430,,,wie gedruckt
+10000871,68126e7dfc0a,,,wie gedruckt
+10000900,481f906b4330,,,wie gedruckt
+10000929,c5fe8dce179a,,,wie gedruckt
+10001002,1cb1212e9aa9,,,"3,09 ist ein loser Rest im Tabellenkopf"
+10001015,c6ceed051b79,MS.lp_unter_2500,26.04,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.ap_unter_2500,7.02,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.lp_ab_2500,178.15,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.ap_ab_2500,0.94,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.lp_monat,29.69,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS.ap_monat,0.94,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.lp_unter_2500,32.13,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.ap_unter_2500,8.69,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.lp_ab_2500,220.64,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.ap_ab_2500,1.15,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.lp_monat,36.77,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,MS_NS.ap_monat,1.15,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.lp_unter_2500,38.21,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.ap_unter_2500,10.35,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.lp_ab_2500,263.12,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.ap_ab_2500,1.36,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.lp_monat,43.85,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.ap_monat,1.36,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.slp_grundpreis,98,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.slp_arbeitspreis,6.54,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul1_reduzierung,116.28,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul2_arbeitspreis,2.62,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul3_standard,6.54,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul3_hoch,13.08,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,NS.modul3_niedrig,2.60,direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.high,"1,4 08:15-09:30",direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.high,"1,4 18:30-20:00",direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.low,"1,4 00:00-06:30",direkt auf der Webseite abgelesen
+10001015,c6ceed051b79,windows.low,"1,4 23:15-24:00",direkt auf der Webseite abgelesen
+10001094,1757f7b8620c,,,wie gedruckt
+10001103,c935dc19298f,,,HS/MS unter 2.500 h nicht im Blatt
+10001107,bdca16d454d2,NS.slp_grundpreis,87.6,Seite 8
+10001107,bdca16d454d2,NS.slp_arbeitspreis,5.87,Seite 8
+10001113,842e6b20b8e0,,,wie gedruckt
+10001118,2cda26d930bd,MS.lp_unter_2500,18.13,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS.ap_unter_2500,7.28,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS.lp_ab_2500,170.20,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS.ap_ab_2500,1.19,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS.lp_monat,28.37,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS.ap_monat,1.19,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS_NS.lp_unter_2500,21.02,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS_NS.ap_unter_2500,7.83,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS_NS.lp_ab_2500,186.58,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS_NS.ap_ab_2500,1.20,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS_NS.lp_monat,31.10,am Bild des Originals abgelesen
+10001118,2cda26d930bd,MS_NS.ap_monat,1.20,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.lp_unter_2500,22.87,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.ap_unter_2500,8.47,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.lp_ab_2500,145.54,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.ap_ab_2500,3.56,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.lp_monat,24.26,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.ap_monat,3.56,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.slp_grundpreis,72,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.slp_arbeitspreis,6.56,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.modul1_reduzierung,116.43,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.modul2_arbeitspreis,2.62,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.modul3_standard,6.56,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.modul3_hoch,10.22,am Bild des Originals abgelesen
+10001118,2cda26d930bd,NS.modul3_niedrig,2.62,am Bild des Originals abgelesen
+10001118,2cda26d930bd,windows.high,"1,2,3,4 17:00-21:00",am Bild des Originals abgelesen
+10001118,2cda26d930bd,windows.low,"1,2,3,4 11:00-15:00",am Bild des Originals abgelesen
+10001135,a0c8cb2a161a,,,wie gedruckt
+10001164,e8c6e7b892fe,MS_NS.lp_unter_2500,33.36,Seite 1
+10001164,e8c6e7b892fe,MS_NS.ap_unter_2500,8.64,Seite 1
+10001189,1ce320c97383,MS.lp_unter_2500,15.89,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS.ap_unter_2500,5.24,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS.lp_ab_2500,141.97,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS.ap_ab_2500,0.19,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.lp_unter_2500,14.03,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.ap_unter_2500,6.00,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.lp_ab_2500,159.48,am Bild des Originals abgelesen
+10001189,1ce320c97383,MS_NS.ap_ab_2500,0.18,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.lp_unter_2500,12.93,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.ap_unter_2500,6.34,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.lp_ab_2500,110.66,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.ap_ab_2500,2.43,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.slp_grundpreis,78,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.slp_arbeitspreis,5.93,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul1_reduzierung,111.69,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul2_arbeitspreis,2.37,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul3_standard,5.93,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul3_hoch,8.07,am Bild des Originals abgelesen
+10001189,1ce320c97383,NS.modul3_niedrig,1.19,am Bild des Originals abgelesen
+10001189,1ce320c97383,windows.high,"1,4 17:00-21:00",am Bild des Originals abgelesen
+10001189,1ce320c97383,windows.low,"1,4 00:00-06:00",am Bild des Originals abgelesen
+10001194,58821181b6d7,HS_MS.lp_unter_2500,12.76,am Bild des Originals abgelesen
+10001194,58821181b6d7,HS_MS.ap_unter_2500,5.23,am Bild des Originals abgelesen
+10001194,58821181b6d7,HS_MS.lp_ab_2500,137.10,am Bild des Originals abgelesen
+10001194,58821181b6d7,HS_MS.ap_ab_2500,0.26,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS.lp_unter_2500,16.49,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS.ap_unter_2500,6.58,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS.lp_ab_2500,170.94,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS.ap_ab_2500,0.40,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS_NS.lp_unter_2500,20.51,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS_NS.ap_unter_2500,7.15,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS_NS.lp_ab_2500,176.54,am Bild des Originals abgelesen
+10001194,58821181b6d7,MS_NS.ap_ab_2500,0.91,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.lp_unter_2500,25.54,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.ap_unter_2500,7.84,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.lp_ab_2500,182.64,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.ap_ab_2500,1.56,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.slp_grundpreis,65,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.slp_arbeitspreis,7.43,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.modul1_reduzierung,122.95,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.modul2_arbeitspreis,2.97,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.modul3_standard,7.43,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.modul3_hoch,9.96,am Bild des Originals abgelesen
+10001194,58821181b6d7,NS.modul3_niedrig,1.03,am Bild des Originals abgelesen
+10001194,58821181b6d7,windows.high,"1,2,3,4 06:00-10:00",am Bild des Originals abgelesen
+10001194,58821181b6d7,windows.high,"1,2,3,4 17:00-24:00",am Bild des Originals abgelesen
+10001194,58821181b6d7,windows.low,"1,2,3,4 00:00-06:00",am Bild des Originals abgelesen
+10001244,4dbd31779a39,,,wie gedruckt
+10001248,a319cd52cce1,NS.lp_unter_2500,22.85,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.ap_unter_2500,9.51,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.lp_ab_2500,182.01,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.ap_ab_2500,3.14,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.lp_monat,30.34,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.ap_monat,3.14,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.slp_grundpreis,62.76,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.slp_arbeitspreis,5.59,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.modul1_reduzierung,109.15,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.modul2_arbeitspreis,2.24,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.modul3_standard,5.59,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.modul3_hoch,9.06,am Bild des Originals abgelesen
+10001248,a319cd52cce1,NS.modul3_niedrig,1.35,am Bild des Originals abgelesen
+10001248,a319cd52cce1,windows.high,"1,4 16:00-21:00",am Bild des Originals abgelesen
+10001248,a319cd52cce1,windows.low,"1,4 23:00-05:00",am Bild des Originals abgelesen
+10001252,ad21cd570db6,NS.slp_grundpreis,105,Preis ohne Kommunalrabatt
+10001252,ad21cd570db6,NS.slp_arbeitspreis,7.87,Preis ohne Kommunalrabatt
+10001258,51054eda305c,NS.slp_grundpreis,56,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.slp_arbeitspreis,9.87,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul1_reduzierung,141.26,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul2_arbeitspreis,3.95,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul3_standard,9.87,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul3_hoch,13.44,am Bild des Originals abgelesen
+10001258,51054eda305c,NS.modul3_niedrig,1.97,am Bild des Originals abgelesen
+10001258,51054eda305c,windows.high,"1,4 17:00-21:00",am Bild des Originals abgelesen
+10001258,51054eda305c,windows.low,"1,4 00:00-06:00",am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.lp_unter_2500,18.18,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.ap_unter_2500,5.27,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.lp_ab_2500,145.09,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS.ap_ab_2500,0.20,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.lp_unter_2500,23.50,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.ap_unter_2500,6.86,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.lp_ab_2500,179.10,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,MS_NS.ap_ab_2500,0.64,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.lp_unter_2500,23.05,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.ap_unter_2500,8.49,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.lp_ab_2500,133.56,am Bild des Originals abgelesen
+10001258,939b0d6c2c52,NS.ap_ab_2500,4.07,am Bild des Originals abgelesen
+10001294,b793b093ca78,NS.slp_grundpreis,39.9675,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.slp_arbeitspreis,9.45,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul1_reduzierung,138.116,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul2_arbeitspreis,3.78,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul3_standard,9.45,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul3_hoch,14.31,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,NS.modul3_niedrig,3.78,"Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,windows.high,"1,4 17:15-20:00","Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001294,b793b093ca78,windows.low,"1,4 01:15-06:15","Preise je Tag bzw. in EUR/kWh gedruckt, umgerechnet"
+10001338,077f9fc1a187,,,wie gedruckt
+10001366,df6d0cc639fa,,,"Niedertarif im Blatt gleich dem Hochtarif, vermutlich Druckfehler des Betreibers"
+10001369,f08d4fbe4468,,,wie gedruckt
+10001385,66628d99e9f8,operator,,Stromversorgung Greding ist der Netzbetrieb der Raiffeisenbank Altmühl-Jura eG
+10001398,a9336db91890,,,wie gedruckt
+10001402,e0e5a20917c7,NS.slp_arbeitspreis,12.61,"4,41 und 23,77 sind Modul 3"
+10001402,e0e5a20917c7,NS.modul3_standard,12.61,"4,41 und 23,77 sind Modul 3"
+10001402,e0e5a20917c7,NS.modul3_hoch,23.77,"4,41 und 23,77 sind Modul 3"
+10001402,e0e5a20917c7,NS.modul3_niedrig,4.41,"4,41 und 23,77 sind Modul 3"
+10001405,b3bd7a2dd624,windows.high,"1,2,3,4 17:00-22:00","Seite 2, alle Quartale"
+10001405,b3bd7a2dd624,windows.low,"1,2,3,4 10:00-14:00","Seite 2, alle Quartale"
+10001406,1905d2b44b5f,,,im Blatt so gedruckt
+10001419,73da7545f5d8,,,im Blatt so gedruckt
+10001454,2d6786edd1d6,,,wie gedruckt
+10001465,aa27dea8bc61,MS.ap_unter_2500,7.05,Spalte im Blatt als Grundpreis überschrieben
+10001465,aa27dea8bc61,MS_NS.ap_unter_2500,9.12,Spalte im Blatt als Grundpreis überschrieben
+10001465,aa27dea8bc61,NS.ap_unter_2500,9.43,Spalte im Blatt als Grundpreis überschrieben
+10001471,033654c33d29,MS.lp_unter_2500,14.35,Preisblatt 1
+10001471,033654c33d29,MS.ap_unter_2500,5,Preisblatt 1
+10001471,033654c33d29,MS.lp_ab_2500,131.42,Preisblatt 1
+10001471,033654c33d29,MS.ap_ab_2500,0.32,Preisblatt 1
+10001486,8b4e187fb080,windows.high,"1,4 14:00-19:00",mit dem Original verglichen; Hoch- und Niedertarif gelten 01.10.-31.03.
+10001486,8b4e187fb080,windows.low,"1,4 03:00-05:00",
+10001505,ad1064942202,MS.lp_unter_2500,17.33,am Bild des Originals abgelesen
+10001505,ad1064942202,MS.ap_unter_2500,5.38,am Bild des Originals abgelesen
+10001505,ad1064942202,MS.lp_ab_2500,143.40,am Bild des Originals abgelesen
+10001505,ad1064942202,MS.ap_ab_2500,0.34,am Bild des Originals abgelesen
+10001505,ad1064942202,MS.lp_monat,23.90,am Bild des Originals abgelesen
+10001505,ad1064942202,MS.ap_monat,0.34,am Bild des Originals abgelesen
+10001505,ad1064942202,MS_NS.lp_unter_2500,18.36,am Bild des Originals abgelesen
+10001505,ad1064942202,MS_NS.ap_unter_2500,5.88,am Bild des Originals abgelesen
+10001505,ad1064942202,MS_NS.lp_ab_2500,149.77,am Bild des Originals abgelesen
+10001505,ad1064942202,MS_NS.ap_ab_2500,0.62,am Bild des Originals abgelesen
+10001505,ad1064942202,MS_NS.lp_monat,24.96,am Bild des Originals abgelesen
+10001505,ad1064942202,MS_NS.ap_monat,0.62,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.lp_unter_2500,18.78,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.ap_unter_2500,6.36,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.lp_ab_2500,155.15,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.ap_ab_2500,0.91,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.lp_monat,25.86,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.ap_monat,0.91,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.slp_grundpreis,70,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.slp_arbeitspreis,5.64,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.modul1_reduzierung,109.53,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.modul2_arbeitspreis,2.25,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.modul3_standard,5.64,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.modul3_hoch,9.02,am Bild des Originals abgelesen
+10001505,ad1064942202,NS.modul3_niedrig,1.83,am Bild des Originals abgelesen
+10001505,ad1064942202,windows.high,"1,4 07:00-09:00",am Bild des Originals abgelesen
+10001505,ad1064942202,windows.high,"1,4 17:00-19:00",am Bild des Originals abgelesen
+10001505,ad1064942202,windows.low,"1,4 22:00-06:00",am Bild des Originals abgelesen
+10001509,0974e37cf92d,,,wie gedruckt
+10001553,7b474461b18d,NS.modul3_standard,7.76,Seite 3
+10001553,7b474461b18d,NS.modul3_hoch,10.26,Seite 3
+10001553,7b474461b18d,NS.modul3_niedrig,3.07,Seite 3
+10001596,0aae7f5f5290,operator,,ab 01.01.2027 ist die Stadtwerke Bad Dürkheim GmbH Netzbetreiber (Fusion)
+10001598,ac4f3f9ea913,,,PDF-Text verwürfelt; Rechenproben der Preise stimmen
+10001611,6e204d895538,,,wie gedruckt
+10001623,873693e2a8e4,operator,,netzplus pachtet und betreibt das Netz ab 01.01.2027 (Hinweis auf eg-oesterweg.de)
+10001623,873693e2a8e4,windows.quartale,"3,4",Tabelle zur Gültigkeit der Tarifstufen
+10001667,2903beec5d19,NS.lp_ab_2500,173.39,"Preisblatt Seite 3, ohne Kommunalrabatt"
+10001667,2903beec5d19,NS.ap_ab_2500,2.26,"Preisblatt Seite 3, ohne Kommunalrabatt"
+10001667,2903beec5d19,NS.slp_grundpreis,80,"Preisblatt Seite 3, ohne Kommunalrabatt"
+10001667,2903beec5d19,NS.slp_arbeitspreis,8.82,"Preisblatt Seite 3, ohne Kommunalrabatt"
+10001677,2c38d97c76f6,,,wie gedruckt
+10001683,fb932cd562d3,operator,,ab 01.01.2027 gilt laut ENRO das Preisblatt der E.DIS Netz GmbH
+10001705,a29af333efbe,,,wie gedruckt
+10001714,0a6d563eb44b,NS.ap_monat,4.47,"Tippfehler im Original: 447 statt 4,47 ct/kWh"
+10001725,247a4c6a7b81,,,am Bild des Originals abgelesen
+10001813,88dafe386a16,MS_NS.lp_unter_2500,3.56,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
+10001813,88dafe386a16,MS_NS.ap_unter_2500,4.95,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
+10001813,88dafe386a16,MS_NS.lp_ab_2500,107.12,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
+10001813,88dafe386a16,MS_NS.ap_ab_2500,0.81,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
+10001813,88dafe386a16,MS_NS.lp_monat,17.85,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
+10001813,88dafe386a16,MS_NS.ap_monat,0.81,"Umspannung ohne Ebene gedruckt, steht zwischen MS und NS"
+10001817,4907e4fbb92c,operator,,Rheinische NETZGesellschaft heißt jetzt RheinNetz GmbH
+10001868,edf7eb560ca1,MS.lp_unter_2500,33.69,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,MS.ap_unter_2500,5.86,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,MS.lp_ab_2500,117.43,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,MS.ap_ab_2500,2.51,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,MS_NS.lp_unter_2500,34.81,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,MS_NS.ap_unter_2500,7.01,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,MS_NS.lp_ab_2500,120.09,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,MS_NS.ap_ab_2500,3.6,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.lp_unter_2500,41.35,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.ap_unter_2500,7.96,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.lp_ab_2500,103.57,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.ap_ab_2500,5.47,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.slp_grundpreis,80,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.slp_arbeitspreis,7.72,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.modul3_standard,7.72,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.modul3_hoch,9.4,netto; daneben steht der Bruttopreis
+10001868,edf7eb560ca1,NS.modul3_niedrig,3.09,netto; daneben steht der Bruttopreis
+10001870,e2b29753db1a,NS.slp_grundpreis,88,bei jährlicher Rechnung
+10001877,506c3e814088,,,wie gedruckt
+10001910,a85e6abc0449,,,wie gedruckt
+10002953,d6d113b8129b,NS.slp_grundpreis,42,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.slp_arbeitspreis,6.90,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul1_reduzierung,118.98,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul2_arbeitspreis,2.76,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul3_standard,6.90,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul3_hoch,10.35,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002953,d6d113b8129b,NS.modul3_niedrig,2.63,"Preistabelle und Module nennen 6,90; die Vergleichstabelle auf Seite 3 nennt 6,60"
+10002977,0e4963307ead,,,wie gedruckt
+10003005,8ae5c4c249ec,,,wie gedruckt
+10003013,eda7656864fc,MS.lp_ab_2500,98.28,Preisblatt 1; die anderen Werte gelten für Sonderfälle
+10003013,eda7656864fc,MS.ap_ab_2500,1.18,Preisblatt 1; die anderen Werte gelten für Sonderfälle
+10003013,eda7656864fc,MS_NS.lp_ab_2500,112.48,Preisblatt 1; die anderen Werte gelten für Sonderfälle
+10003013,eda7656864fc,MS_NS.ap_ab_2500,1.33,Preisblatt 1; die anderen Werte gelten für Sonderfälle
+10003013,eda7656864fc,NS.lp_ab_2500,106.51,Preisblatt 1; die anderen Werte gelten für Sonderfälle
+10003013,eda7656864fc,NS.ap_ab_2500,1.94,Preisblatt 1; die anderen Werte gelten für Sonderfälle
+10003090,17bb40a157de,,,wie gedruckt
+10003096,a0f0ab6cb46a,windows.high,"1,4 11:30-13:30",am Bild des Originals abgelesen
+10003096,a0f0ab6cb46a,windows.low,"1,4 00:00-04:30",am Bild des Originals abgelesen
+10003099,642bb8bf973c,,,wie gedruckt
+10003104,e030c8d3c2d2,,,so gedruckt; Industrienetz ohne Preise für Kunden ohne Leistungsmessung
+10003168,ca57c4d50ca6,,,HS/MS unter 2.500 h im Blatt mit Strich
+10003172,a2eb4bd6f3fd,,,Monatspreis ist im Blatt so hoch wie der Jahrespreis unter 2.500 h
+10003223,87d9f441f9a0,NS.modul2_arbeitspreis,,"10,26 ist der Hochtarif Modul 3"
+10003223,87d9f441f9a0,NS.modul3_hoch,10.26,"10,26 ist der Hochtarif Modul 3"
+10003223,87d9f441f9a0,NS.modul3_standard,7.8,"10,26 ist der Hochtarif Modul 3"
+10003223,87d9f441f9a0,NS.modul3_niedrig,3.12,"10,26 ist der Hochtarif Modul 3"
+10003235,19d76c7d6d41,,,wie gedruckt
+10003284,af7647ee8a78,windows.quartale,"1,2,3,4",Tabelle zur Gültigkeit der Tarifstufen
+10003426,a62b257f9f3d,MS.ap_ab_2500,0.69,"im PDF als 0,6 9 gesetzt"
+10003426,a62b257f9f3d,MS.ap_monat,0.69,"im PDF als 0,6 9 gesetzt"
+10003619,3db56b437101,,,wie gedruckt
+10003707,09a2527872d8,,,im Blatt so gedruckt
+10006795,9ec05cd7e959,,,wie gedruckt
+10006808,6bb94e6e34a0,NS.ap_ab_2500,3.61,"6,3307 ist der Preis für Straßenbeleuchtung"
+10007071,dfcf167ce06a,,,wie gedruckt
+10007117,704b3d1a62d9,,,wie gedruckt
+10011049,2ada0c9761b0,NS.slp_grundpreis,80,"0,00 gilt für Modul 2"
+10011049,2ada0c9761b0,NS.slp_arbeitspreis,5.48,"0,00 gilt für Modul 2"
+10011288,f06bc0a5f07e,,,Hoch- und Niedertarif im Blatt gleich dem Arbeitspreis
+10011648,d78e4574aa15,HS.lp_unter_2500,6.28,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.ap_unter_2500,3.65,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.lp_ab_2500,86.34,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.ap_ab_2500,0.45,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.lp_monat,14.39,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS.ap_monat,0.45,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.lp_unter_2500,9.66,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.ap_unter_2500,3.77,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.lp_ab_2500,68.39,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.ap_ab_2500,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.lp_monat,11.40,am Bild des Originals abgelesen
+10011648,d78e4574aa15,HS_MS.ap_monat,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.lp_unter_2500,43.70,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.ap_unter_2500,2.63,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.lp_ab_2500,65.93,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.ap_ab_2500,1.74,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.lp_monat,10.99,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS.ap_monat,1.74,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.lp_unter_2500,46.87,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.ap_unter_2500,3.94,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.lp_ab_2500,109.83,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.ap_ab_2500,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.lp_monat,18.30,am Bild des Originals abgelesen
+10011648,d78e4574aa15,MS_NS.ap_monat,1.42,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.lp_unter_2500,50.75,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.ap_unter_2500,5.57,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.lp_ab_2500,164.67,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.ap_ab_2500,1.02,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.lp_monat,27.44,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.ap_monat,1.02,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.modul1_reduzierung,829.75,am Bild des Originals abgelesen
+10011648,d78e4574aa15,NS.modul2_arbeitspreis,0.41,am Bild des Originals abgelesen
+10011649,ece893a2e5cc,windows.quartale,"1,2,3,4",Tabelle zur Gültigkeit der Tarifstufen
+10012048,d5d4d9459832,NS.ap_ab_2500,2.14,"10,07 ist der Preis für Straßenbeleuchtung"
+10012181,4b7f7c0a4cd3,,,wie gedruckt
+10012372,8f5a03104842,,,"Niedertarif 0,42 so gedruckt"
+10014021,873693e2a8e4,windows.quartale,"3,4",Tabelle zur Gültigkeit der Tarifstufen

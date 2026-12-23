@@ -1,0 +1,380 @@
+{
+ "operator_id": "10001893",
+ "operator": "inetz GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:08:02+00:00",
+ "document": {
+  "url": "https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/20270101_Preisblatt____14a_EnWG.pdf",
+  "sha256": "3a640520d5cf7a8a12935e68d6b2e2942b114c47a6f7676dad5db6c000b23199",
+  "pages": "2",
+  "fetched_at": "2026-12-22T16:58:19+00:00"
+ },
+ "info": {
+  "operator_name": "inetz GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": 118.23,
+   "modul2_arbeitspreis": 2.72,
+   "modul3_standard": 6.8,
+   "modul3_hoch": 9.53,
+   "modul3_niedrig": 2.72,
+   "pages": [
+    1,
+    2
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,00 (Mindestgrenze des zu zahlenden Netzentgelts, kein eigener Ta)",
+   "page": 1
+  },
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "118,23",
+   "unit": "€/a",
+   "label": "Maximale Reduzierung, netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 118.23,
+   "amount_std": 118.23,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "140,69",
+   "unit": "€/a",
+   "label": "Maximale Reduzierung, brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 140.69,
+   "amount_std": 140.69,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,72",
+   "unit": "Cent/kWh",
+   "label": "Prozentual reduzierter Arbeitspreis, netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Separater Zähler und technischer Zählpunkt; separat abgerechnet",
+   "amount": 2.72,
+   "amount_std": 2.72,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,24",
+   "unit": "Cent/kWh",
+   "label": "Prozentual reduzierter Arbeitspreis, brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Separater Zähler und technischer Zählpunkt; separat abgerechnet",
+   "amount": 3.24,
+   "amount_std": 3.24,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "9,53",
+   "unit": "Cent/kWh",
+   "label": "Hochlasttarifstufe (HT), netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "1. und 4. Quartal",
+   "amount": 9.53,
+   "amount_std": 9.53,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "11,34",
+   "unit": "Cent/kWh",
+   "label": "Hochlasttarifstufe (HT), brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "1. und 4. Quartal",
+   "amount": 11.34,
+   "amount_std": 11.34,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "6,80",
+   "unit": "Cent/kWh",
+   "label": "Standardtarifstufe (ST), netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Im übrigen Zeitraum gilt die Standardtarifstufe",
+   "amount": 6.8,
+   "amount_std": 6.8,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "8,09",
+   "unit": "Cent/kWh",
+   "label": "Standardtarifstufe (ST), brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Im übrigen Zeitraum gilt die Standardtarifstufe",
+   "amount": 8.09,
+   "amount_std": 8.09,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "2,72",
+   "unit": "Cent/kWh",
+   "label": "Niedriglasttarifstufe (NT), netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "1. und 4. Quartal",
+   "amount": 2.72,
+   "amount_std": 2.72,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "3,24",
+   "unit": "Cent/kWh",
+   "label": "Niedriglasttarifstufe (NT), brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "1. und 4. Quartal",
+   "amount": 3.24,
+   "amount_std": 3.24,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "4,02",
+   "unit": "Cent/kWh",
+   "label": "Arbeitspreis Bestandsanlagen, netto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Vereinbarung vor dem 1. Januar 2024; längstens bis 31. Dezember 2028; Nachtstromspeicherheizung: für die Dauer des unveränderten Betriebs",
+   "amount": 4.02,
+   "amount_std": 4.02,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "4,78",
+   "unit": "Cent/kWh",
+   "label": "Arbeitspreis Bestandsanlagen, brutto",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Vereinbarung vor dem 1. Januar 2024; längstens bis 31. Dezember 2028; Nachtstromspeicherheizung: für die Dauer des unveränderten Betriebs",
+   "amount": 4.78,
+   "amount_std": 4.78,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [
+  {
+   "page": 1,
+   "value": "0,00",
+   "reason": "Mindestgrenze des zu zahlenden Netzentgelts, kein eigener Tarifpreis"
+  }
+ ],
+ "values_on_pages": 13,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "16:45",
+   "end": "18:45"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "01:15",
+   "end": "05:15"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "05:15",
+   "end": "16:45"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "18:45",
+   "end": "01:15"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 12024,
+   "output": 1964,
+   "thinking": 818
+  }
+ }
+}

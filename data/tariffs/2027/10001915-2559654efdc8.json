@@ -1,0 +1,158 @@
+{
+ "operator_id": "10001915",
+ "operator": "N-ERGIE Netz GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:08:11+00:00",
+ "document": {
+  "url": "https://n-ergieprod-media.e-spirit.cloud/51da8e45-3cd6-4d06-9474-5435c5877efc/Dokumente/Produktiv/Unser-Netz/Strom/Netzentgelte/NE-Strom-2027-end/N_Preisblatt2_KoL_2027_fin.pdf",
+  "sha256": "2559654efdc8104a3d89155fa80b07ddd461696dfc875bd3a2621005bec453b8",
+  "pages": "1",
+  "fetched_at": "2026-12-22T16:58:21+00:00"
+ },
+ "info": {
+  "operator_name": "N-ERGIE Netz GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 100.0,
+   "slp_arbeitspreis": 5.39,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "hint",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "100,00",
+   "unit": "€/a",
+   "label": "Grundbetrag netto",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Kunden ohne registrierende Lastgangmessung; Jahresverbrauch bis zu 100.000 kWh",
+   "amount": 100.0,
+   "amount_std": 100.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "119,00",
+   "unit": "€/a",
+   "label": "Grundbetrag brutto",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Kunden ohne registrierende Lastgangmessung; Jahresverbrauch bis zu 100.000 kWh",
+   "amount": 119.0,
+   "amount_std": 119.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "5,39",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis netto",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Kunden ohne registrierende Lastgangmessung; Jahresverbrauch bis zu 100.000 kWh",
+   "amount": 5.39,
+   "amount_std": 5.39,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "6,42",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis brutto",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Kunden ohne registrierende Lastgangmessung; Jahresverbrauch bis zu 100.000 kWh",
+   "amount": 6.42,
+   "amount_std": 6.42,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 4,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 1,
+   "input": 4203,
+   "output": 648,
+   "thinking": 205
+  }
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "operator_id": "10000391",
+ "operator": "Stadtwerke Marburg GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T08:57:54+00:00",
+ "document": {
+  "url": "https://www.stadtwerke-marburg.de/fileadmin/user_upload/Seiteninhalte/Strom/Netznutzungsentgelte/2027/NE_Strom_SLP_Kd._2027.pdf",
+  "sha256": "37fb969d61245ff45087e81b63a9569a86837c11b2353c27bf075e4308be3302",
+  "pages": "1",
+  "fetched_at": "2026-12-22T08:41:23+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Marburg GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 70.0,
+   "slp_arbeitspreis": 5.99,
+   "modul1_reduzierung": 112.15,
+   "modul2_arbeitspreis": 2.4,
+   "modul3_standard": 5.99,
+   "modul3_hoch": 8.7,
+   "modul3_niedrig": 2.1,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "70,00",
+   "unit": "€/a",
+   "label": "Entnahme ohne Leistungsmessung – Grundpreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 70.0,
+   "amount_std": 70.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "5,99",
+   "unit": "ct/kWh",
+   "label": "Entnahme ohne Leistungsmessung – Arbeitspreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 5.99,
+   "amount_std": 5.99,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,37",
+   "unit": "ct/kWh",
+   "label": "Bestandsanlagen Speicherheizung – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "storage_heating",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Inbetriebnahme vor dem 01.01.2024; keine ausdrückliche Entscheidung für Modul 1 oder 2",
+   "amount": 2.37,
+   "amount_std": 2.37,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,37",
+   "unit": "ct/kWh",
+   "label": "Bestandsanlagen Elektro-Wärmepumpen – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "heat_pump",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Inbetriebnahme vor dem 01.01.2024; keine ausdrückliche Entscheidung für Modul 1 oder 2",
+   "amount": 2.37,
+   "amount_std": 2.37,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,37",
+   "unit": "ct/kWh",
+   "label": "Bestandsanlagen Elektromobilität – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "ev",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Inbetriebnahme vor dem 01.01.2024; keine ausdrückliche Entscheidung für Modul 1 oder 2",
+   "amount": 2.37,
+   "amount_std": 2.37,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "112,15",
+   "unit": "€/a",
+   "label": "Modul 1 – pauschaler Rabatt",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Steuerbare Verbrauchseinrichtungen mit Inbetriebnahme ab dem 01.01.2024; pauschale Reduzierung höchstens bis zu einem Netzentgelt von 0 €",
+   "amount": 112.15,
+   "amount_std": 112.15,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,40",
+   "unit": "ct/kWh",
+   "label": "Modul 2 – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Steuerbare Verbrauchseinrichtungen mit Inbetriebnahme ab dem 01.01.2024",
+   "amount": 2.4,
+   "amount_std": 2.4,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,10",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – NT-Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Nur in Verbindung mit Modul 1; Niedriglasttarif 22:00–06:00, Quartal 1–4 (01.01.–31.12.)",
+   "amount": 2.1,
+   "amount_std": 2.1,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "5,99",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – ST-Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Nur in Verbindung mit Modul 1; Standardtarif 06:00–08:30, 13:30–17:00 und 19:30–22:00, Quartal 1–4 (01.01.–31.12.)",
+   "amount": 5.99,
+   "amount_std": 5.99,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "8,70",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – HT-Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Nur in Verbindung mit Modul 1; Hochlasttarif 08:30–13:30 und 17:00–19:30, Quartal 1–4 (01.01.–31.12.)",
+   "amount": 8.7,
+   "amount_std": 8.7,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 10,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "08:30",
+   "end": "13:30"
+  },
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "17:00",
+   "end": "19:30"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "22:00",
+   "end": "06:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "06:00",
+   "end": "08:30"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "13:30",
+   "end": "17:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "19:30",
+   "end": "22:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 8124,
+   "output": 1832,
+   "thinking": 879
+  }
+ }
+}

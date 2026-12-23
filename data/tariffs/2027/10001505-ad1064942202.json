@@ -1,0 +1,456 @@
+{
+ "operator_id": "10001505",
+ "operator": "Elektrizitätswerk Goldbach-Hösbach GmbH & Co. KG",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T15:45:23+00:00",
+ "document": {
+  "url": "https://www.enwg-veroeffentlichungen.de/goldbach/Netze/Stromnetz/Netzzugang-Entgelte/Netzentgelte-Strom-2027-vorlaeufig.pdf",
+  "sha256": "ad10649422028eccb27b6d72822a27c07973f1f0ad1e519ac138ea7655a9515e",
+  "pages": "2",
+  "fetched_at": "2026-12-22T15:33:53+00:00"
+ },
+ "info": {
+  "operator_name": "Elektrizitätswerk Goldbach-Hösbach GmbH & Co. KG",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 17.33,
+   "ap_unter_2500": 5.38,
+   "lp_ab_2500": 143.4,
+   "ap_ab_2500": 0.34,
+   "lp_monat": 23.9,
+   "ap_monat": 0.34,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 18.36,
+   "ap_unter_2500": 5.88,
+   "lp_ab_2500": 149.77,
+   "ap_ab_2500": 0.62,
+   "lp_monat": 24.96,
+   "ap_monat": 0.62,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 18.78,
+   "ap_unter_2500": 6.36,
+   "lp_ab_2500": 155.15,
+   "ap_ab_2500": 0.91,
+   "lp_monat": 25.86,
+   "ap_monat": 0.91,
+   "slp_grundpreis": 70.0,
+   "slp_arbeitspreis": 5.64,
+   "modul1_reduzierung": 109.53,
+   "modul2_arbeitspreis": 2.25,
+   "modul3_standard": 5.64,
+   "modul3_hoch": 9.02,
+   "modul3_niedrig": 1.83,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'17,33' (Mittelspannung, Jahresleistungspreis, unter 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,38' (Mittelspannung, Jahresarbeitspreis, unter 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'143,40' (Mittelspannung, Jahresleistungspreis, ab 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,34' (Mittelspannung, Jahresarbeitspreis, ab 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'23,90' (Mittelspannung, Monatsleistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,34' (Mittelspannung, Monatsarbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'18,36' (Umspannung MS/NS, Jahresleistungspreis, unter 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,88' (Umspannung MS/NS, Jahresarbeitspreis, unter 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'149,77' (Umspannung MS/NS, Jahresleistungspreis, ab 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,62' (Umspannung MS/NS, Jahresarbeitspreis, ab 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'24,96' (Umspannung MS/NS, Monatsleistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,62' (Umspannung MS/NS, Monatsarbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'18,78' (Niederspannung, Jahresleistungspreis, unter 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,36' (Niederspannung, Jahresarbeitspreis, unter 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'155,15' (Niederspannung, Jahresleistungspreis, ab 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,91' (Niederspannung, Jahresarbeitspreis, ab 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,86' (Niederspannung, Monatsleistungspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,91' (Niederspannung, Monatsarbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'43,32' (Netzreservekapazität, Mittelspannung, bis 200 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'51,99' (Netzreservekapazität, Mittelspannung, 200 bis 400 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'60,65' (Netzreservekapazität, Mittelspannung, bis 600 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'50,99' (Netzreservekapazität, Umspannung MS/NS, bis 200 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'61,19' (Netzreservekapazität, Umspannung MS/NS, 200 bis 400 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'71,38' (Netzreservekapazität, Umspannung MS/NS, bis 600 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'58,68' (Netzreservekapazität, Niederspannung, bis 200 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'70,41' (Netzreservekapazität, Niederspannung, 200 bis 400 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'82,15' (Netzreservekapazität, Niederspannung, bis 600 h) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'70,00' (Haushalt/Kleingewerbe, Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,54' (Haushalt/Kleingewerbe, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,00' (Elektro-Speicherheizungen, Altverträge bis 2023, Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,49' (Elektro-Speicherheizungen, Altverträge bis 2023, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,00' (Wärmepumpen, Altverträge bis 2023, Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,49' (Wärmepumpen, Altverträge bis 2023, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,00' (Ladestationen Elektromobile, Altverträge bis 2023, Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,49' (Ladestationen Elektromobile, Altverträge bis 2023, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'70,00' (Modul 1, Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,64' (Modul 1, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'-109,53' (Modul 1, pauschale Reduktion) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,00' (Modul 2, Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,25' (Modul 2, Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'70,00' (Modul 3, Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'9,02' (Modul 3, Arbeitspreis HT) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,83' (Modul 3, Arbeitspreis NT) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,64' (Modul 3, Arbeitspreis ST) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'-109,53' (Modul 3, pauschale Reduktion) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'333,30' (MS-Lastprofilzähler – MSB gesamt) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'230,00' (MS-Wandlerersatz – MSB gesamt) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'333,50' (NS-Lastprofilzähler – MSB gesamt) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,00' (NS-Wandlerersatz RLM – MSB gesamt) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,90' (kME Einrichtungszähler Eintarif – MSB gesamt) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'24,60' (kME Einrichtungszähler Zweitarif – MSB gesamt) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,00' (NS-Wandlerersatz SLP – MSB) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'7,00' (Schaltgerät oder Rundsteuerempfänger – MSB) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "no_text",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
+   "page": null
+  }
+ ],
+ "prices": [],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 0,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "07:00",
+   "end": "09:00"
+  },
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "22:00",
+   "end": "06:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 11101,
+   "output": 8128,
+   "thinking": 3029
+  }
+ }
+}

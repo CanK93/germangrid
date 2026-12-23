@@ -1,0 +1,137 @@
+{
+ "operator_id": "10000202",
+ "operator": "infra fürth GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T16:46:37+00:00",
+ "document": {
+  "url": "https://www.infra-fuerth.de/files/documents/pflichtveroeffentlichungen/strom/entgelte/Preisblatt_fuer_Entnahmestellen_ohne_Leistungsmessung__SLP.pdf",
+  "sha256": "89ce824ebd339f32fa4670993b84739eb884acd1d730f2b651212a5c22ea8b2b",
+  "pages": "1",
+  "fetched_at": "2026-12-22T16:41:44+00:00"
+ },
+ "info": {
+  "operator_name": "infra fürth gmbh",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 123.14,
+   "slp_arbeitspreis": 5.44,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "hint",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "123,14",
+   "unit": "€/a",
+   "label": "Niederspannung – Grundpreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 123.14,
+   "amount_std": 123.14,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "5,44",
+   "unit": "ct/kWh",
+   "label": "Niederspannung – Arbeitspreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 5.44,
+   "amount_std": 5.44,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,18",
+   "unit": "ct/kWh",
+   "label": "Niederspannung – Arbeitspreis Raumheizungssonderkunden",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Leistung < 30 kW; Bestandsanlagen vor 01.01.2024; NT: Montag–Freitag 22–6 Uhr, Samstag 13–24 Uhr, Sonn- und gesetzliche Feiertage in Fürth durchgehend bis 6 Uhr des folgenden Tages; Doppeltarifzähler erforderlich",
+   "amount": 2.18,
+   "amount_std": 2.18,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 3,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 8139,
+   "output": 550,
+   "thinking": 851
+  }
+ }
+}

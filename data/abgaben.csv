@@ -1,0 +1,6 @@
+abgabe,gruppe,gueltig_ab,gueltig_bis,wert,einheit,quelle
+KWKG-Umlage,normal,2027-01-01,2028-01-01,0.451,ct/kWh,https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/energie/strompreis-umlagen/
+Offshore-Netzumlage,normal,2027-01-01,2028-01-01,1.143,ct/kWh,https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/energie/strompreis-umlagen/
+Aufschlag besondere Netznutzung,bis 1 GWh,2027-01-01,2028-01-01,2.027,ct/kWh,https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/energie/strompreis-umlagen/
+Aufschlag besondere Netznutzung,über 1 GWh,2027-01-01,2028-01-01,0.05,ct/kWh,https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/energie/strompreis-umlagen/
+Aufschlag besondere Netznutzung,"über 1 GWh, stromintensiv",2027-01-01,2028-01-01,0.025,ct/kWh,https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/energie/strompreis-umlagen/

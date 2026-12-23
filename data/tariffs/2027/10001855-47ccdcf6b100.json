@@ -1,0 +1,258 @@
+{
+ "operator_id": "10001855",
+ "operator": "Stadtwerke Gotha Netz GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:06:07+00:00",
+ "document": {
+  "url": "https://www.gothaer-stadtwerke-netz.de/_Resources/Persistent/1/f/5/6/1f56a7a6166f5548594be3d806cca08088f18144/NNE%20GSWN%20Strom%20Preisblatt_3%20%20MLP%20mLM%20012027%20voraus.pdf",
+  "sha256": "47ccdcf6b10009396af94318f48635728ca3a92402a5482ce5b4c8a8733838a3",
+  "pages": "1",
+  "fetched_at": "2026-12-22T16:58:18+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Gotha Netz GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": 15.55,
+   "ap_monat": 1.35,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": 23.13,
+   "ap_monat": 2.01,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": 26.08,
+   "ap_monat": 4.15,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "level_mismatch",
+   "message": "MS: Monatspreise, aber keine Jahrespreise für diese Ebene",
+   "page": 1
+  },
+  {
+   "severity": "error",
+   "code": "level_mismatch",
+   "message": "MS_NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
+   "page": 1
+  },
+  {
+   "severity": "error",
+   "code": "level_mismatch",
+   "message": "NS: Monatspreise, aber keine Jahrespreise für diese Ebene",
+   "page": 1
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "15,55",
+   "unit": "€/kW u. Monat",
+   "label": "Mittelspannung MS – Leistungspreis",
+   "category": "rlm_monthly",
+   "voltage": "MS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 15.55,
+   "amount_std": 15.55,
+   "unit_std": "EUR/kW/month",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "1,35",
+   "unit": "ct/kWh",
+   "label": "Mittelspannung MS – Arbeitspreis",
+   "category": "rlm_monthly",
+   "voltage": "MS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 1.35,
+   "amount_std": 1.35,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "23,13",
+   "unit": "€/kW u. Monat",
+   "label": "Umspannung MS/NS – Leistungspreis",
+   "category": "rlm_monthly",
+   "voltage": "MS_NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 23.13,
+   "amount_std": 23.13,
+   "unit_std": "EUR/kW/month",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,01",
+   "unit": "ct/kWh",
+   "label": "Umspannung MS/NS – Arbeitspreis",
+   "category": "rlm_monthly",
+   "voltage": "MS_NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.01,
+   "amount_std": 2.01,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "26,08",
+   "unit": "€/kW u. Monat",
+   "label": "Niederspannung NS – Leistungspreis",
+   "category": "rlm_monthly",
+   "voltage": "NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 26.08,
+   "amount_std": 26.08,
+   "unit_std": "EUR/kW/month",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "4,15",
+   "unit": "ct/kWh",
+   "label": "Niederspannung NS – Arbeitspreis",
+   "category": "rlm_monthly",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 4.15,
+   "amount_std": 4.15,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 6,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 1,
+   "input": 4038,
+   "output": 921,
+   "thinking": 209
+  }
+ }
+}

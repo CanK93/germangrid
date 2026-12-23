@@ -1,0 +1,252 @@
+{
+ "operator_id": "10001795",
+ "operator": "GeraNetz GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:05:44+00:00",
+ "document": {
+  "url": "https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2027/Preisblatt_2_a_Entnahme_fuer_steuerbare_Verbrauchseinrichtungen_Stand_01.01.27.pdf",
+  "sha256": "23b6402784c12673503fdc52eddacf8b1337262d89e857f8439fe308828ace4e",
+  "pages": "2",
+  "fetched_at": "2026-12-22T16:58:15+00:00"
+ },
+ "info": {
+  "operator_name": "GeraNetz GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": 113.88,
+   "modul2_arbeitspreis": 2.49,
+   "modul3_standard": 6.22,
+   "modul3_hoch": 7.4,
+   "modul3_niedrig": 2.49,
+   "pages": [
+    2
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 2
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "2,70",
+   "unit": "ct/kWh",
+   "label": "Elektro-Speicherheizungen, Niederspannung, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "storage_heating",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Ohne Leistungsmessung; Inbetriebnahmedatum vor dem 01. Januar 2024",
+   "amount": 2.7,
+   "amount_std": 2.7,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,70",
+   "unit": "ct/kWh",
+   "label": "Sonstige unterbrechbare Verbrauchseinrichtungen, Niederspannung, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Ohne Leistungsmessung; Inbetriebnahmedatum vor dem 01. Januar 2024",
+   "amount": 2.7,
+   "amount_std": 2.7,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "113,88",
+   "unit": "€/a",
+   "label": "Modul 1, Niederspannung, pauschale Reduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 113.88,
+   "amount_std": 113.88,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "2,49",
+   "unit": "ct/kWh",
+   "label": "Modul 2, Niederspannung, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.49,
+   "amount_std": 2.49,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "7,40",
+   "unit": "ct/kWh",
+   "label": "Modul 3, Hochlasttarifstufe (HT), Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Tarifzeiten gültig vom 1. Januar 2027 bis 31. März 2027 und vom 1. Oktober 2027 bis 31. Dezember 2027; Montag bis Sonntag und Feiertags",
+   "amount": 7.4,
+   "amount_std": 7.4,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "6,22",
+   "unit": "ct/kWh",
+   "label": "Modul 3, Standardlasttarifstufe (ST), Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Tarifzeiten gültig vom 1. Januar 2027 bis 31. März 2027 und vom 1. Oktober 2027 bis 31. Dezember 2027; Montag bis Sonntag und Feiertags",
+   "amount": 6.22,
+   "amount_std": 6.22,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "2,49",
+   "unit": "ct/kWh",
+   "label": "Modul 3, Niedriglasttarifstufe (NT), Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Tarifzeiten gültig vom 1. Januar 2027 bis 31. März 2027 und vom 1. Oktober 2027 bis 31. Dezember 2027; Montag bis Sonntag und Feiertags",
+   "amount": 2.49,
+   "amount_std": 2.49,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 7,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "11:00",
+   "end": "13:00"
+  },
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "16:30",
+   "end": "20:00"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "01:00",
+   "end": "05:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 10437,
+   "output": 1305,
+   "thinking": 630
+  }
+ }
+}

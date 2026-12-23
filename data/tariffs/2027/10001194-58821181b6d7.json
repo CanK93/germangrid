@@ -1,0 +1,736 @@
+{
+ "operator_id": "10001194",
+ "operator": "Stadtwerke Bernau GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T15:40:19+00:00",
+ "document": {
+  "url": "https://www.stadtwerke-bernau.de/_Resources/Persistent/d/2/c/9/d2c9cdb213abe414c683abeeb4525bb56c777e10/Preisblatt%20vorl%C3%A4ufige%20Netzentgelte%20Strom%202027%20Bernau.pdf",
+  "sha256": "58821181b6d776b9eaa803a60219c93eb67ba2eb364b7c27f74030c428c16e87",
+  "pages": "5",
+  "fetched_at": "2026-12-22T15:33:32+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Bernau GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "HS_MS",
+   "lp_unter_2500": 12.76,
+   "ap_unter_2500": 5.23,
+   "lp_ab_2500": 137.1,
+   "ap_ab_2500": 0.26,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 16.49,
+   "ap_unter_2500": 6.58,
+   "lp_ab_2500": 170.94,
+   "ap_ab_2500": 0.4,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 20.51,
+   "ap_unter_2500": 7.15,
+   "lp_ab_2500": 176.54,
+   "ap_ab_2500": 0.91,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 25.54,
+   "ap_unter_2500": 7.84,
+   "lp_ab_2500": 182.64,
+   "ap_ab_2500": 1.56,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 65.0,
+   "slp_arbeitspreis": 7.43,
+   "modul1_reduzierung": 122.95,
+   "modul2_arbeitspreis": 2.97,
+   "modul3_standard": 7.43,
+   "modul3_hoch": 9.96,
+   "modul3_niedrig": 1.03,
+   "pages": [
+    1,
+    3
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'65,00' (Ohne Leistungsmessung – Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,23' (Umspannung HS/MS – Arbeitspreis – bis 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'137,10' (Umspannung HS/MS – Leistungspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,26' (Umspannung HS/MS – Arbeitspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'16,49' (MS – Leistungspreis – bis 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,58' (MS – Arbeitspreis – bis 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'170,94' (MS – Leistungspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,40' (MS – Arbeitspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'7,15' (Umspannung MS/NS – Arbeitspreis – bis 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'176,54' (Umspannung MS/NS – Leistungspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,91' (Umspannung MS/NS – Arbeitspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'25,54' (NS – Leistungspreis – bis 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'7,84' (NS – Arbeitspreis – bis 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'182,64' (NS – Leistungspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,56' (NS – Arbeitspreis – über 2500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'489,00' (Umspannung HS/MS – Messstellenbetrieb inkl. Messung) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'489,00' (MS – Messstellenbetrieb inkl. Messung) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'187,20' (Umspannung MS/NS – Messstellenbetrieb inkl. Messung) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'187,20' (NS – Messstellenbetrieb inkl. Messung) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'47,84' (Umspannung HS/MS – Reserve-Netzkapazität) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'61,83' (MS – Reserve-Netzkapazität) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'76,93' (Umspannung MS/NS – Reserve-Netzkapazität) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'95,76' (NS – Reserve-Netzkapazität) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,01' (Übergangsregelung – Arbeitspreis) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'65,00' (Modul 1 – Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'-122,95' (Modul 1 – Pauschale Reduktion) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'65,00' (Modul 3 – Grundpreis) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'9,96' (Modul 3 – Arbeitspreis – HT) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,03' (Modul 3 – Arbeitspreis – NT) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'-122,95' (Modul 3 – Pauschalreduktion) steht nicht auf der Seite; verworfen",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "missing_values",
+   "message": "1 Zahlen nicht erfasst: 009,96 (mit dem Original verglichen)",
+   "page": 3
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 2,95 (Diese Zahl ist auf der Seite nicht gedruckt; der Modul-2-Arb)",
+   "page": 3
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "7,43",
+   "unit": "ct/kWh",
+   "label": "Ohne Leistungsmessung – Arbeitspreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 7.43,
+   "amount_std": 7.43,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "12,76",
+   "unit": "€/kW/Jahr",
+   "label": "Umspannung HS/MS – Leistungspreis – bis 2500 h/a",
+   "category": "rlm_annual",
+   "voltage": "HS_MS",
+   "element": "capacity_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 12.76,
+   "amount_std": 12.76,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "20,51",
+   "unit": "€/kW/Jahr",
+   "label": "Umspannung MS/NS – Leistungspreis – bis 2500 h/a",
+   "category": "rlm_annual",
+   "voltage": "MS_NS",
+   "element": "capacity_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 20.51,
+   "amount_std": 20.51,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "7,45",
+   "unit": "€/Jahr",
+   "label": "Wechselstromzähler – Messstellenbetrieb inkl. Messung",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 7.45,
+   "amount_std": 7.45,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "7,45",
+   "unit": "€/Jahr",
+   "label": "Drehstromzähler – Messstellenbetrieb inkl. Messung",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 7.45,
+   "amount_std": 7.45,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "11,20",
+   "unit": "€/Jahr",
+   "label": "Zweitarifzähler – Messstellenbetrieb inkl. Messung",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 11.2,
+   "amount_std": 11.2,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "7,45",
+   "unit": "€/Jahr",
+   "label": "Wandler – Messstellenbetrieb inkl. Messung",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 7.45,
+   "amount_std": 7.45,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "39,87",
+   "unit": "€/kW/Jahr",
+   "label": "Umspannung HS/MS – Reserve-Netzkapazität – bis 200 h",
+   "category": "reserve_capacity",
+   "voltage": "HS_MS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 200 h",
+   "amount": 39.87,
+   "amount_std": 39.87,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "55,82",
+   "unit": "€/kW/Jahr",
+   "label": "Umspannung HS/MS – Reserve-Netzkapazität – bis 600 h",
+   "category": "reserve_capacity",
+   "voltage": "HS_MS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 600 h",
+   "amount": 55.82,
+   "amount_std": 55.82,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "51,53",
+   "unit": "€/kW/Jahr",
+   "label": "MS – Reserve-Netzkapazität – bis 200 h",
+   "category": "reserve_capacity",
+   "voltage": "MS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 200 h",
+   "amount": 51.53,
+   "amount_std": 51.53,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "72,14",
+   "unit": "€/kW/Jahr",
+   "label": "MS – Reserve-Netzkapazität – bis 600 h",
+   "category": "reserve_capacity",
+   "voltage": "MS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 600 h",
+   "amount": 72.14,
+   "amount_std": 72.14,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "64,11",
+   "unit": "€/kW/Jahr",
+   "label": "Umspannung MS/NS – Reserve-Netzkapazität – bis 200 h",
+   "category": "reserve_capacity",
+   "voltage": "MS_NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 200 h",
+   "amount": 64.11,
+   "amount_std": 64.11,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "89,75",
+   "unit": "€/kW/Jahr",
+   "label": "Umspannung MS/NS – Reserve-Netzkapazität – bis 600 h",
+   "category": "reserve_capacity",
+   "voltage": "MS_NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 600 h",
+   "amount": 89.75,
+   "amount_std": 89.75,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "79,80",
+   "unit": "€/kW/Jahr",
+   "label": "NS – Reserve-Netzkapazität – bis 200 h",
+   "category": "reserve_capacity",
+   "voltage": "NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 200 h",
+   "amount": 79.8,
+   "amount_std": 79.8,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "111,72",
+   "unit": "€/kW/Jahr",
+   "label": "NS – Reserve-Netzkapazität – bis 600 h",
+   "category": "reserve_capacity",
+   "voltage": "NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "bis 600 h",
+   "amount": 111.72,
+   "amount_std": 111.72,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "7,43",
+   "unit": "ct/kWh",
+   "label": "Modul 1 – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Neuverträge ab 2024",
+   "amount": 7.43,
+   "amount_std": 7.43,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,97",
+   "unit": "ct/kWh",
+   "label": "Modul 2 – Arbeitspreis, AP rabattiert auf 40 %",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Neuverträge ab 2024",
+   "amount": 2.97,
+   "amount_std": 2.97,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "7,43",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Arbeitspreis – ST",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Restzeit",
+   "amount": 7.43,
+   "amount_std": 7.43,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [
+  {
+   "page": 3,
+   "value": "2,95",
+   "reason": "Diese Zahl ist auf der Seite nicht gedruckt; der Modul-2-Arbeitspreis lautet 2,97."
+  }
+ ],
+ "values_on_pages": 19,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "06:00",
+   "end": "10:00"
+  },
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "17:00",
+   "end": "24:00"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 3,
+   "input": 25309,
+   "output": 7190,
+   "thinking": 3069
+  }
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "operator_id": "10003737",
+ "operator": "Werraenergie GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:08:44+00:00",
+ "document": {
+  "url": "https://www.werraenergie.de/documents/6021286/6314000/Preisblatt_%C2%A7+14+EnWG+Strom+2027.pdf/bc6860fd-1e4f-cbd1-d48c-714f52fa9146?download=true",
+  "sha256": "4b58f00263be1a69fd34ee923a4df727ec4f47ad41f77bd4e8a722c26a7eec54",
+  "pages": "2",
+  "fetched_at": "2026-12-22T16:58:27+00:00"
+ },
+ "info": {
+  "operator_name": "Werraenergie GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": 144.85,
+   "modul2_arbeitspreis": 4.14,
+   "modul3_standard": 10.35,
+   "modul3_hoch": 14.04,
+   "modul3_niedrig": 4.14,
+   "pages": [
+    1,
+    2
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "144,85",
+   "unit": "€/a (netto)",
+   "label": "Modul 1 – steuerbare Verbrauchseinrichtung nach § 14a EnWG, Pauschale",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 144.85,
+   "amount_std": 144.85,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "4,14",
+   "unit": "Cent/kWh (netto)",
+   "label": "Modul 2 – steuerbare Verbrauchseinrichtung nach § 14a EnWG, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Separater Zählpunkt erforderlich",
+   "amount": 4.14,
+   "amount_std": 4.14,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "10,35",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Standardtarifstufe (ST), Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "06:00–07:30, 14:00–16:45, 19:30–22:00; Anwendung im 1. und 4. Quartal (01.01.–31.03., 01.10.–31.12.)",
+   "amount": 10.35,
+   "amount_std": 10.35,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "14,04",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Hochlasttarifstufe (HT), Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "07:30–14:00, 16:45–19:30; Anwendung im 1. und 4. Quartal (01.01.–31.03., 01.10.–31.12.)",
+   "amount": 14.04,
+   "amount_std": 14.04,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "4,14",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Niedriglasttarifstufe (NT), Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "00:00–06:00, 22:00–00:00; Anwendung im 1. und 4. Quartal (01.01.–31.03., 01.10.–31.12.)",
+   "amount": 4.14,
+   "amount_std": 4.14,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 5,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "07:30",
+   "end": "14:00"
+  },
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "16:45",
+   "end": "19:30"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:00"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "22:00",
+   "end": "24:00"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "06:00",
+   "end": "07:30"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "14:00",
+   "end": "16:45"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "19:30",
+   "end": "22:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 11732,
+   "output": 1130,
+   "thinking": 870
+  }
+ }
+}

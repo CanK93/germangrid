@@ -1,0 +1,179 @@
+{
+ "operator_id": "10001855",
+ "operator": "Stadtwerke Gotha Netz GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T15:51:01+00:00",
+ "document": {
+  "url": "https://www.gothaer-stadtwerke-netz.de/_Resources/Persistent/2/0/4/8/20488bc1dd8a8b615c6e37ab3a3273c6a3c84ba7/NNE%20GSWN%20Strom%20Preisblatt_2%20%20oLM%20012027%20voraus.pdf",
+  "sha256": "7311d00f68b8461c7232a9fe39daa6ff135e3ab1c4bd3ea2d6882012cb87bda7",
+  "pages": "1",
+  "fetched_at": "2026-12-22T15:34:22+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Gotha Netz GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 80.0,
+   "slp_arbeitspreis": 6.74,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "hint",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "80,00",
+   "unit": "€/a",
+   "label": "Niederspannung NS – Grundpreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 80.0,
+   "amount_std": 80.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "6,74",
+   "unit": "ct/kWh",
+   "label": "Niederspannung NS – Arbeitspreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 6.74,
+   "amount_std": 6.74,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,33",
+   "unit": "ct/kWh",
+   "label": "Elektro-Speicherheizungen – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "storage_heating",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Bestandskunden bis 31.12.2023",
+   "amount": 3.33,
+   "amount_std": 3.33,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,33",
+   "unit": "ct/kWh",
+   "label": "Elektro-Wärmepumpen – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "heat_pump",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Bestandskunden bis 31.12.2023",
+   "amount": 3.33,
+   "amount_std": 3.33,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,33",
+   "unit": "ct/kWh",
+   "label": "Elektro-Mobilität – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Bestandskunden bis 31.12.2023",
+   "amount": 3.33,
+   "amount_std": 3.33,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 5,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 1,
+   "input": 4055,
+   "output": 762,
+   "thinking": 391
+  }
+ }
+}

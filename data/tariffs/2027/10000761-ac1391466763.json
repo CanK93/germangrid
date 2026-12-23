@@ -1,0 +1,407 @@
+{
+ "operator_id": "10000761",
+ "operator": "Stadtwerke Waldkirchen",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T16:47:49+00:00",
+ "document": {
+  "url": "https://stadtwerke-waldkirchen.de/preisblatt-netznutzungsentgelte-ab-01-01-2027-vorlaeufig/",
+  "sha256": "ac1391466763c4aa8b5db951a9e1223a1bc85c72fb96a3ee9d1373d58c94d869",
+  "pages": "2",
+  "fetched_at": "2026-12-22T16:41:51+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Waldkirchen",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 21.2,
+   "ap_unter_2500": 2.6,
+   "lp_ab_2500": 78.04,
+   "ap_ab_2500": 0.33,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 28.73,
+   "ap_unter_2500": 3.18,
+   "lp_ab_2500": 93.91,
+   "ap_ab_2500": 0.58,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 33.63,
+   "ap_unter_2500": 4.49,
+   "lp_ab_2500": 105.63,
+   "ap_ab_2500": 1.61,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 30.0,
+   "slp_arbeitspreis": 5.11,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'21,20' (Leistungspreis, Mittelspannung, b < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,60' (Arbeitspreis, Mittelspannung, b < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'78,04' (Leistungspreis, Mittelspannung, b > 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,33' (Arbeitspreis, Mittelspannung, b > 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'28,73' (Leistungspreis, Umspannung MS/NS, b < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,18' (Arbeitspreis, Umspannung MS/NS, b < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'93,91' (Leistungspreis, Umspannung MS/NS, b > 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,58' (Arbeitspreis, Umspannung MS/NS, b > 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'33,63' (Leistungspreis, Niederspannung, b < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'4,49' (Arbeitspreis, Niederspannung, b < 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'105,63' (Leistungspreis, Niederspannung, b > 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,61' (Arbeitspreis, Niederspannung, b > 2.500 h/a) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'30,00' (Grundpreis, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'35,70' (Grundpreis, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'5,11' (Arbeitspreis, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'6,08' (Arbeitspreis, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'2,55' (Arbeitspreis für Nachtspeicherheizungen, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'3,03' (Arbeitspreis für Nachtspeicherheizungen, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'428,59' (Messstellenbetrieb/Messung, Mittelspannung (MS) registrierende Leistungsmessung, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'510,02' (Messstellenbetrieb/Messung, Mittelspannung (MS) registrierende Leistungsmessung, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'371,28' (Messstellenbetrieb/Messung, Niederspannung (NS) registrierende Leistungsmessung, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'441,82' (Messstellenbetrieb/Messung, Niederspannung (NS) registrierende Leistungsmessung, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'35,38' (Zuschlag für MS/NS Stromwandler, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'42,10' (Zuschlag für MS/NS Stromwandler, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,00' (MS Maximumzähler, jährliche Ablesung, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,00' (MS Maximumzähler, jährliche Ablesung, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'46,74' (NS Maximumzähler, jährliche Ablesung, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'55,62' (NS Maximumzähler, jährliche Ablesung, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,97' (Niederspannungsnetz Ein-/Zweitarifzähler, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'13,05' (Niederspannungsnetz Ein-/Zweitarifzähler, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'10,20' (Schaltgerät, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'12,14' (Schaltgerät, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'90,00' (Telekommunikationsanschluss durch NB, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'107,10' (Telekommunikationsanschluss durch NB, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'100,00' (Telekommunikationsanschluss durch NAN, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'119,00' (Telekommunikationsanschluss durch NAN, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'53,00' (Manuelle vor Ort Ablesung, netto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'63,07' (Manuelle vor Ort Ablesung, brutto) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,000' (Umlage nach KWKG, für alle Letztverbraucher) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,000' (Umlage nach § 17f EnWG (Offshore Haftungsumlage), verbrauchsunabhängig) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,000' (Umlage nach § 19 Abs. 2 StromNEV, Letztverbrauchergruppe A) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,000' (Umlage nach § 19 Abs. 2 StromNEV, Letztverbrauchergruppe B) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,000' (Umlage nach § 19 Abs. 2 StromNEV, Letztverbrauchergruppe C) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,000' (Umlage für abschaltbare Lasten nach § 18 AbLaV, für alle Letztverbraucher) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0.00' (Lieferung Blindarbeit bei Unterschreitung cos φ = 0,9) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,32' (Konzessionsabgabe, bis 25.000 Einwohner) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'1,59' (Konzessionsabgabe, 25.000–100.000 Einwohner) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,61' (Konzessionsabgabe, Schwachlaststrom) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "ungrounded",
+   "message": "'0,11' (Konzessionsabgabe, Sondervertragskunden) steht nicht auf der Seite; verworfen",
+   "page": 2
+  },
+  {
+   "severity": "hint",
+   "code": "no_text",
+   "message": "PDF ohne lesbaren Text (Scan): Vollständigkeit nicht automatisch prüfbar (mit dem Original verglichen)",
+   "page": null
+  },
+  {
+   "severity": "hint",
+   "code": "module_missing",
+   "message": "NS: Modul 1 oder 2 nach § 14a nicht erkannt",
+   "page": 1
+  }
+ ],
+ "prices": [],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 0,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 11987,
+   "output": 4610,
+   "thinking": 2168
+  }
+ }
+}

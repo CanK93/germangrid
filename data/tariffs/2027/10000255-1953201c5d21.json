@@ -1,0 +1,299 @@
+{
+ "operator_id": "10000255",
+ "operator": "Stadtwerke Baiersdorf Kommunalunternehmen",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T09:15:46+00:00",
+ "document": {
+  "url": "https://www.stadtwerke-baiersdorf.de/wp-content/uploads/2026/10/2027_vorl_Preisblatt_SNN_EOL.pdf",
+  "sha256": "1953201c5d21c3b8d9d6fc9ead5be8dcc2a33384dc2fe753562c1b8a29ba92c6",
+  "pages": "2",
+  "fetched_at": "2026-12-22T09:10:43+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Baiersdorf Kommunalunternehmen",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "preliminary",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": 84.88,
+   "slp_arbeitspreis": 7.6,
+   "modul1_reduzierung": 124.23,
+   "modul2_arbeitspreis": 3.04,
+   "modul3_standard": 7.6,
+   "modul3_hoch": 12.13,
+   "modul3_niedrig": 1.52,
+   "pages": [
+    1,
+    2
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "84,88",
+   "unit": "€/a",
+   "label": "Grundpreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 84.88,
+   "amount_std": 84.88,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "7,60",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 7.6,
+   "amount_std": 7.6,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "0,00",
+   "unit": "€/a",
+   "label": "Grundpreis – Nachtspeicherheizung/unterbrechbare Verbrauchseinrichtungen",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "storage_heating",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Bestandsanlagen vor 01.01.2024",
+   "amount": 0.0,
+   "amount_std": 0.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,80",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis – Nachtspeicherheizung/unterbrechbare Verbrauchseinrichtungen",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "storage_heating",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Bestandsanlagen vor 01.01.2024",
+   "amount": 3.8,
+   "amount_std": 3.8,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "124,23",
+   "unit": "€/a",
+   "label": "Modul 1 – Pauschale Netzentgeltreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Inbetriebnahme ab 01.01.2024; Gesamtentgelt für die Entnahmestelle kann nicht unter 0 € sinken",
+   "amount": 124.23,
+   "amount_std": 124.23,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,04",
+   "unit": "ct/kWh",
+   "label": "Modul 2 – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Inbetriebnahme ab 01.01.2024; Netznutzung mittels Standardlastprofilen",
+   "amount": 3.04,
+   "amount_std": 3.04,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "7,60",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Standarttarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "06:00–17:00 und 21:00–00:00; Anwendungszeitraum: 01.01.–31.01. und 01.10.–31.12.",
+   "amount": 7.6,
+   "amount_std": 7.6,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "12,13",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Hochtarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "17:00–21:00; Anwendungszeitraum: 01.01.–31.01. und 01.10.–31.12.",
+   "amount": 12.13,
+   "amount_std": 12.13,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "1,52",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Niedrigtarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "00:00–06:00; Anwendungszeitraum: 01.01.–31.01. und 01.10.–31.12.",
+   "amount": 1.52,
+   "amount_std": 1.52,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 9,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "17:00",
+   "end": "21:00"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "00:00",
+   "end": "06:00"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "06:00",
+   "end": "17:00"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "21:00",
+   "end": "24:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 8975,
+   "output": 1544,
+   "thinking": 712
+  }
+ }
+}

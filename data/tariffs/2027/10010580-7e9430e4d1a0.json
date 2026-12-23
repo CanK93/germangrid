@@ -1,0 +1,388 @@
+{
+ "operator_id": "10010580",
+ "operator": "Stadtwerke Jena Netze GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:09:04+00:00",
+ "document": {
+  "url": "https://www.stadtwerke-jena-netze.de/dam/jcr:55419f4d-1b73-4e56-93bb-961d33224179/NBS_2027_endg%C3%BCltiges_%C2%A714a-V2.pdf",
+  "sha256": "7e9430e4d1a0a0e61df64dbed52a6859e5f22a8036c35d5054ead036b2e193c6",
+  "pages": "2",
+  "fetched_at": "2026-12-22T16:58:32+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Jena Netze GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": 115.68,
+   "modul2_arbeitspreis": 2.58,
+   "modul3_standard": 6.46,
+   "modul3_hoch": 12.6,
+   "modul3_niedrig": 1.66,
+   "pages": [
+    1,
+    2
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "115,68",
+   "unit": "€/Stk.",
+   "label": "SLP in NS, Modul 1, pauschale Netzentgeltreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 115.68,
+   "amount_std": 115.68,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "137,66",
+   "unit": "€/Stk.",
+   "label": "SLP in NS, Modul 1, pauschale Netzentgeltreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 137.66,
+   "amount_std": 137.66,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,58",
+   "unit": "Ct/kWh",
+   "label": "SLP in NS, Modul 2, prozentuale Arbeitspreisreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.58,
+   "amount_std": 2.58,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "3,07",
+   "unit": "Ct/kWh",
+   "label": "SLP in NS, Modul 2, prozentuale Arbeitspreisreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 3.07,
+   "amount_std": 3.07,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "115,68",
+   "unit": "€/Stk.",
+   "label": "RLM in MS-NS oder NS, Modul 1, pauschale Netzentgeltreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 115.68,
+   "amount_std": 115.68,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "137,66",
+   "unit": "€/Stk.",
+   "label": "RLM in MS-NS oder NS, Modul 1, pauschale Netzentgeltreduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "gross",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 137.66,
+   "amount_std": 137.66,
+   "unit_std": "EUR",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "12,60",
+   "unit": "Ct/kWh",
+   "label": "Modul 3, Hochlasttarifstufe, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Anwendung im 1. und 4. Quartal 2027",
+   "amount": 12.6,
+   "amount_std": 12.6,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "14,99",
+   "unit": "Ct/kWh",
+   "label": "Modul 3, Hochlasttarifstufe, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Anwendung im 1. und 4. Quartal 2027",
+   "amount": 14.99,
+   "amount_std": 14.99,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "6,46",
+   "unit": "Ct/kWh",
+   "label": "Modul 3, Standardlasttarifstufe, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Anwendung im 1. und 4. Quartal 2027",
+   "amount": 6.46,
+   "amount_std": 6.46,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "7,69",
+   "unit": "Ct/kWh",
+   "label": "Modul 3, Standardlasttarifstufe, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Anwendung im 1. und 4. Quartal 2027",
+   "amount": 7.69,
+   "amount_std": 7.69,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "1,66",
+   "unit": "Ct/kWh",
+   "label": "Modul 3, Niedriglasttarifstufe, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Anwendung im 1. und 4. Quartal 2027",
+   "amount": 1.66,
+   "amount_std": 1.66,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 2,
+   "value": "1,97",
+   "unit": "Ct/kWh",
+   "label": "Modul 3, Niedriglasttarifstufe, Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "gross",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "Anwendung im 1. und 4. Quartal 2027",
+   "amount": 1.97,
+   "amount_std": 1.97,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 12,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "11:15",
+   "end": "12:45"
+  },
+  {
+   "page": 2,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "16:45",
+   "end": "19:45"
+  },
+  {
+   "page": 2,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "22:15",
+   "end": "06:15"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "06:15",
+   "end": "11:15"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "12:45",
+   "end": "16:45"
+  },
+  {
+   "page": 2,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "19:45",
+   "end": "22:15"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 7607,
+   "output": 1991,
+   "thinking": 974
+  }
+ }
+}

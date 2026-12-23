@@ -1,0 +1,232 @@
+{
+ "operator_id": "10001481",
+ "operator": "VW Kraftwerk GmbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T16:50:13+00:00",
+ "document": {
+  "url": "https://media.prod.generous-sitatunga-c45f5e.vwapps.run/NNE_VWK_ab_2027_16_12_2026_59b7c1e904.pdf",
+  "sha256": "f36cd1bb71bd03da866b6a32c9583888f7f8622214940cd293870fb3c83467f8",
+  "pages": "1",
+  "fetched_at": "2026-12-22T16:42:05+00:00"
+ },
+ "info": {
+  "operator_name": "VW Kraftwerk GmbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "HS",
+   "lp_unter_2500": 7.5,
+   "ap_unter_2500": 1.12,
+   "lp_ab_2500": 34.7,
+   "ap_ab_2500": 0.03,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,95 (Leistungsfaktorgrenze (cos φ), kein Preis)",
+   "page": 1
+  },
+  {
+   "severity": "hint",
+   "code": "no_low_voltage",
+   "message": "Keine Niederspannung erkannt",
+   "page": null
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "7,50",
+   "unit": "€/kWa",
+   "label": "Netznutzung bei Bezug aus 110 kV-Netz, Leistungspreis",
+   "category": "rlm_annual",
+   "voltage": "HS",
+   "element": "capacity_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 7.5,
+   "amount_std": 7.5,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "1,12",
+   "unit": "ct/kWh",
+   "label": "Netznutzung bei Bezug aus 110 kV-Netz, Arbeitspreis",
+   "category": "rlm_annual",
+   "voltage": "HS",
+   "element": "energy_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 1.12,
+   "amount_std": 1.12,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "34,70",
+   "unit": "€/kWa",
+   "label": "Netznutzung bei Bezug aus 110 kV-Netz, Leistungspreis",
+   "category": "rlm_annual",
+   "voltage": "HS",
+   "element": "capacity_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 34.7,
+   "amount_std": 34.7,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "0,03",
+   "unit": "ct/kWh",
+   "label": "Netznutzung bei Bezug aus 110 kV-Netz, Arbeitspreis",
+   "category": "rlm_annual",
+   "voltage": "HS",
+   "element": "energy_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 0.03,
+   "amount_std": 0.03,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "0,00",
+   "unit": "Cent/kVarh",
+   "label": "Blindleistungsinanspruchnahme, Induktiv 1",
+   "category": "reactive_power",
+   "voltage": "none",
+   "element": "other",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "0,95 ≤ cos φ < 1",
+   "amount": 0.0,
+   "amount_std": 0.0,
+   "unit_std": "ct/kvarh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "0,06",
+   "unit": "Cent/kVarh",
+   "label": "Blindleistungsinanspruchnahme, Induktiv 2",
+   "category": "reactive_power",
+   "voltage": "none",
+   "element": "other",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "cos φ < 0,95",
+   "amount": 0.06,
+   "amount_std": 0.06,
+   "unit_std": "ct/kvarh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "1.515,00",
+   "unit": "€/a",
+   "label": "Messstellenbetrieb inkl. Messung, Entgelt je Zählpunkt",
+   "category": "metering",
+   "voltage": "none",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 1515.0,
+   "amount_std": 1515.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [
+  {
+   "page": 1,
+   "value": "0,95",
+   "reason": "Leistungsfaktorgrenze (cos φ), kein Preis"
+  },
+  {
+   "page": 1,
+   "value": "0,95",
+   "reason": "Leistungsfaktorgrenze (cos φ), kein Preis"
+  }
+ ],
+ "values_on_pages": 9,
+ "skipped_pages": [],
+ "windows": [],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 1,
+   "input": 4569,
+   "output": 1186,
+   "thinking": 512
+  }
+ }
+}

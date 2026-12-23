@@ -1,0 +1,220 @@
+{
+ "operator_id": "10001887",
+ "operator": "Netzgesellschaft Ahlen mbH",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-22T17:07:56+00:00",
+ "document": {
+  "url": "https://www.netzgesellschaft-ahlen.de/_Resources/Persistent/e/6/6/2/e6629567626b15e81e3cf8e0636c3437a1926617/Preisblatt_14a%20EnWG_2027.pdf",
+  "sha256": "3a813e857804556f565310cf7165d929e8445f5c7e24f25fda1e993d30e49bba",
+  "pages": "1",
+  "fetched_at": "2026-12-22T16:58:20+00:00"
+ },
+ "info": {
+  "operator_name": "Netzgesellschaft Ahlen mbH",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "review_required",
+ "core": [
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": null,
+   "ap_unter_2500": null,
+   "lp_ab_2500": null,
+   "ap_ab_2500": null,
+   "lp_monat": null,
+   "ap_monat": null,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": 137.88,
+   "modul2_arbeitspreis": 2.87,
+   "modul3_standard": 7.18,
+   "modul3_hoch": 13.46,
+   "modul3_niedrig": 2.87,
+   "pages": [
+    1
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "error",
+   "code": "no_rlm",
+   "message": "Keine Jahresleistungspreise erkannt",
+   "page": null
+  },
+  {
+   "severity": "error",
+   "code": "slp_incomplete",
+   "message": "NS: Grund- oder Arbeitspreis ohne Leistungsmessung fehlt",
+   "page": 1
+  }
+ ],
+ "prices": [
+  {
+   "page": 1,
+   "value": "137,88",
+   "unit": "EUR/a",
+   "label": "Modul 1 – Pauschale",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "steuerbare Verbrauchseinrichtung nach § 14a EnWG",
+   "amount": 137.88,
+   "amount_std": 137.88,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,87",
+   "unit": "ct/kWh",
+   "label": "Modul 2 – Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "separater Zählpunkt erforderlich; steuerbare Verbrauchseinrichtung nach § 14a EnWG",
+   "amount": 2.87,
+   "amount_std": 2.87,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "7,18",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Standardtarifstufe (ST)",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "06:00–16:15 und 19:30–22:00; Anwendung 01.01.–31.03. und 01.10.–31.12.",
+   "amount": 7.18,
+   "amount_std": 7.18,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "13,46",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Hochlasttarifstufe (HT)",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "16:15–19:30; Anwendung 01.01.–31.03. und 01.10.–31.12.",
+   "amount": 13.46,
+   "amount_std": 13.46,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 1,
+   "value": "2,87",
+   "unit": "ct/kWh",
+   "label": "Modul 3 – Niedriglasttarifstufe (NT)",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "00:00–06:00 und 22:00–00:00; Anwendung 01.01.–31.03. und 01.10.–31.12.",
+   "amount": 2.87,
+   "amount_std": 2.87,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "gpt-6-luna"
+ ],
+ "not_prices": [],
+ "values_on_pages": 5,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 1,
+   "level": "high",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "16:15",
+   "end": "19:30"
+  },
+  {
+   "page": 1,
+   "level": "low",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "22:00",
+   "end": "06:00"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "06:00",
+   "end": "16:15"
+  },
+  {
+   "page": 1,
+   "level": "standard",
+   "quarters": [
+    1,
+    4
+   ],
+   "start": "19:30",
+   "end": "22:00"
+  }
+ ],
+ "usage": {
+  "gpt-6-luna": {
+   "requests": 2,
+   "input": 7839,
+   "output": 992,
+   "thinking": 645
+  }
+ }
+}
