@@ -9,7 +9,7 @@ import re
 import time
 import zlib
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 import pymupdf
 
@@ -132,6 +132,9 @@ def find(http, pages, year, max_pages=16):
         if pieces := unlinked(html, year):
             raw.append((url, pieces))
         near = beside(html, r.url or url, year)
+        for link in embedded(html, r.url or url):
+            if (rank := rank_link(link, "", year)) >= 16:
+                files.setdefault(link, ("", rank))
         for link, text in acq.parse_links(html, r.url or url):
             if urlsplit(link).scheme != "https" or link in seen:
                 continue
@@ -181,6 +184,13 @@ def beside(html, base, year):
                 if link.startswith("https://") and re.search(r"\.(pdf|xlsx?|csv)\b|download|file|media|dokument|asset", link, re.I):
                     out.setdefault(link, text[last[-1].start():])
     return out
+
+
+def embedded(html, base):
+    """Dateiadressen aus Skripten und Datenblöcken der Seite, die nie als <a href> im HTML stehen."""
+    html = html.replace("\\/", "/").replace('\\"', '"')
+    found = re.findall(r"""["']((?:https://|/)[^"'<>\\]+?\.(?:pdf|xlsx?|csv))["'?]""", html, re.I)
+    return list(dict.fromkeys(urljoin(base, x) for x in found))
 
 
 def unlinked(html, year):

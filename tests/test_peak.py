@@ -12,6 +12,10 @@ class PeakTest(unittest.TestCase):
         self.assertEqual(rank("Preisblatt_2027.pdf"), 0)
         self.assertGreater(rank("atypische-netznutzung"), 0)
 
+    def test_embedded(self):
+        html = '<script>x="{\\"href\\":\\"https://n.de/HLZF_2027.pdf\\"}"; y="\\/d\\/HLF 2027.pdf"</script>'
+        self.assertEqual(peak.embedded(html, "https://n.de/a/"), ["https://n.de/HLZF_2027.pdf", "https://n.de/d/HLF 2027.pdf"])
+
     def test_next_year(self):
         self.assertEqual(peak.next_year("https://n.de/2025/10/HLZF-2026.pdf", 2027),
                          ["https://n.de/2026/10/HLZF-2027.pdf", "https://n.de/2025/10/HLZF-2027.pdf"])
