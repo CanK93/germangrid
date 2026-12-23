@@ -129,7 +129,7 @@ def find(http, pages, year, max_pages=16):
             if urlsplit(link).scheme != "https" or link in seen:
                 continue
             rank, menu = rank_link(link, text, year), acq.relevance(link, text)
-            if rank > 0 and (FILE.search(link) or re.search(r"download|file|media|dokument", link, re.I)):
+            if rank > 0 and (rank >= 16 or FILE.search(link) or re.search(r"download|file|media|dokument", link, re.I)):
                 files[link] = max((text, rank), files.get(link, ("", 0)), key=lambda x: x[1])
             elif depth < 3 and (rank > 0 or menu) and urlsplit(link).netloc.removeprefix("www.") in hosts and not FILE.search(link):
                 seen.add(link)
@@ -140,8 +140,32 @@ def find(http, pages, year, max_pages=16):
     return sorted(((u, *v) for u, v in files.items()), key=lambda x: -x[2])[:5], inline, states
 
 
-def visit(data, http, operator, pages, year):
-    files, inline, states = find(http, pages, year)
+def next_year(url, year):
+    """Gleicher Pfad mit dem neuen Jahr, falls nur das Blatt des Vorjahres verlinkt ist."""
+    old = str(year - 1)
+    folder, name = url.rsplit("/", 1)
+    if old not in name:
+        return []
+    name = name.replace(old, str(year))
+    moved = re.sub(rf"/{year - 2}(/\d\d)?$", lambda m: f"/{old}{m[1] or ''}", folder)
+    return list(dict.fromkeys([f"{moved}/{name}", f"{folder}/{name}"]))
+
+
+def behind(http, url, text, year):
+    """Datei hinter einer Downloadseite: dort steht der eigentliche Link."""
+    r = acq.fetch(http, url, attempts=2)
+    if r.state != "ok" or b"%PDF-" in r.body[:1024] or b"<html" not in r.body[:3000].lower():
+        return []
+    found = {link: rank_link(link, f"{t} {text}", year) for link, t in acq.parse_links(decode(r.body), r.url or url)
+             if link != url and (FILE.search(link) or re.search(r"download|wpdmdl", link))}
+    return [(link, text, rank) for link, rank in sorted(found.items(), key=lambda x: (-x[1], str(year) not in x[0]))[:3] if rank >= 10]
+
+
+def visit(data, http, operator, pages, year, max_pages=16):
+    files, inline, states = find(http, pages, year, max_pages)
+    if not any(rank >= 16 for *_, rank in files):
+        files = [(u, t, 16) for url, t, rank in files if rank == 7 for u in next_year(url, year)][:4] + files
+    files = [x for f in files for x in [*(behind(http, *f[:2], year) if f[2] >= 16 and not FILE.search(f[0]) else []), f]]
     for url, lines in inline:
         emit("seite", operator, url, 0, lines)
     good = 0
@@ -156,10 +180,12 @@ def visit(data, http, operator, pages, year):
             if b"%PDF-" in r.body[:1024]:
                 sha, count = data.store_document(r.body)
                 found, _, letters = pages_with_windows(r.body)
+                good += rank >= 16
                 if not found and letters < 200 * count and rank >= 10:  # eingescannt: Bild mitgeben
                     with pymupdf.open(stream=r.body, filetype="pdf") as doc:
-                        shot = doc[0].get_pixmap(dpi=70, colorspace=pymupdf.csGRAY).tobytes("jpeg", jpg_quality=40)
-                    emit("bild", operator, url, 1, base64.b64encode(shot).decode(), sha, text)
+                        for n in range(min(3, count)):
+                            shot = doc[n].get_pixmap(dpi=100, colorspace=pymupdf.csGRAY).tobytes("jpeg", jpg_quality=40)
+                            emit("bild", operator, url, n + 1, base64.b64encode(shot).decode(), sha, text)
                 elif not found and rank >= 10:
                     with pymupdf.open(stream=r.body, filetype="pdf") as doc:
                         found = [(1, words_of(doc[0]))]
@@ -199,7 +225,9 @@ def crawl(data, year, only=()):
         with acq.client() as http:
             for operator, starts in jobs:
                 try:
-                    visit(data, http, operator, starts, year)
+                    if only:  # gezielte Nachsuche: auch von der Startseite aus und länger
+                        starts = list(dict.fromkeys([*starts, "https://" + urlsplit(starts[0]).netloc + "/"]))
+                    visit(data, http, operator, starts, year, 35 if only else 16)
                 except Exception as exc:  # ein Betreiber darf die Suche nicht beenden
                     print(f"BETREIBER {operator} FEHLER {type(exc).__name__}: {exc}", flush=True)
 

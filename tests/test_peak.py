@@ -11,6 +11,11 @@ class PeakTest(unittest.TestCase):
         self.assertEqual(rank("Preisblatt_2027.pdf"), 0)
         self.assertGreater(rank("atypische-netznutzung"), 0)
 
+    def test_next_year(self):
+        self.assertEqual(peak.next_year("https://n.de/2025/10/HLZF-2026.pdf", 2027),
+                         ["https://n.de/2026/10/HLZF-2027.pdf", "https://n.de/2025/10/HLZF-2027.pdf"])
+        self.assertEqual(peak.next_year("https://n.de/2026/hlzf.pdf", 2027), [])
+
     def test_find_follows_menu_and_reads_page(self):
         site = {"https://n.de/netz": '<a href="/netzentgelte">Netzentgelte</a>',
                 "https://n.de/netzentgelte": '<a href="/f/hlf-2027.pdf">HLF 2027</a><p>Hochlastzeitfenster</p><p>08:00 bis 10:00</p>'}
