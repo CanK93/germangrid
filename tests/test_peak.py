@@ -6,6 +6,7 @@ from germangrid import acquire, peak
 class PeakTest(unittest.TestCase):
     def test_rank(self):
         rank = lambda u, t="": peak.rank_link("https://n.de/" + u, t, 2027)
+        self.assertEqual(rank("download/hochlastzeitfenster-2027/?wpdmdl=5903", "Download"), 16)
         self.assertEqual(rank("a/HLZF_2027.pdf"), 16)
         self.assertGreater(rank("x.pdf", "Hochlastzeitfenster 2027"), rank("y.pdf", "Hochlastzeitfenster 2026"))
         self.assertEqual(rank("Preisblatt_2027.pdf"), 0)

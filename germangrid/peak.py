@@ -104,7 +104,7 @@ def show_sources(data, year, only=(), images=False):
 def rank_link(link, text, year):
     """0 = uninteressant; Dokumente zu Hochlastzeitfenstern des Jahres zuerst."""
     label = re.sub(r"[_+%-]+", " ", unquote(f"{urlsplit(link).path} {urlsplit(link).query} {text}"))
-    name = re.sub(r"[_+%-]+", " ", unquote(f"{link.rsplit('/', 1)[-1]} {text}"))
+    name = re.sub(r"[_+%-]+", " ", unquote(f"{re.sub(r'/(?=[?]|$)', '', link).rsplit('/', 1)[-1]} {text}"))  # auch ".../fenster-2027/?id=5"
     points = 10 if TOPIC.search(label) else 4 if NEAR.search(label) else 0
     if not points or re.search(r"\bgas\b", name, re.I) and not re.search("strom", name, re.I):
         return 0
@@ -185,7 +185,7 @@ def beside(html, base, year):
 
 def unlinked(html, year):
     """HTML rund um "Hochlastzeitfenster <Jahr>": zeigt, warum dort kein Link erkannt wurde."""
-    return [html[max(0, m.start() - 400):m.end() + 600] for m in re.finditer(rf"(?:hoch-?last|hlzf|hlf|hochzeitlast).{{0,120}}?{year}", html, re.I)][:3]
+    return [html[max(0, m.start() - 400):m.end() + 600] for m in re.finditer(rf"(?:hoch-?last|hlzf|hlf|hochzeitlast).{{0,200}}?{year}", html, re.I | re.S)][:3]
 
 
 def snapshot(operator, url, body, sha, text, pages=3):
