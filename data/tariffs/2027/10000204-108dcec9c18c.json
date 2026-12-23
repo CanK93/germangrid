@@ -1325,7 +1325,7 @@
    "customer": "none",
    "scenario": "applicable",
    "area": "",
-   "conditions": "Gemeinden bis 500.000 Einwohner; Abs. 2 Satz 1b",
+   "conditions": "Gemeinden bis 25.000 Einwohner; Abs. 2 Satz 1b",
    "amount": 1.32,
    "amount_std": 1.32,
    "unit_std": "ct/kWh",
