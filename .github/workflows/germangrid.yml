@@ -37,9 +37,6 @@ on:
       openai_model:
         description: Anderes OpenAI-Modell (leer = Standard)
         default: ''
-      imports:
-        description: Von Hand geladene PDFs als Betriebsnummer|Git-Blob|Herkunft (mit Leerzeichen getrennt)
-        default: ''
   push:
 permissions:
   contents: write
@@ -99,17 +96,6 @@ jobs:
           for id in ${OPERATOR:-all}; do
             [ "$id" = all ] && id=
             python -m germangrid acquire --year "$YEAR" ${id:+--operator "$id"} ${MISSING:+--missing}
-          done
-      - name: Von Hand geladene PDFs übernehmen
-        if: inputs.imports != ''
-        env:
-          IMPORTS: ${{ inputs.imports }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for item in $IMPORTS; do
-            IFS='|' read -r id blob url <<< "$item"
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/$blob" > "$RUNNER_TEMP/import.pdf"
-            python -m germangrid import-pdf "$id" "$YEAR" "$RUNNER_TEMP/import.pdf" --url "$url"
           done
       - name: Fehlende Quellen suchen
         if: env.DISCOVER != '0' && (inputs.show == '' || inputs.show == null)

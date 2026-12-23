@@ -1,21 +1,13 @@
 operator_id,operator,reason,page
-10010463,Bayernwerk Netz GmbH,Automatischer Abruf wird abgelehnt,https://www.bayernwerk-netz.de/
-10010465,E.DIS Netz GmbH,Automatischer Abruf wird abgelehnt,https://www.e-dis-netz.de/
-10003218,Energienetze Berlin GmbH,Automatischer Abruf wird abgelehnt,https://www.energienetze-berlin.de/download-service.html
 10010846,NordNetz GmbH,Automatischer Abruf wird abgelehnt,https://www.nordnetz.com/de/stromnetz/netznutzung-strom.html
 10003047,Oberhausener Netzgesellschaft mbH,Automatischer Abruf wird abgelehnt,https://www.ob-netz.de/strom/mustervertraege-und-entgelte
-10013923,Schleswig-Holstein Netz AG,Automatischer Abruf wird abgelehnt,https://www.sh-netz.com/
 10012372,Stadtwerke Olching Stromnetz GmbH & Co. KG,Automatischer Abruf wird abgelehnt,https://www.stromnetz-olching.de/strom/netzzugang/netzentgelte/
 10011287,Stromnetz Pullach GmbH,Automatischer Abruf wird abgelehnt,https://www.stromnetz-pullach.de/strom/netzzugang/netzentgelte/
 10012373,Stromnetz Weilheim GmbH & Co. KG,Automatischer Abruf wird abgelehnt,https://www.stromnetz-weilheim.de/strom/netzzugang/netzentgelte/
-10012047,Stuttgart Netze GmbH,Automatischer Abruf wird abgelehnt,https://www.stuttgart-netze.de/ueber-uns/services/veroffentlichungen-strom/
-10001495,Syna GmbH,Automatischer Abruf wird abgelehnt,https://www.syna.de/corp/ueber-syna/unser-netz/netzentgelte-strom
 10003104,Veolia Industriepark Deutschland GmbH,Automatischer Abruf wird abgelehnt,https://www.veolia.de/industriepark-netz
-10003764,Westnetz GmbH,Automatischer Abruf wird abgelehnt,https://www.westnetz.de/
 10013681,Stadtwerke Witten Mittelspannungsnetz GmbH,"PDF vorhanden, aber nicht verwertbar",https://netze.stadtwerke-witten.de/mittelspannung/netznutzung
 10014072,BASF Schwarzheide GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.basf.com/global/de/who-we-are/organization/locations/europe/german-sites/Schwarzheide
 10003780,Covestro Brunsbüttel Energie GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.covestro.com/de/germany/sites/brunsbuettel/energy-gmbh
-10001683,ENRO Ludwigsfelde Netz GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.enro-netz-ludwigsfelde.de/de/Stromnetz/Netzzugang-Entgelte.html
 10001367,EVD - Energie-Versorgung Donaustaufer Straße GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.evd-regensburg.de/
 10000779,Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen e.G,"Seite erreichbar, aber kein passendes PDF erkannt",https://ewg-vagen.de/
 10001737,Elektrizitätsgenossenschaft Nordhalben u. Umgebung e.G.,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.eg-nordhalben.de/preise-und-leistungen/
@@ -38,7 +30,6 @@ operator_id,operator,reason,page
 10014079,Stromnetz Erdinger und Freisinger Land GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/Netz-Stromnetz-Erdinger-Freisinger-Land/Entgelte-Netzzugang.html
 10006794,Vorarlberger Energienetze GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.vorarlbergnetz.at/entgelte-strom.htm
 10000169,gKU Oberes Egertal,"Seite erreichbar, aber kein passendes PDF erkannt",https://g-ku.de/
-10010461,Avacon Netz GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.avacon-netz.de/de/avacon-netz/netzinformation/netzentgelte/netzentgelte-strom.html
 10001826,ELE Verteilnetz GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.evng.de/de.html
 10001486,Elektrizitätswerk des Kantons Schaffhausen AG,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.eks.ch/downloads
 10003017,Energienetze Bayern GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.energienetze-bayern.com/de/strom/netzzugang.html

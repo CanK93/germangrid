@@ -290,6 +290,7 @@ operator_id,sha256,cell,value,note
 10001667,2903beec5d19,NS.slp_grundpreis,80,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001667,2903beec5d19,NS.slp_arbeitspreis,8.82,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001677,2c38d97c76f6,,,wie gedruckt
+10001683,fb932cd562d3,operator,,ab 01.01.2027 gilt laut ENRO das Preisblatt der E.DIS Netz GmbH
 10001705,a29af333efbe,,,wie gedruckt
 10001714,0a6d563eb44b,NS.ap_monat,4.47,"Tippfehler im Original: 447 statt 4,47 ct/kWh"
 10001725,247a4c6a7b81,,,am Bild des Originals abgelesen
