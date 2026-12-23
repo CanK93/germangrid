@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import acquire as acq
+from . import peak
 from .data import REGISTER_URL, Data, now, read_csv, write_csv
 from .extract import VERSION, extract, recheck
 from .pages import read_pages
@@ -171,6 +172,8 @@ def main(argv=None):
     c.add_argument("--official-page", default="", help="Seite, auf der der Link steht")
     c.add_argument("--webpage", action="store_true", help="Die Preise stehen direkt auf der Seite, es gibt kein PDF")
     command("show", "Text des maßgeblichen Original-PDF zeigen, für Stichproben", "year", "operator")
+    c = command("peak", "Hochlastzeitfenster (§ 19 StromNEV) in den Preisblättern suchen, ohne KI", "year")
+    c.add_argument("--pages", nargs="+", help="stattdessen auf den Betreiberseiten suchen: Betriebsnummern oder alle")
     command("recheck", "gespeicherte Preise nach den aktuellen Regeln neu prüfen, ohne KI", "year")
     c = sub.add_parser("postcodes", help="PLZ den Netzbetreibern zuordnen, aus dem Gesamtdatenexport des Marktstammdatenregisters")
     c.add_argument("file", help="ZIP von https://www.marktstammdatenregister.de/MaStR/Datendownload")
@@ -227,6 +230,11 @@ def main(argv=None):
                     for line in page.text.splitlines():
                         if line.strip():
                             print(f"ORIGINAL {a.operator} {page.number}| {' '.join(line.split())}")
+    elif a.cmd == "peak":
+        if a.pages:
+            peak.crawl(data, a.year, a.pages if a.pages != ["alle"] else ())
+        else:
+            peak.scan(data, a.year)
     elif a.cmd == "recheck":
         changed = Counter()
         for old in list(data.tariffs(a.year)):

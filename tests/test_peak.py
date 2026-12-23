@@ -1,0 +1,25 @@
+import unittest
+
+from germangrid import acquire, peak
+
+
+class PeakTest(unittest.TestCase):
+    def test_rank(self):
+        rank = lambda u, t="": peak.rank_link("https://n.de/" + u, t, 2027)
+        self.assertEqual(rank("a/HLZF_2027.pdf"), 16)
+        self.assertGreater(rank("x.pdf", "Hochlastzeitfenster 2027"), rank("y.pdf", "Hochlastzeitfenster 2026"))
+        self.assertEqual(rank("Preisblatt_2027.pdf"), 0)
+        self.assertGreater(rank("atypische-netznutzung"), 0)
+
+    def test_find_follows_menu_and_reads_page(self):
+        site = {"https://n.de/netz": '<a href="/netzentgelte">Netzentgelte</a>',
+                "https://n.de/netzentgelte": '<a href="/f/hlf-2027.pdf">HLF 2027</a><p>Hochlastzeitfenster</p><p>08:00 bis 10:00</p>'}
+        fetch, acquire.fetch = acquire.fetch, lambda http, url, **k: acquire.Response("ok", 200, site[url].encode(), url=url)
+        self.addCleanup(setattr, acquire, "fetch", fetch)
+        files, inline, states = peak.find(None, ["https://n.de/netz"], 2027)
+        self.assertEqual(files, [("https://n.de/f/hlf-2027.pdf", "HLF 2027", 16)])
+        self.assertEqual([u for u, _ in inline], ["https://n.de/netzentgelte"])
+
+
+if __name__ == "__main__":
+    unittest.main()
