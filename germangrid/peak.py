@@ -185,7 +185,7 @@ def beside(html, base, year):
 
 def unlinked(html, year):
     """HTML rund um "Hochlastzeitfenster <Jahr>": zeigt, warum dort kein Link erkannt wurde."""
-    return [html[max(0, m.start() - 400):m.end() + 600] for m in re.finditer(rf"(?:hoch-?last|hlzf|hlf|hochzeitlast)[^<>]{{0,60}}{year}", html, re.I)][:3]
+    return [html[max(0, m.start() - 400):m.end() + 600] for m in re.finditer(rf"(?:hoch-?last|hlzf|hlf|hochzeitlast).{{0,120}}?{year}", html, re.I)][:3]
 
 
 def snapshot(operator, url, body, sha, text, pages=3):
