@@ -74,7 +74,7 @@ def scan(data, year):
     print("durchsucht:", len(seen))
 
 
-def show_sources(data, year):
+def show_sources(data, year, only=(), images=False):
     """Die in data/hlf_quellen.csv eingetragenen Dokumente mit Wörtern und Tabellenlinien ausgeben."""
     def one(row):
         path = data.document(row["sha256"])
@@ -90,11 +90,15 @@ def show_sources(data, year):
         with pymupdf.open(stream=body, filetype="pdf") as doc:
             for n, page in enumerate(doc, 1):
                 if n in wanted or (count <= 8 or n - 1 in wanted) and CLOCK.search(page.get_text()):
+                    if images:
+                        shot = page.get_pixmap(dpi=110).tobytes("jpeg", jpg_quality=45)
+                        emit("bild", row["operator_id"], row["url"], n, base64.b64encode(shot).decode(), sha)
+                        continue
                     page.remove_rotation()
                     emit("tabelle", row["operator_id"], row["url"], n, {"words": words_of(page), "rules": rules_of(page)}, sha)
 
     with ThreadPoolExecutor(8) as pool:
-        list(pool.map(one, [r for r in data.table("hlf_quellen.csv") if int(r["year"]) == year and r["sha256"]]))
+        list(pool.map(one, [r for r in data.table("hlf_quellen.csv") if int(r["year"]) == year and r["sha256"] and (not only or r["operator_id"] in only)]))
 
 
 def rank_link(link, text, year):
@@ -125,19 +129,22 @@ def find(http, pages, year, max_pages=16):
         lines = lines_of(html)
         if any(TOPIC.search(x) for x in lines) and sum(len(CLOCK.findall(x)) for x in lines) >= 2:
             inline.append((url, lines))
+        near = beside(html, r.url or url, year)
         for link, text in acq.parse_links(html, r.url or url):
             if urlsplit(link).scheme != "https" or link in seen:
                 continue
             rank, menu = rank_link(link, text, year), acq.relevance(link, text)
             if rank > 0 and (rank >= 16 or FILE.search(link) or re.search(r"download|file|media|dokument", link, re.I)):
                 files[link] = max((text, rank), files.get(link, ("", 0)), key=lambda x: x[1])
+            elif link in near:
+                files[link] = (near[link], 16)
             elif depth < 3 and (rank > 0 or menu) and urlsplit(link).netloc.removeprefix("www.") in hosts and not FILE.search(link):
                 seen.add(link)
                 queue.append((link, depth + 1, menu + max(rank, 0)))
         if any(rank >= 16 for _, rank in files.values()):
             break
         time.sleep(0.4)
-    return sorted(((u, *v) for u, v in files.items()), key=lambda x: -x[2])[:5], inline, states
+    return sorted(((u, *v) for u, v in files.items()), key=lambda x: -x[2])[:8], inline, states
 
 
 def next_year(url, year):
@@ -161,11 +168,31 @@ def behind(http, url, text, year):
     return [(link, text, rank) for link, rank in sorted(found.items(), key=lambda x: (-x[1], str(year) not in x[0]))[:3] if rank >= 10]
 
 
+def beside(html, base, year):
+    """Dateien, deren Link selbst nichts verrät ("Herunterladen"), die aber direkt hinter der passenden Überschrift stehen."""
+    out = {}
+    for m in re.finditer(r"<a\b[^>]*?href\s*=\s*[\"']?([^\"'\s>]+)", html, re.I):
+        text = " ".join(re.sub(r"<[^>]*>|&nbsp;", " ", html[max(0, m.start() - 900):m.start()]).split())[-160:]
+        last = [t for t in TOPIC.finditer(text)]
+        if last and str(year) in text[last[-1].start():]:
+            for link, _ in acq.parse_links(f'<a href="{m[1]}">x</a>', base)[:1]:
+                if link.startswith("https://") and re.search(r"\.(pdf|xlsx?|csv)\b|download|file|media|dokument|asset", link, re.I):
+                    out.setdefault(link, text[last[-1].start():])
+    return out
+
+
+def snapshot(operator, url, body, sha, text, pages=3):
+    with pymupdf.open(stream=body, filetype="pdf") as doc:
+        for n in range(min(pages, len(doc))):
+            shot = doc[n].get_pixmap(dpi=100, colorspace=pymupdf.csGRAY).tobytes("jpeg", jpg_quality=40)
+            emit("bild", operator, url, n + 1, base64.b64encode(shot).decode(), sha, text)
+
+
 def visit(data, http, operator, pages, year, max_pages=16):
     files, inline, states = find(http, pages, year, max_pages)
     if not any(rank >= 16 for *_, rank in files):
         files = [(u, t, 16) for url, t, rank in files if rank == 7 for u in next_year(url, year)][:4] + files
-    files = [x for f in files for x in [*(behind(http, *f[:2], year) if f[2] >= 16 and not FILE.search(f[0]) else []), f]]
+    files = [x for f in files for x in [*(behind(http, *f[:2], year) if f[2] >= 10 and not FILE.search(f[0]) else []), f]]
     for url, lines in inline:
         emit("seite", operator, url, 0, lines)
     good = 0
@@ -178,15 +205,11 @@ def visit(data, http, operator, pages, year, max_pages=16):
             continue
         try:
             if b"%PDF-" in r.body[:1024]:
-                sha, count = data.store_document(r.body)
-                found, _, letters = pages_with_windows(r.body)
+                sha, _ = data.store_document(r.body)
+                found = pages_with_windows(r.body)[0]
                 good += rank >= 16
-                if not found and letters < 200 * count and rank >= 10:  # eingescannt: Bild mitgeben
-                    with pymupdf.open(stream=r.body, filetype="pdf") as doc:
-                        for n in range(min(3, count)):
-                            shot = doc[n].get_pixmap(dpi=100, colorspace=pymupdf.csGRAY).tobytes("jpeg", jpg_quality=40)
-                            emit("bild", operator, url, n + 1, base64.b64encode(shot).decode(), sha, text)
-                elif not found and rank >= 10:
+                if not found and rank >= 10:  # eingescannt oder Tabelle als Bild
+                    snapshot(operator, url, r.body, sha, text)
                     with pymupdf.open(stream=r.body, filetype="pdf") as doc:
                         found = [(1, words_of(doc[0]))]
                 for number, words in found:
@@ -194,6 +217,9 @@ def visit(data, http, operator, pages, year, max_pages=16):
                 good += bool(found)
             elif r.body.startswith(b"PK") and re.search(r"\.xlsx", url, re.I):
                 emit("excel", operator, url, 0, lines_of_excel(r.body)[:400], note=text)
+                good += 1
+            elif r.body.startswith(b"\xd0\xcf\x11\xe0") and len(r.body) < 400_000:  # altes Excel: unverändert mitgeben
+                emit("xls", operator, url, 0, base64.b64encode(r.body).decode(), note=text)
                 good += 1
             elif re.search(r"\.csv", url, re.I):
                 emit("csv", operator, url, 0, decode(r.body).splitlines()[:400], note=text)

@@ -175,6 +175,7 @@ def main(argv=None):
     c = command("peak", "Hochlastzeitfenster (§ 19 StromNEV) in den Preisblättern suchen, ohne KI", "year")
     c.add_argument("--pages", nargs="+", help="stattdessen auf den Betreiberseiten suchen: Betriebsnummern oder alle")
     c.add_argument("--sources", action="store_true", help="die Dokumente aus data/hlf_quellen.csv ausgeben")
+    c.add_argument("--images", nargs="+", default=[], help="Seiten dieser Betriebsnummern aus data/hlf_quellen.csv als Bild ausgeben")
     command("recheck", "gespeicherte Preise nach den aktuellen Regeln neu prüfen, ohne KI", "year")
     c = sub.add_parser("postcodes", help="PLZ den Netzbetreibern zuordnen, aus dem Gesamtdatenexport des Marktstammdatenregisters")
     c.add_argument("file", help="ZIP von https://www.marktstammdatenregister.de/MaStR/Datendownload")
@@ -232,8 +233,8 @@ def main(argv=None):
                         if line.strip():
                             print(f"ORIGINAL {a.operator} {page.number}| {' '.join(line.split())}")
     elif a.cmd == "peak":
-        if a.sources:
-            peak.show_sources(data, a.year)
+        if a.sources or a.images:
+            peak.show_sources(data, a.year, a.images, bool(a.images))
         elif a.pages:
             peak.crawl(data, a.year, a.pages if a.pages != ["alle"] else ())
         else:

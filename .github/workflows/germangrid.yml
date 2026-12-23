@@ -23,7 +23,7 @@ on:
         options: [gemini, openai]
         default: gemini
       show:
-        description: Nur Originaltexte dieser Betriebsnummern ins Log schreiben (Stichprobe). "hochlast" = Hochlastzeitfenster in Blättern und auf Betreiberseiten suchen, optional mit Betriebsnummern; "hochlast-quellen" = bekannte Blätter ausgeben
+        description: Nur Originaltexte dieser Betriebsnummern ins Log schreiben (Stichprobe). "hochlast" = Hochlastzeitfenster in Blättern und auf Betreiberseiten suchen, optional mit Betriebsnummern; "hochlast-quellen" = bekannte Blätter ausgeben; "hochlast-bilder" mit Betriebsnummern = diese Blätter als Bild
         default: ''
       refresh:
         description: Bekannte Quellen vorher abrufen (ohne KI); "fehlende" nur für Betreiber ohne Preise
@@ -85,6 +85,10 @@ jobs:
         run: |
           if [ "$SHOW" = hochlast-quellen ]; then
             python -m germangrid peak --year "$YEAR" --sources
+            exit 0
+          fi
+          if [ "${SHOW%% *}" = hochlast-bilder ]; then
+            python -m germangrid peak --year "$YEAR" --images ${SHOW#hochlast-bilder}
             exit 0
           fi
           if [ "${SHOW%% *}" = hochlast ]; then

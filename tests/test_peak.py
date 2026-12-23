@@ -25,6 +25,10 @@ class PeakTest(unittest.TestCase):
         self.assertEqual(files, [("https://n.de/f/hlf-2027.pdf", "HLF 2027", 16)])
         self.assertEqual([u for u, _ in inline], ["https://n.de/netzentgelte"])
 
+    def test_link_beside_heading(self):
+        html = '<p>Veröffentlichung Hochlastzeitfenster 2027</p><a href="/file/a.pdf">Herunterladen</a><p>Hochlastzeitfenster 2026</p><a href="/file/b.pdf">Herunterladen</a>'
+        self.assertEqual(list(peak.beside(html, "https://n.de/x", 2027)), ["https://n.de/file/a.pdf"])
+
 
 if __name__ == "__main__":
     unittest.main()
