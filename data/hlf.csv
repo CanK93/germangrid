@@ -491,6 +491,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000219,,2027,NS,sommer,,werktage,f18a9626b4919c96e1f02ac31efe41bc45837b91e25edaf6f697a0e73d7e5862,STEW_HLZF_Par19NEV-fuer_2027_logo.pdf,
 10000219,,2027,NS,herbst,08:00-08:15 11:45-12:30 17:00-17:15 17:30-18:00,werktage,f18a9626b4919c96e1f02ac31efe41bc45837b91e25edaf6f697a0e73d7e5862,STEW_HLZF_Par19NEV-fuer_2027_logo.pdf,
 10000219,,2027,NS,winter,09:45-10:00 10:30-13:30 16:30-18:45,werktage,f18a9626b4919c96e1f02ac31efe41bc45837b91e25edaf6f697a0e73d7e5862,STEW_HLZF_Par19NEV-fuer_2027_logo.pdf,
+10000223,,2027,MS,fruehling,12:30-14:30,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,MS,sommer,13:30-14:00,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,MS,herbst,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,MS,winter,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,MS_NS,fruehling,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,MS_NS,sommer,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,MS_NS,herbst,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,MS_NS,winter,17:30-19:15,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,NS,fruehling,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,NS,sommer,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,NS,herbst,,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
+10000223,,2027,NS,winter,17:45-19:15,werktage,35e455aac9a8873fd335fbe6482910145391b924fc6e97d754ef8c8f55e40d76,resource,
 10000239,,2027,MS,fruehling,,werktage,971d12fbaf9377c43c41820fe6570e64bce13e0a96be0e2b754af93310db534b,Hochlastzeitfenster_2027.pdf,
 10000239,,2027,MS,sommer,,werktage,971d12fbaf9377c43c41820fe6570e64bce13e0a96be0e2b754af93310db534b,Hochlastzeitfenster_2027.pdf,
 10000239,,2027,MS,herbst,17:30-18:00 18:45-19:00,werktage,971d12fbaf9377c43c41820fe6570e64bce13e0a96be0e2b754af93310db534b,Hochlastzeitfenster_2027.pdf,
@@ -795,6 +807,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000328,,2027,NS,sommer,,werktage,8dafca3e7b4eeb996aa1ca381e7c82c2342519384ebe1525d06fa0345d0f7d75,hochlastzeitfenster,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000328,,2027,NS,herbst,,werktage,8dafca3e7b4eeb996aa1ca381e7c82c2342519384ebe1525d06fa0345d0f7d75,hochlastzeitfenster,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000328,,2027,NS,winter,18:30-20:00,werktage,8dafca3e7b4eeb996aa1ca381e7c82c2342519384ebe1525d06fa0345d0f7d75,hochlastzeitfenster,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
+10000332,,2027,MS,fruehling,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,MS,sommer,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,MS,herbst,08:00-12:00,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,MS,winter,07:00-09:00 10:00-13:30,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,MS_NS,fruehling,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,MS_NS,sommer,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,MS_NS,herbst,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,MS_NS,winter,17:00-19:00,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,NS,fruehling,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,NS,sommer,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,NS,herbst,,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
+10000332,,2027,NS,winter,17:00-19:00,werktage,4d4652ff4ce9499c209fcb30e7d6a239ec512fbd82f8bf619b56d5a68d0b276b,2027_SWO_Hochlastzeitfenster.pdf,
 10000341,,2027,MS,fruehling,12:00-12:15,werktage,a9cc47dfaa4f7d09c26ae846eb01f9520b476a2c94e0b7f7717f132f89e6200c,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000341,,2027,MS,sommer,11:45-13:00,werktage,a9cc47dfaa4f7d09c26ae846eb01f9520b476a2c94e0b7f7717f132f89e6200c,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000341,,2027,MS,herbst,,werktage,a9cc47dfaa4f7d09c26ae846eb01f9520b476a2c94e0b7f7717f132f89e6200c,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
@@ -939,6 +963,42 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000386,,2027,NS,sommer,,werktage,0ae25ce42ffb733c84c3e617779c91713f40dfebe2ca1a496488294b1dd4e19e,hochlastzeitfenster_2027.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000386,,2027,NS,herbst,,werktage,0ae25ce42ffb733c84c3e617779c91713f40dfebe2ca1a496488294b1dd4e19e,hochlastzeitfenster_2027.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000386,,2027,NS,winter,17:15-19:30,werktage,0ae25ce42ffb733c84c3e617779c91713f40dfebe2ca1a496488294b1dd4e19e,hochlastzeitfenster_2027.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS,fruehling,,werktage,cec8a6447b811056f43cb2130dac23c9b2ccad38d34b15679637cd1747ba1ec5,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS,sommer,,werktage,cec8a6447b811056f43cb2130dac23c9b2ccad38d34b15679637cd1747ba1ec5,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS,herbst,,werktage,cec8a6447b811056f43cb2130dac23c9b2ccad38d34b15679637cd1747ba1ec5,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS,winter,08:00-13:15,werktage,cec8a6447b811056f43cb2130dac23c9b2ccad38d34b15679637cd1747ba1ec5,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS_NS,fruehling,,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS_NS,sommer,,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS_NS,herbst,,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,MS_NS,winter,08:15-09:45 11:45-13:00 18:30-20:00,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,NS,fruehling,,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,NS,sommer,,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,NS,herbst,,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000388,,2027,NS,winter,08:30-09:30 12:15-12:45 18:30-20:00,werktage,25ac76796d6c6d3e734fd8c847dd2a103ee4f90e6286d71548cf4faae424d3ad,netzzugang-entgelte,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS,fruehling,13:30-14:30,werktage,510e2081f34c5d5c4dda2d9aaa27c42026a9c2444e2b2ab4b329dddac8c7d0e4,Hochlastzeitfenster_MS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS,sommer,,werktage,510e2081f34c5d5c4dda2d9aaa27c42026a9c2444e2b2ab4b329dddac8c7d0e4,Hochlastzeitfenster_MS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS,herbst,,werktage,510e2081f34c5d5c4dda2d9aaa27c42026a9c2444e2b2ab4b329dddac8c7d0e4,Hochlastzeitfenster_MS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS,winter,,werktage,510e2081f34c5d5c4dda2d9aaa27c42026a9c2444e2b2ab4b329dddac8c7d0e4,Hochlastzeitfenster_MS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS_NS,fruehling,,werktage,b3649d780569cc19313b462691d136dfe4f7a31bd24222e972e0e5ae83b4e676,Hochlastzeitfenster_MS-NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS_NS,sommer,,werktage,b3649d780569cc19313b462691d136dfe4f7a31bd24222e972e0e5ae83b4e676,Hochlastzeitfenster_MS-NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS_NS,herbst,,werktage,b3649d780569cc19313b462691d136dfe4f7a31bd24222e972e0e5ae83b4e676,Hochlastzeitfenster_MS-NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,MS_NS,winter,17:30-18:30 18:45-19:15,werktage,b3649d780569cc19313b462691d136dfe4f7a31bd24222e972e0e5ae83b4e676,Hochlastzeitfenster_MS-NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,NS,fruehling,12:15-14:45,werktage,d1b54cb983914fe25202a6f9bb59df5b6804ddaf60c81dc086405a6b2cbac1be,Hochlastzeitfenster_NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,NS,sommer,,werktage,d1b54cb983914fe25202a6f9bb59df5b6804ddaf60c81dc086405a6b2cbac1be,Hochlastzeitfenster_NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,NS,herbst,,werktage,d1b54cb983914fe25202a6f9bb59df5b6804ddaf60c81dc086405a6b2cbac1be,Hochlastzeitfenster_NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,GrundNetz,2027,NS,winter,,werktage,d1b54cb983914fe25202a6f9bb59df5b6804ddaf60c81dc086405a6b2cbac1be,Hochlastzeitfenster_NS_2027_GrundNetz.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS,fruehling,,werktage,9b17f9242aa25922dd013044e58cf5538d625b4399eaa83a997077bc7f2c15b1,Hochlastzeitfenster_MS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS,sommer,,werktage,9b17f9242aa25922dd013044e58cf5538d625b4399eaa83a997077bc7f2c15b1,Hochlastzeitfenster_MS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS,herbst,,werktage,9b17f9242aa25922dd013044e58cf5538d625b4399eaa83a997077bc7f2c15b1,Hochlastzeitfenster_MS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS,winter,09:00-16:15 16:30-19:15,werktage,9b17f9242aa25922dd013044e58cf5538d625b4399eaa83a997077bc7f2c15b1,Hochlastzeitfenster_MS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS_NS,fruehling,,werktage,ce9f568d087377695ecdd21fd0e1dd59db89f12d0a191dfb0a57b4f3690d1d6f,Hochlastzeitfenster_MS-NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS_NS,sommer,,werktage,ce9f568d087377695ecdd21fd0e1dd59db89f12d0a191dfb0a57b4f3690d1d6f,Hochlastzeitfenster_MS-NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS_NS,herbst,,werktage,ce9f568d087377695ecdd21fd0e1dd59db89f12d0a191dfb0a57b4f3690d1d6f,Hochlastzeitfenster_MS-NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,MS_NS,winter,12:15-12:45 16:30-19:30,werktage,ce9f568d087377695ecdd21fd0e1dd59db89f12d0a191dfb0a57b4f3690d1d6f,Hochlastzeitfenster_MS-NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,NS,fruehling,,werktage,1122ce107b80f30a9f21802bced2e8688da126828341ca7486e3a93b0c52b71c,Hochlastzeitfenster_NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,NS,sommer,,werktage,1122ce107b80f30a9f21802bced2e8688da126828341ca7486e3a93b0c52b71c,Hochlastzeitfenster_NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,NS,herbst,,werktage,1122ce107b80f30a9f21802bced2e8688da126828341ca7486e3a93b0c52b71c,Hochlastzeitfenster_NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000391,Marburg,2027,NS,winter,08:15-13:30 17:00-19:15,werktage,1122ce107b80f30a9f21802bced2e8688da126828341ca7486e3a93b0c52b71c,Hochlastzeitfenster_NS_2027_Marburg.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000393,,2027,MS,fruehling,11:00-13:15,werktage,843ab5f8885684704509fa818335a3f1766a4b8fa71dc7c3fdd9afe2bd6d11c5,Hochlastzeitfenster_NEV_PAPPENHEIM_2027_Veroeffentlichung_final_.pdf,
 10000393,,2027,MS,sommer,,werktage,843ab5f8885684704509fa818335a3f1766a4b8fa71dc7c3fdd9afe2bd6d11c5,Hochlastzeitfenster_NEV_PAPPENHEIM_2027_Veroeffentlichung_final_.pdf,
 10000393,,2027,MS,herbst,,werktage,843ab5f8885684704509fa818335a3f1766a4b8fa71dc7c3fdd9afe2bd6d11c5,Hochlastzeitfenster_NEV_PAPPENHEIM_2027_Veroeffentlichung_final_.pdf,
@@ -1475,6 +1535,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000551,,2027,NS,sommer,,werktage,2afd877970fb77ea5060f5107bd9ad898a862a7b7f3ad2b2135dd7aad4ee737a,veroeffentlichungspflichten.html,
 10000551,,2027,NS,herbst,,werktage,2afd877970fb77ea5060f5107bd9ad898a862a7b7f3ad2b2135dd7aad4ee737a,veroeffentlichungspflichten.html,
 10000551,,2027,NS,winter,11:00-12:15 17:15-20:00,werktage,2afd877970fb77ea5060f5107bd9ad898a862a7b7f3ad2b2135dd7aad4ee737a,veroeffentlichungspflichten.html,
+10000554,,2027,MS,fruehling,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,MS,sommer,13:15-13:30 14:30-14:45,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,MS,herbst,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,MS,winter,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,MS_NS,fruehling,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,MS_NS,sommer,13:15-13:30 14:30-14:45,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,MS_NS,herbst,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,MS_NS,winter,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,NS,fruehling,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,NS,sommer,12:45-13:00 13:45-14:15,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,NS,herbst,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
+10000554,,2027,NS,winter,,werktage,5303b0481ddd218c8b0bcb04b69d6b5f95780479d30f7d0e4e0a7fb63e060b49,104-hochlastzeitfenster,
 10000555,,2027,MS,fruehling,,werktage,c9c07760902e7e30518ce661b0279a574116bd2147b818e8389a9b22eee6ef0a,hochzeitlastfenster_2027.pdf,
 10000555,,2027,MS,sommer,,werktage,c9c07760902e7e30518ce661b0279a574116bd2147b818e8389a9b22eee6ef0a,hochzeitlastfenster_2027.pdf,
 10000555,,2027,MS,herbst,09:15-12:15 12:45-13:15,werktage,c9c07760902e7e30518ce661b0279a574116bd2147b818e8389a9b22eee6ef0a,hochzeitlastfenster_2027.pdf,
@@ -1527,6 +1599,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000569,,2027,NS,sommer,,werktage,b3d6b7229872c4c17e92172b633cc79f3e8a6eef416ab0f6049648346635ab70,Hochlastzeitfenster-2027.pdf,
 10000569,,2027,NS,herbst,16:45-18:30,werktage,b3d6b7229872c4c17e92172b633cc79f3e8a6eef416ab0f6049648346635ab70,Hochlastzeitfenster-2027.pdf,
 10000569,,2027,NS,winter,17:30-19:15,werktage,b3d6b7229872c4c17e92172b633cc79f3e8a6eef416ab0f6049648346635ab70,Hochlastzeitfenster-2027.pdf,
+10000572,,2027,MS,fruehling,,werktage,4643b023995c1441d6c9600cbd5dc74d68a8cf5b72b7a9c432e49c4e023f97a1,netz,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,MS,sommer,,werktage,4643b023995c1441d6c9600cbd5dc74d68a8cf5b72b7a9c432e49c4e023f97a1,netz,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,MS,herbst,08:45-09:45 11:45-12:00,werktage,4643b023995c1441d6c9600cbd5dc74d68a8cf5b72b7a9c432e49c4e023f97a1,netz,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,MS,winter,08:15-10:45,werktage,4643b023995c1441d6c9600cbd5dc74d68a8cf5b72b7a9c432e49c4e023f97a1,netz,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,MS_NS,fruehling,,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,MS_NS,sommer,,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,MS_NS,herbst,08:15-09:45,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,MS_NS,winter,08:00-13:00,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,NS,fruehling,,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,NS,sommer,,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,NS,herbst,,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000572,,2027,NS,winter,08:45-09:15 18:00-19:45,werktage,b486e8fe584dff405a80b729422a228152db96366e5849bf6b7fbb502c479e8c,h27.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000573,,2027,MS,fruehling,,werktage,42dc5378b343199f0a141c3f1732923f9298a073aa8bd88e883ece21a2bd2a74,Strom,"Seite sagt nicht, ob Beginn oder Ende der letzten Viertelstunde; Ende +15 min angenommen"
 10000573,,2027,MS,sommer,,werktage,42dc5378b343199f0a141c3f1732923f9298a073aa8bd88e883ece21a2bd2a74,Strom,"Seite sagt nicht, ob Beginn oder Ende der letzten Viertelstunde; Ende +15 min angenommen"
 10000573,,2027,MS,herbst,10:45-11:00 12:30-13:00,werktage,42dc5378b343199f0a141c3f1732923f9298a073aa8bd88e883ece21a2bd2a74,Strom,"Seite sagt nicht, ob Beginn oder Ende der letzten Viertelstunde; Ende +15 min angenommen"
@@ -1563,6 +1647,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000580,,2027,NS,sommer,,werktage,22f7fc2ed04ea6ae32f03029eb50c51133632ab85fa84121a82cd529650ebf8d,Meldung-Hochlastzeitfenster-Stromverteilnetz-Stadtwerke-Eberbach-GmbH.pdf,
 10000580,,2027,NS,herbst,00:00-01:30 22:30-24:00,werktage,22f7fc2ed04ea6ae32f03029eb50c51133632ab85fa84121a82cd529650ebf8d,Meldung-Hochlastzeitfenster-Stromverteilnetz-Stadtwerke-Eberbach-GmbH.pdf,
 10000580,,2027,NS,winter,17:30-20:30,werktage,22f7fc2ed04ea6ae32f03029eb50c51133632ab85fa84121a82cd529650ebf8d,Meldung-Hochlastzeitfenster-Stromverteilnetz-Stadtwerke-Eberbach-GmbH.pdf,
+10000582,,2027,MS,fruehling,08:45-13:15 18:15-19:45,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,MS,sommer,,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,MS,herbst,08:45-13:15 18:30-19:15,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,MS,winter,08:00-13:45 17:15-20:00,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,MS_NS,fruehling,,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,MS_NS,sommer,,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,MS_NS,herbst,,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,MS_NS,winter,12:15-12:45 18:00-20:00,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,NS,fruehling,,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,NS,sommer,,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,NS,herbst,,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000582,,2027,NS,winter,12:15-12:45 18:00-20:00,werktage,a2ba5bbbb6b39d9c33f3fb1d67f4ce7ba017ef420100360f80f0b01e92b53d4f,HLZF 2027 - Stadtwerke Peine GmbH.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000591,,2027,MS,fruehling,,werktage,c4fbe68925b4fda88400beb48d2762d11cdcc72a4474ffe6a109e81a98d60e48,Hochlastzeitfenster_SWF_2027.pdf,
 10000591,,2027,MS,sommer,09:00-17:00,werktage,c4fbe68925b4fda88400beb48d2762d11cdcc72a4474ffe6a109e81a98d60e48,Hochlastzeitfenster_SWF_2027.pdf,
 10000591,,2027,MS,herbst,,werktage,c4fbe68925b4fda88400beb48d2762d11cdcc72a4474ffe6a109e81a98d60e48,Hochlastzeitfenster_SWF_2027.pdf,
@@ -1611,6 +1707,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000600,,2027,NS,sommer,,werktage,8ee354e778dcbaaefa98f93bb059b88415d346f5808aa4b50383ecb704bac3b1,HLFZ-win27.pdf,
 10000600,,2027,NS,herbst,,werktage,8ee354e778dcbaaefa98f93bb059b88415d346f5808aa4b50383ecb704bac3b1,HLFZ-win27.pdf,
 10000600,,2027,NS,winter,17:00-19:00,werktage,8ee354e778dcbaaefa98f93bb059b88415d346f5808aa4b50383ecb704bac3b1,HLFZ-win27.pdf,
+10000602,,2027,MS,fruehling,,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,MS,sommer,,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,MS,herbst,09:00-09:45 10:15-11:00 11:15-11:30 12:00-12:15 12:45-13:00 16:45-17:45,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,MS,winter,07:15-10:30 10:45-12:00 12:30-13:30 14:15-14:45 16:45-17:00 17:15-17:45,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,MS_NS,fruehling,,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,MS_NS,sommer,,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,MS_NS,herbst,,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,MS_NS,winter,09:00-13:30 16:45-18:30,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,NS,fruehling,,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,NS,sommer,,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,NS,herbst,11:00-12:15 17:15-17:45,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
+10000602,,2027,NS,winter,10:15-10:30 11:15-12:45 13:30-13:45 16:45-19:00,werktage,ae4e48ba8dbeac681141878f8dfb442d2b3362d9ec9ab627bd76918bbab72ce9,Hochlastzeitfenster-2027_Vorlage-Internet.pdf,
 10000604,,2027,MS,fruehling,,werktage,77a8ed262209fc62835c367fecbc286bf10868c9638899cdc6fbd2aaa440e007,Hochlastzeitfenster-fuer-atypische-Netznutzung-02.11.2026.pdf,
 10000604,,2027,MS,sommer,,werktage,77a8ed262209fc62835c367fecbc286bf10868c9638899cdc6fbd2aaa440e007,Hochlastzeitfenster-fuer-atypische-Netznutzung-02.11.2026.pdf,
 10000604,,2027,MS,herbst,17:00-17:45,werktage,77a8ed262209fc62835c367fecbc286bf10868c9638899cdc6fbd2aaa440e007,Hochlastzeitfenster-fuer-atypische-Netznutzung-02.11.2026.pdf,
@@ -1827,6 +1935,12 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000667,,2027,NS,sommer,,werktage,fc034666196fa381fe0ed5d7397e477487ccf5e772c9a0647195088133ec20af,HLZF_NS_2027.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000667,,2027,NS,herbst,10:45-12:00,werktage,fc034666196fa381fe0ed5d7397e477487ccf5e772c9a0647195088133ec20af,HLZF_NS_2027.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000667,,2027,NS,winter,10:15-12:00,werktage,fc034666196fa381fe0ed5d7397e477487ccf5e772c9a0647195088133ec20af,HLZF_NS_2027.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000668,,2027,MS,herbst,,werktage,3b86b8f99800341090ce96f4a86a328ee195f8d3c08227570cd4ef759345f1f6,SW-ESW_Hochlastzeitfenster-Strom-2027.pdf,
+10000668,,2027,MS,winter,08:15-13:00,werktage,3b86b8f99800341090ce96f4a86a328ee195f8d3c08227570cd4ef759345f1f6,SW-ESW_Hochlastzeitfenster-Strom-2027.pdf,
+10000668,,2027,MS_NS,herbst,,werktage,3b86b8f99800341090ce96f4a86a328ee195f8d3c08227570cd4ef759345f1f6,SW-ESW_Hochlastzeitfenster-Strom-2027.pdf,
+10000668,,2027,MS_NS,winter,17:00-19:15,werktage,3b86b8f99800341090ce96f4a86a328ee195f8d3c08227570cd4ef759345f1f6,SW-ESW_Hochlastzeitfenster-Strom-2027.pdf,
+10000668,,2027,NS,fruehling,11:30-14:45,werktage,3b86b8f99800341090ce96f4a86a328ee195f8d3c08227570cd4ef759345f1f6,SW-ESW_Hochlastzeitfenster-Strom-2027.pdf,
+10000668,,2027,NS,sommer,,werktage,3b86b8f99800341090ce96f4a86a328ee195f8d3c08227570cd4ef759345f1f6,SW-ESW_Hochlastzeitfenster-Strom-2027.pdf,
 10000676,,2027,MS,fruehling,,werktage,f26e7376d0cc1140728ef688ce591f1d80948a7215258a8e043e23891e4f4861,2027_HLFZ-row27.pdf,
 10000676,,2027,MS,sommer,,werktage,f26e7376d0cc1140728ef688ce591f1d80948a7215258a8e043e23891e4f4861,2027_HLFZ-row27.pdf,
 10000676,,2027,MS,herbst,,werktage,f26e7376d0cc1140728ef688ce591f1d80948a7215258a8e043e23891e4f4861,2027_HLFZ-row27.pdf,
@@ -1851,6 +1965,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000684,,2027,NS,sommer,,werktage,b0a8d883bbad615dfe5a4c3134414fde96f56d1ba538cd0e83ff8d78f5466c21,Hochlastzeitfenster_2027_SWE.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000684,,2027,NS,herbst,,werktage,b0a8d883bbad615dfe5a4c3134414fde96f56d1ba538cd0e83ff8d78f5466c21,Hochlastzeitfenster_2027_SWE.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000684,,2027,NS,winter,16:45-19:15,werktage,b0a8d883bbad615dfe5a4c3134414fde96f56d1ba538cd0e83ff8d78f5466c21,Hochlastzeitfenster_2027_SWE.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
+10000686,,2027,MS,fruehling,08:45-13:00,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,MS,sommer,08:45-09:00 11:15-12:00,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,MS,herbst,11:45-12:00,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,MS,winter,11:30-12:15,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,MS_NS,fruehling,08:30-09:30,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,MS_NS,sommer,,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,MS_NS,herbst,08:45-09:15,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,MS_NS,winter,08:15-13:00,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,NS,fruehling,19:15-19:30,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,NS,sommer,,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,NS,herbst,,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
+10000686,,2027,NS,winter,18:15-20:00,werktage,856db6c4500c5c2c7196794da800dcfa94c5a7555fb57d720a2cc3dc04e2ff1a,dd51e8_82b9aca9de104bb4a9365a7221257000.pdf,Zeiten nach dem Hinweis im Blatt umgerechnet
 10000691,,2027,MS,fruehling,18:45-20:00,werktage,16d645bfbf5d1c1b87fd5f10134973a7bbf0ea5ceea960cc2d767cf7efac0c3d,GWB_Netze_Strom_Hochlastzeitfenster_2027_WEB.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000691,,2027,MS,sommer,,werktage,16d645bfbf5d1c1b87fd5f10134973a7bbf0ea5ceea960cc2d767cf7efac0c3d,GWB_Netze_Strom_Hochlastzeitfenster_2027_WEB.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000691,,2027,MS,herbst,,werktage,16d645bfbf5d1c1b87fd5f10134973a7bbf0ea5ceea960cc2d767cf7efac0c3d,GWB_Netze_Strom_Hochlastzeitfenster_2027_WEB.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
@@ -1931,6 +2057,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000712,,2027,NS,sommer,,werktage,7813af3405a8cc38164ec26106f7c7de5a00f0090ac12e2c0d7d355a0cf45cd5,2027_01_hochlastzeitfenster_strom.pdf,
 10000712,,2027,NS,herbst,,werktage,7813af3405a8cc38164ec26106f7c7de5a00f0090ac12e2c0d7d355a0cf45cd5,2027_01_hochlastzeitfenster_strom.pdf,
 10000712,,2027,NS,winter,08:00-09:30 18:00-19:30,werktage,7813af3405a8cc38164ec26106f7c7de5a00f0090ac12e2c0d7d355a0cf45cd5,2027_01_hochlastzeitfenster_strom.pdf,
+10000717,,2027,MS,fruehling,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,MS,sommer,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,MS,herbst,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,MS,winter,11:00-12:30 17:00-18:00,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,MS_NS,fruehling,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,MS_NS,sommer,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,MS_NS,herbst,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,MS_NS,winter,11:15-12:15 17:30-18:30,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,NS,fruehling,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,NS,sommer,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,NS,herbst,,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
+10000717,,2027,NS,winter,10:00-13:15 17:30-19:00,werktage,7fad405bc44a57af3abe4ebef2045c62d87cb4f865fd215d40e9a2c5fb00cd57,2026_10_21-HLF-2027-Pasewalk.pdf,
 10000719,,2027,MS,fruehling,,werktage,77ff4e984f620dfc2366d5cca08d4699dc18899959d73faba38838f936ba0f8f,hochlastzeitfenster_2027.pdf,
 10000719,,2027,MS,sommer,,werktage,77ff4e984f620dfc2366d5cca08d4699dc18899959d73faba38838f936ba0f8f,hochlastzeitfenster_2027.pdf,
 10000719,,2027,MS,herbst,11:00-12:00,werktage,77ff4e984f620dfc2366d5cca08d4699dc18899959d73faba38838f936ba0f8f,hochlastzeitfenster_2027.pdf,
@@ -1991,6 +2129,26 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000736,,2027,NS,sommer,,werktage,48cc252d17ef7049ac7f56f5ceb92b1ffac856d0311d4e59ea3f68cf413693ae,Hochlastzeitfenster-2027.pdf,
 10000736,,2027,NS,herbst,14:30-14:45,werktage,48cc252d17ef7049ac7f56f5ceb92b1ffac856d0311d4e59ea3f68cf413693ae,Hochlastzeitfenster-2027.pdf,
 10000736,,2027,NS,winter,,werktage,48cc252d17ef7049ac7f56f5ceb92b1ffac856d0311d4e59ea3f68cf413693ae,Hochlastzeitfenster-2027.pdf,
+10000738,,2027,HS,fruehling,08:30-15:00 15:45-16:30,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,HS,sommer,08:15-10:45 13:15-13:30 14:30-15:15,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,HS,herbst,09:00-12:00,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,HS,winter,09:15-11:30 12:15-13:00,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,HS_MS,fruehling,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,HS_MS,sommer,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,HS_MS,herbst,16:00-19:00,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,HS_MS,winter,08:15-14:45 15:15-16:15 16:45-19:15,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS,fruehling,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS,sommer,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS,herbst,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS,winter,13:45-14:00 16:45-19:30,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS_NS,fruehling,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS_NS,sommer,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS_NS,herbst,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,MS_NS,winter,17:00-20:00,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,NS,fruehling,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,NS,sommer,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,NS,herbst,,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
+10000738,,2027,NS,winter,17:00-20:00,werktage,bc87bd68ede9a91f97eaec7d920fe7ee61957d2c37dda761d5cc01af601ddeb0,Hochlastzeitfenster-fuer-die-Atypische-Netznutzung-2027.pdf,
 10000742,,2027,MS,fruehling,,werktage,4bfd5a8d7f85392809249236beab9902c3f28bea909365833b79e1d0ddce23a3,HLZF-2027-Stw.-Bad-Hersfeld-GmbH.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000742,,2027,MS,sommer,,werktage,4bfd5a8d7f85392809249236beab9902c3f28bea909365833b79e1d0ddce23a3,HLZF-2027-Stw.-Bad-Hersfeld-GmbH.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000742,,2027,MS,herbst,09:15-11:45,werktage,4bfd5a8d7f85392809249236beab9902c3f28bea909365833b79e1d0ddce23a3,HLZF-2027-Stw.-Bad-Hersfeld-GmbH.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
@@ -2147,6 +2305,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000813,,2027,NS,sommer,,werktage,6aa1230fa66af65941addf19db1ebb9f88fa65f06b6247d79dc7635c397ea3ff,Hochlastzeitfenster_fuer_Veroeffentl._2027.pdf,
 10000813,,2027,NS,herbst,17:00-20:00,werktage,6aa1230fa66af65941addf19db1ebb9f88fa65f06b6247d79dc7635c397ea3ff,Hochlastzeitfenster_fuer_Veroeffentl._2027.pdf,
 10000813,,2027,NS,winter,16:45-20:15,werktage,6aa1230fa66af65941addf19db1ebb9f88fa65f06b6247d79dc7635c397ea3ff,Hochlastzeitfenster_fuer_Veroeffentl._2027.pdf,
+10000816,,2027,MS,fruehling,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,MS,sommer,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,MS,herbst,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,MS,winter,08:45-09:30 09:45-12:00,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,MS_NS,fruehling,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,MS_NS,sommer,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,MS_NS,herbst,12:00-12:30 16:15-18:45,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,MS_NS,winter,11:00-11:30 12:00-14:30 16:15-19:00,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,NS,fruehling,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,NS,sommer,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,NS,herbst,,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
+10000816,,2027,NS,winter,11:15-12:30 17:15-19:00,werktage,7cea8e75c6f41c8c400dab3ee50836885efb69c563f868134a2af7b9c7f260bc,Stadtwerke-Stade_Netzdaten_Hochlastzeitfenser-Strom_Hochlastzeitfenster_2027.pdf,
 10000818,,2027,MS,fruehling,,werktage,69af8b6ee42464d7cb7ec535b608429f979bea4efd140cd3c445d9efcd735158,stadtwerke_zwiese_hochlastzeitfenster_par19nev_2027.pdf,
 10000818,,2027,MS,sommer,,werktage,69af8b6ee42464d7cb7ec535b608429f979bea4efd140cd3c445d9efcd735158,stadtwerke_zwiese_hochlastzeitfenster_par19nev_2027.pdf,
 10000818,,2027,MS,herbst,,werktage,69af8b6ee42464d7cb7ec535b608429f979bea4efd140cd3c445d9efcd735158,stadtwerke_zwiese_hochlastzeitfenster_par19nev_2027.pdf,
@@ -2211,6 +2381,26 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000840,,2027,NS,sommer,,werktage,f1f4d5010af42d75f29b120ca1a952bd58e4fc0d8260a2c9ca1323d107734f23,2026_10_13_HLZF_2027_Delitzsch.pdf,
 10000840,,2027,NS,herbst,,werktage,f1f4d5010af42d75f29b120ca1a952bd58e4fc0d8260a2c9ca1323d107734f23,2026_10_13_HLZF_2027_Delitzsch.pdf,
 10000840,,2027,NS,winter,11:15-12:45 17:00-19:00,werktage,f1f4d5010af42d75f29b120ca1a952bd58e4fc0d8260a2c9ca1323d107734f23,2026_10_13_HLZF_2027_Delitzsch.pdf,
+10000843,,2027,HS,fruehling,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,HS,sommer,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,HS,herbst,16:45-19:15,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,HS,winter,07:30-11:15 16:30-19:15,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,HS_MS,fruehling,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,HS_MS,sommer,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,HS_MS,herbst,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,HS_MS,winter,07:15-10:30 16:30-19:15,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS,fruehling,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS,sommer,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS,herbst,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS,winter,07:15-12:15 16:45-19:15,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS_NS,fruehling,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS_NS,sommer,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS_NS,herbst,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,MS_NS,winter,16:45-20:00,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,NS,fruehling,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,NS,sommer,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,NS,herbst,,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
+10000843,,2027,NS,winter,16:45-20:00,werktage,c79710bffa40d3eddf703ddfd7a5fbb023778003c599f4ea20b00b0ad6966abc,regelungen-fuer-die-nutzung-des-stromverteilnetzes-2027.pdf,
 10000844,,2027,MS,fruehling,12:45-14:45,werktage,45411dfae00bccf2bcd70fcda9ffaa3ae0fd01bc93a74c08c3caa62ffdd0f7a2,HLZF_atypische_NN_2027.pdf,
 10000844,,2027,MS,sommer,12:45-14:30,werktage,45411dfae00bccf2bcd70fcda9ffaa3ae0fd01bc93a74c08c3caa62ffdd0f7a2,HLZF_atypische_NN_2027.pdf,
 10000844,,2027,MS,herbst,10:00-11:15,werktage,45411dfae00bccf2bcd70fcda9ffaa3ae0fd01bc93a74c08c3caa62ffdd0f7a2,HLZF_atypische_NN_2027.pdf,
@@ -2247,6 +2437,34 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000854,,2027,NS,sommer,,werktage,8aec6f79ee587242ab7274c4746388199b7c9b0ae289386b94eaf6880be097c0,ego-ohlstadt-hochlastzeitfenster2027.pdf,
 10000854,,2027,NS,herbst,17:30-19:30,werktage,8aec6f79ee587242ab7274c4746388199b7c9b0ae289386b94eaf6880be097c0,ego-ohlstadt-hochlastzeitfenster2027.pdf,
 10000854,,2027,NS,winter,17:30-19:30,werktage,8aec6f79ee587242ab7274c4746388199b7c9b0ae289386b94eaf6880be097c0,ego-ohlstadt-hochlastzeitfenster2027.pdf,
+10000859,,2027,HS_MS,fruehling,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,HS_MS,sommer,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,HS_MS,herbst,08:00-10:45,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,HS_MS,winter,08:00-13:15 19:15-19:45,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS,fruehling,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS,sommer,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS,herbst,08:00-09:00,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS,winter,08:00-13:00,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS_NS,fruehling,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS_NS,sommer,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS_NS,herbst,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,MS_NS,winter,08:00-13:15 18:15-20:00,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,NS,fruehling,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,NS,sommer,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,NS,herbst,,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000859,,2027,NS,winter,08:00-13:15 18:15-20:00,werktage,56ccd9733faab74179b190be2dc8adb161be75c8b663c63970d0221e9004d9bd,strom.html,
+10000861,,2027,MS,fruehling,,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,MS,sommer,,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,MS,herbst,,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,MS,winter,07:30-13:00,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,MS_NS,fruehling,,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,MS_NS,sommer,,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,MS_NS,herbst,18:00-18:15,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,MS_NS,winter,17:00-19:00,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,NS,fruehling,,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,NS,sommer,,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,NS,herbst,18:00-18:15,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
+10000861,,2027,NS,winter,11:15-11:30 17:00-18:45,werktage,d59acbcd632e1aaba1a9a1f57ca204ef027554b82c51d751307de47259f1dab3,HLFZ-eis27.pdf,
 10000868,,2027,MS,fruehling,,werktage,d71b546b1e0063cc18050167d4395f16b57d98f1bdb3190ba904178c9cf237a6,4_Hochlastzeitfenster_2027.pdf,
 10000868,,2027,MS,sommer,,werktage,d71b546b1e0063cc18050167d4395f16b57d98f1bdb3190ba904178c9cf237a6,4_Hochlastzeitfenster_2027.pdf,
 10000868,,2027,MS,herbst,,werktage,d71b546b1e0063cc18050167d4395f16b57d98f1bdb3190ba904178c9cf237a6,4_Hochlastzeitfenster_2027.pdf,
@@ -2295,6 +2513,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000878,,2027,NS,sommer,,werktage,b7c6087aacfd65a612b4933536aa9887b1de71743026d7cb70b722943b84236d,Hochlastzeitfenster_Strom_2027_Stadtwerke-Oranienburg.pdf,
 10000878,,2027,NS,herbst,,werktage,b7c6087aacfd65a612b4933536aa9887b1de71743026d7cb70b722943b84236d,Hochlastzeitfenster_Strom_2027_Stadtwerke-Oranienburg.pdf,
 10000878,,2027,NS,winter,16:45-19:30,werktage,b7c6087aacfd65a612b4933536aa9887b1de71743026d7cb70b722943b84236d,Hochlastzeitfenster_Strom_2027_Stadtwerke-Oranienburg.pdf,
+10000879,,2027,MS,fruehling,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,MS,sommer,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,MS,herbst,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,MS,winter,18:30-20:00,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,MS_NS,fruehling,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,MS_NS,sommer,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,MS_NS,herbst,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,MS_NS,winter,18:30-20:00,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,NS,fruehling,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,NS,sommer,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,NS,herbst,,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
+10000879,,2027,NS,winter,18:30-20:00,werktage,96c3ef460036d4d9547318aea28ca9900107106d222ca0ccbe95b03bdf47cfbf,hochlastzeitfenster_2027.pdf,
 10000880,,2027,MS,fruehling,,werktage,1cdea228d55ebdc778aaab1cd15d01764b656a6f0f5074cb6bd8ec5be889851a,Hochlastzeitfenster-2027.pdf,
 10000880,,2027,MS,sommer,,werktage,1cdea228d55ebdc778aaab1cd15d01764b656a6f0f5074cb6bd8ec5be889851a,Hochlastzeitfenster-2027.pdf,
 10000880,,2027,MS,herbst,,werktage,1cdea228d55ebdc778aaab1cd15d01764b656a6f0f5074cb6bd8ec5be889851a,Hochlastzeitfenster-2027.pdf,
@@ -2471,6 +2701,12 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000929,,2027,NS,sommer,,werktage,d42407eba9c2ca08591baf47465a85f9e90f5fd2cb3a435ca87ade469a3fab5c,Hochlastzeitfenster_2027.pdf,
 10000929,,2027,NS,herbst,,werktage,d42407eba9c2ca08591baf47465a85f9e90f5fd2cb3a435ca87ade469a3fab5c,Hochlastzeitfenster_2027.pdf,
 10000929,,2027,NS,winter,,werktage,d42407eba9c2ca08591baf47465a85f9e90f5fd2cb3a435ca87ade469a3fab5c,Hochlastzeitfenster_2027.pdf,
+10000930,,2027,MS,fruehling,17:00-20:45,werktage,8cae49699bcbdc66f541091c5afa535b382f905b44f69330566dd5eb53713625,Hochlastfenster_nach____19_2027.pdf,Zeiten laut Blatt in MEZ
+10000930,,2027,MS,herbst,16:45-19:30,werktage,8cae49699bcbdc66f541091c5afa535b382f905b44f69330566dd5eb53713625,Hochlastfenster_nach____19_2027.pdf,Zeiten laut Blatt in MEZ
+10000930,,2027,MS,winter,16:45-20:00,werktage,8cae49699bcbdc66f541091c5afa535b382f905b44f69330566dd5eb53713625,Hochlastfenster_nach____19_2027.pdf,Zeiten laut Blatt in MEZ
+10000930,,2027,NS,fruehling,17:45-19:30,werktage,8cae49699bcbdc66f541091c5afa535b382f905b44f69330566dd5eb53713625,Hochlastfenster_nach____19_2027.pdf,Zeiten laut Blatt in MEZ
+10000930,,2027,NS,herbst,16:30-19:30,werktage,8cae49699bcbdc66f541091c5afa535b382f905b44f69330566dd5eb53713625,Hochlastfenster_nach____19_2027.pdf,Zeiten laut Blatt in MEZ
+10000930,,2027,NS,winter,16:45-20:00,werktage,8cae49699bcbdc66f541091c5afa535b382f905b44f69330566dd5eb53713625,Hochlastfenster_nach____19_2027.pdf,Zeiten laut Blatt in MEZ
 10000933,,2027,HS_MS,fruehling,,werktage,534a459abd8c2016366f7ff5ad9049c014f4c3064ca3758465130b6f4b16642d,strom-hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000933,,2027,HS_MS,sommer,,werktage,534a459abd8c2016366f7ff5ad9049c014f4c3064ca3758465130b6f4b16642d,strom-hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000933,,2027,HS_MS,herbst,,werktage,534a459abd8c2016366f7ff5ad9049c014f4c3064ca3758465130b6f4b16642d,strom-hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
@@ -2487,6 +2723,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10000933,,2027,NS,sommer,,werktage,534a459abd8c2016366f7ff5ad9049c014f4c3064ca3758465130b6f4b16642d,strom-hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000933,,2027,NS,herbst,,werktage,534a459abd8c2016366f7ff5ad9049c014f4c3064ca3758465130b6f4b16642d,strom-hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10000933,,2027,NS,winter,11:30-12:45 16:45-19:00,werktage,534a459abd8c2016366f7ff5ad9049c014f4c3064ca3758465130b6f4b16642d,strom-hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
+10000934,,2027,MS,fruehling,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,MS,sommer,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,MS,herbst,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,MS,winter,09:00-13:00,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,MS_NS,fruehling,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,MS_NS,sommer,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,MS_NS,herbst,11:45-12:45,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,MS_NS,winter,08:45-13:45 17:45-18:45,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,NS,fruehling,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,NS,sommer,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,NS,herbst,,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
+10000934,,2027,NS,winter,18:00-18:30,werktage,bbd00d1194bb3dbda9bd44890f272a218a1fcf763f01a3edac764e29f1795479,hochlastzeitfenster-2027.pdf,
 10000936,,2027,MS,fruehling,,werktage,f0c196646a83876c86f741f67c63e70779055254883a607f19d8e76dacb7dfbe,Hochlastzeitfenster%202027%20im%20Netzgebiet%20der%20Ewa%20%28Netzlast%20-%20RLM-SpnE%29.pdf,
 10000936,,2027,MS,sommer,,werktage,f0c196646a83876c86f741f67c63e70779055254883a607f19d8e76dacb7dfbe,Hochlastzeitfenster%202027%20im%20Netzgebiet%20der%20Ewa%20%28Netzlast%20-%20RLM-SpnE%29.pdf,
 10000936,,2027,MS,herbst,,werktage,f0c196646a83876c86f741f67c63e70779055254883a607f19d8e76dacb7dfbe,Hochlastzeitfenster%202027%20im%20Netzgebiet%20der%20Ewa%20%28Netzlast%20-%20RLM-SpnE%29.pdf,
@@ -3031,6 +3279,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001094,,2027,NS,sommer,,werktage,85a6eb7f5f0ef1249403d9dd10b6914a5b39eb969cc75349dc63247a269d0e24,Hochlast_2027.pdf,
 10001094,,2027,NS,herbst,17:00-19:00,werktage,85a6eb7f5f0ef1249403d9dd10b6914a5b39eb969cc75349dc63247a269d0e24,Hochlast_2027.pdf,
 10001094,,2027,NS,winter,16:45-19:45,werktage,85a6eb7f5f0ef1249403d9dd10b6914a5b39eb969cc75349dc63247a269d0e24,Hochlast_2027.pdf,
+10001099,,2027,MS,fruehling,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,MS,sommer,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,MS,herbst,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,MS,winter,17:30-19:30,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,MS_NS,fruehling,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,MS_NS,sommer,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,MS_NS,herbst,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,MS_NS,winter,17:30-19:30,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,NS,fruehling,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,NS,sommer,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,NS,herbst,,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
+10001099,,2027,NS,winter,17:30-19:30,werktage,7f73705ba4247c1b88e89b825171af08cf3b6de4d0cf2c9331174afffb716d2f,Hochlastzeitfenster_SWS-Netz.pdf,
 10001102,,2027,HS_MS,fruehling,,werktage,702c04aa10804532e22d16d179e31d2ec8d5f86a177c46c3adb0c722cecfc034,2026-10-14-hochlastzeitfenster-2027-fuer-atypische-netznutzung-nach-19-abs.pdf,
 10001102,,2027,HS_MS,sommer,,werktage,702c04aa10804532e22d16d179e31d2ec8d5f86a177c46c3adb0c722cecfc034,2026-10-14-hochlastzeitfenster-2027-fuer-atypische-netznutzung-nach-19-abs.pdf,
 10001102,,2027,HS_MS,herbst,,werktage,702c04aa10804532e22d16d179e31d2ec8d5f86a177c46c3adb0c722cecfc034,2026-10-14-hochlastzeitfenster-2027-fuer-atypische-netznutzung-nach-19-abs.pdf,
@@ -3171,6 +3431,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001129,,2027,NS,sommer,,werktage,97bed4f0dbe4da7da8abb1af585b4553135310248a52349fe94d5dc22efe72f5,Hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10001129,,2027,NS,herbst,,werktage,97bed4f0dbe4da7da8abb1af585b4553135310248a52349fe94d5dc22efe72f5,Hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10001129,,2027,NS,winter,16:45-19:30,werktage,97bed4f0dbe4da7da8abb1af585b4553135310248a52349fe94d5dc22efe72f5,Hochlastzeitfenster-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
+10001133,,2027,MS,fruehling,,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,MS,sommer,,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,MS,herbst,,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,MS,winter,09:15-13:45 17:00-19:30,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,MS_NS,fruehling,,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,MS_NS,sommer,,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,MS_NS,herbst,18:30-19:15,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,MS_NS,winter,16:45-19:15,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,NS,fruehling,,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,NS,sommer,,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,NS,herbst,18:00-19:15,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
+10001133,,2027,NS,winter,17:15-19:15,werktage,88882a46158e71f1fd87782404126c4db6596dcec739f752a6475b7700325754,stromnev.html,
 10001135,,2027,MS,fruehling,,werktage,a5f731ec36840dae7c842fb3f49620173764de2232ea0c123b7e39fca6962924,2027_Hochlastzeitfenster_§19StromNEV.pdf,
 10001135,,2027,MS,sommer,,werktage,a5f731ec36840dae7c842fb3f49620173764de2232ea0c123b7e39fca6962924,2027_Hochlastzeitfenster_§19StromNEV.pdf,
 10001135,,2027,MS,herbst,07:30-09:15 09:30-12:00 12:45-13:15 16:00-19:15,werktage,a5f731ec36840dae7c842fb3f49620173764de2232ea0c123b7e39fca6962924,2027_Hochlastzeitfenster_§19StromNEV.pdf,
@@ -3291,6 +3563,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001177,,2027,NS,sommer,,werktage,5ad43b64f837ac0beff151827ee5bd39793c96ea8e28d0114a6c3b05b43637fb,hochlastzeitfenster_2027.pdf,
 10001177,,2027,NS,herbst,17:00-19:00,werktage,5ad43b64f837ac0beff151827ee5bd39793c96ea8e28d0114a6c3b05b43637fb,hochlastzeitfenster_2027.pdf,
 10001177,,2027,NS,winter,17:00-19:00,werktage,5ad43b64f837ac0beff151827ee5bd39793c96ea8e28d0114a6c3b05b43637fb,hochlastzeitfenster_2027.pdf,
+10001183,,2027,MS,fruehling,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,MS,sommer,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,MS,herbst,12:00-15:00,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,MS,winter,09:30-15:15 16:00-19:00,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,MS_NS,fruehling,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,MS_NS,sommer,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,MS_NS,herbst,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,MS_NS,winter,16:00-19:00,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,NS,fruehling,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,NS,sommer,12:00-15:00,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,NS,herbst,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
+10001183,,2027,NS,winter,,werktage,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b,download,
 10001185,,2027,MS,fruehling,,werktage,aca5184f48b0ccfd78705e0253f8be2b4558caf21eb97bdd6552756c883ea92d,resource,
 10001185,,2027,MS,sommer,,werktage,aca5184f48b0ccfd78705e0253f8be2b4558caf21eb97bdd6552756c883ea92d,resource,
 10001185,,2027,MS,herbst,08:00-12:30,werktage,aca5184f48b0ccfd78705e0253f8be2b4558caf21eb97bdd6552756c883ea92d,resource,
@@ -3515,6 +3799,26 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001252,,2027,NS,sommer,,werktage,f08c254f6d080deb76895f112826cda56ee87c8c6c0872b69e76a899054f51c0,1444,
 10001252,,2027,NS,herbst,,werktage,f08c254f6d080deb76895f112826cda56ee87c8c6c0872b69e76a899054f51c0,1444,
 10001252,,2027,NS,winter,09:15-12:15,werktage,f08c254f6d080deb76895f112826cda56ee87c8c6c0872b69e76a899054f51c0,1444,
+10001254,,2027,HS,fruehling,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,HS,sommer,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,HS,herbst,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,HS,winter,08:15-15:15,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,HS_MS,fruehling,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,HS_MS,sommer,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,HS_MS,herbst,09:15-12:15,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,HS_MS,winter,08:15-15:15,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS,fruehling,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS,sommer,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS,herbst,09:30-13:15,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS,winter,07:45-14:15 16:15-19:15,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS_NS,fruehling,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS_NS,sommer,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS_NS,herbst,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,MS_NS,winter,16:45-19:45,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,NS,fruehling,11:30-14:30,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,NS,sommer,12:00-15:00,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,NS,herbst,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
+10001254,,2027,NS,winter,,werktage,db5a3d7dc610d615d6920a71809c9f35ed535f940e52f9be47e3724a0c6f80a2,Netze-Strom-Hochlastfenster-2027.pdf,
 10001258,,2027,MS,fruehling,,werktage,24ec6574d74fbc61dcfda01f43f1a91c75b36ba4d479c8cdc2d3b97ca9f26a7a,2027-Hochlastzeitfenster.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10001258,,2027,MS,sommer,,werktage,24ec6574d74fbc61dcfda01f43f1a91c75b36ba4d479c8cdc2d3b97ca9f26a7a,2027-Hochlastzeitfenster.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10001258,,2027,MS,herbst,17:15-18:30,werktage,24ec6574d74fbc61dcfda01f43f1a91c75b36ba4d479c8cdc2d3b97ca9f26a7a,2027-Hochlastzeitfenster.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
@@ -4171,6 +4475,14 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001497,,2027,NS,sommer,,werktage,0a3e65a1150d3ed8f0dfe3d0e0751123e2e2559451184e6fcbea02ccae34a33b,veroeffentlichungspflichten,
 10001497,,2027,NS,herbst,,werktage,0a3e65a1150d3ed8f0dfe3d0e0751123e2e2559451184e6fcbea02ccae34a33b,veroeffentlichungspflichten,
 10001497,,2027,NS,winter,10:45-13:30 16:45-19:30,werktage,0a3e65a1150d3ed8f0dfe3d0e0751123e2e2559451184e6fcbea02ccae34a33b,veroeffentlichungspflichten,
+10001503,,2027,MS,fruehling,07:00-07:30,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
+10001503,,2027,MS,sommer,,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
+10001503,,2027,MS,herbst,,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
+10001503,,2027,MS,winter,07:15-14:15 16:45-19:00,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
+10001503,,2027,NS,fruehling,07:00-07:45,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
+10001503,,2027,NS,sommer,08:00-08:45,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
+10001503,,2027,NS,herbst,,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
+10001503,,2027,NS,winter,08:15-13:00 16:30-19:45,werktage,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8,Hochlastzeitfenster_2027.pdf,
 10001505,,2027,MS,fruehling,,werktage,efa897930c1ff2b1b4b4d92591da6fbeab3046d1a2d54d417ee28eae83664305,Hochlastzeitfenster-2027.pdf,
 10001505,,2027,MS,sommer,,werktage,efa897930c1ff2b1b4b4d92591da6fbeab3046d1a2d54d417ee28eae83664305,Hochlastzeitfenster-2027.pdf,
 10001505,,2027,MS,herbst,,werktage,efa897930c1ff2b1b4b4d92591da6fbeab3046d1a2d54d417ee28eae83664305,Hochlastzeitfenster-2027.pdf,
@@ -4231,6 +4543,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001521,,2027,NS,sommer,,werktage,68d95eeb0b5fc5fbb010b6a801f1e6c18986adaa93fe70a2b96e378338354369,HLZ_2027_Sto_20261104_extern.pdf,
 10001521,,2027,NS,herbst,,werktage,68d95eeb0b5fc5fbb010b6a801f1e6c18986adaa93fe70a2b96e378338354369,HLZ_2027_Sto_20261104_extern.pdf,
 10001521,,2027,NS,winter,11:30-13:30 18:30-20:30,werktage,68d95eeb0b5fc5fbb010b6a801f1e6c18986adaa93fe70a2b96e378338354369,HLZ_2027_Sto_20261104_extern.pdf,
+10001523,,2027,MS,fruehling,13:00-13:45,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,MS,sommer,12:45-13:15 14:00-14:15 14:45-15:00,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,MS,herbst,,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,MS,winter,,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,MS_NS,fruehling,13:00-13:30,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,MS_NS,sommer,12:45-13:15 14:00-14:15 14:45-15:00,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,MS_NS,herbst,,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,MS_NS,winter,,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,NS,fruehling,13:00-13:30 13:45-14:00 14:45-15:00,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,NS,sommer,12:45-13:15 14:00-14:30 14:45-15:15,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,NS,herbst,,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
+10001523,,2027,NS,winter,,werktage,852af31e587dfe55227d7488b1cf0fdba3e6e8a1e339355894b407ec07948234,hochlastzeitfenster-2027,
 10001525,,2027,HS_MS,fruehling,,werktage,f84d72d4e21bf4e5947aedc18c66b9f748bbe5ba092b167d40bf303e0f775407,Hochlastzeitfenster_TWO-GmbH_2027.pdf,"Titel im Blatt nennt 2026, Datei heißt 2027"
 10001525,,2027,HS_MS,sommer,07:00-09:00,werktage,f84d72d4e21bf4e5947aedc18c66b9f748bbe5ba092b167d40bf303e0f775407,Hochlastzeitfenster_TWO-GmbH_2027.pdf,"Titel im Blatt nennt 2026, Datei heißt 2027"
 10001525,,2027,HS_MS,herbst,,werktage,f84d72d4e21bf4e5947aedc18c66b9f748bbe5ba092b167d40bf303e0f775407,Hochlastzeitfenster_TWO-GmbH_2027.pdf,"Titel im Blatt nennt 2026, Datei heißt 2027"
@@ -4575,6 +4899,26 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001637,,2027,NS,sommer,,werktage,0846d419c3b7ac387cc9c2daa552b8bee4e86d05edb52e76fe8477384c5e9026,strom-netzbetrieb.html,
 10001637,,2027,NS,herbst,,werktage,0846d419c3b7ac387cc9c2daa552b8bee4e86d05edb52e76fe8477384c5e9026,strom-netzbetrieb.html,
 10001637,,2027,NS,winter,,werktage,0846d419c3b7ac387cc9c2daa552b8bee4e86d05edb52e76fe8477384c5e9026,strom-netzbetrieb.html,
+10001645,,2027,HS,fruehling,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,HS,sommer,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,HS,herbst,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,HS,winter,09:15-13:30,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,HS_MS,fruehling,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,HS_MS,sommer,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,HS_MS,herbst,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,HS_MS,winter,09:30-13:30,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS,fruehling,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS,sommer,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS,herbst,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS,winter,07:00-12:30 17:15-20:00,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS_NS,fruehling,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS_NS,sommer,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS_NS,herbst,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,MS_NS,winter,16:45-20:00,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,NS,fruehling,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,NS,sommer,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,NS,herbst,,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
+10001645,,2027,NS,winter,11:00-12:00,werktage,1150855451b7ab1fbc97b38a6d02ba0645823b0e70e2b672446354f4da347a2a,hochlastzeitfenster-2027.pdf,
 10001666,,2027,MS,fruehling,,werktage,6adecef86d674c2f5189267e9c4db2106412b53299412b99f81c476eab8f6335,Hochlastzeitfenster-EGS-2027.pdf,
 10001666,,2027,MS,sommer,,werktage,6adecef86d674c2f5189267e9c4db2106412b53299412b99f81c476eab8f6335,Hochlastzeitfenster-EGS-2027.pdf,
 10001666,,2027,MS,herbst,09:15-10:30 15:45-18:15,werktage,6adecef86d674c2f5189267e9c4db2106412b53299412b99f81c476eab8f6335,Hochlastzeitfenster-EGS-2027.pdf,
@@ -5343,6 +5687,26 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10001913,,2027,NS,sommer,,werktage,faab27ab87db1ee06dda42b7e38c531794a36a313c19c3b8386695be2e30b695,Hochlastzeitfenster_2027_Gesamt_Netze_Duisburg.pdf,
 10001913,,2027,NS,herbst,,werktage,faab27ab87db1ee06dda42b7e38c531794a36a313c19c3b8386695be2e30b695,Hochlastzeitfenster_2027_Gesamt_Netze_Duisburg.pdf,
 10001913,,2027,NS,winter,15:30-18:15,werktage,faab27ab87db1ee06dda42b7e38c531794a36a313c19c3b8386695be2e30b695,Hochlastzeitfenster_2027_Gesamt_Netze_Duisburg.pdf,
+10001915,,2027,HS,fruehling,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,HS,sommer,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,HS,herbst,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,HS,winter,08:45-09:00 14:00-14:15 14:30-19:00,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,HS_MS,fruehling,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,HS_MS,sommer,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,HS_MS,herbst,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,HS_MS,winter,14:30-19:15,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS,fruehling,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS,sommer,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS,herbst,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS,winter,07:30-14:00 14:15-14:45 16:30-19:30,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS_NS,fruehling,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS_NS,sommer,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS_NS,herbst,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,MS_NS,winter,17:00-19:30,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,NS,fruehling,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,NS,sommer,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,NS,herbst,,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
+10001915,,2027,NS,winter,11:00-13:30 17:00-19:30,werktage,b58cc9b9f63b7a09adeab5d7a49093376a7b852673199980b702ae7d3e7de3c3,N_Hochlastzeitfenster_2027_NNG.pdf,
 10002798,,2027,HS,fruehling,,werktage,c89a8a4296ea83778f5a107f5c885bcca95eaabeaf1313f82b459d225d406283,hochlastzeitfenster-2027.pdf,
 10002798,,2027,HS,sommer,,werktage,c89a8a4296ea83778f5a107f5c885bcca95eaabeaf1313f82b459d225d406283,hochlastzeitfenster-2027.pdf,
 10002798,,2027,HS,herbst,,werktage,c89a8a4296ea83778f5a107f5c885bcca95eaabeaf1313f82b459d225d406283,hochlastzeitfenster-2027.pdf,
@@ -5495,6 +5859,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10002915,Rülzheim,2027,NS,sommer,,werktage,e8eacbc5b6e040d32ae81de7d52a5627e36af2dd0cd89c2ceeae66e808ef328d,ThuegaNETZE_HLZF_Strom_Ruelzheim_2027.pdf,
 10002915,Rülzheim,2027,NS,herbst,12:15-13:45,werktage,e8eacbc5b6e040d32ae81de7d52a5627e36af2dd0cd89c2ceeae66e808ef328d,ThuegaNETZE_HLZF_Strom_Ruelzheim_2027.pdf,
 10002915,Rülzheim,2027,NS,winter,,werktage,e8eacbc5b6e040d32ae81de7d52a5627e36af2dd0cd89c2ceeae66e808ef328d,ThuegaNETZE_HLZF_Strom_Ruelzheim_2027.pdf,
+10002917,,2027,MS,fruehling,11:00-14:30,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,MS,sommer,12:45-13:00 14:30-14:45,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,MS,herbst,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,MS,winter,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,MS_NS,fruehling,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,MS_NS,sommer,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,MS_NS,herbst,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,MS_NS,winter,11:15-12:15 17:15-19:15,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,NS,fruehling,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,NS,sommer,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,NS,herbst,,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
+10002917,,2027,NS,winter,10:45-12:15 17:15-19:15,werktage,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92,REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,
 10002954,,2027,HS_MS,fruehling,,werktage,f5dd0b6f27cf6527dfc2ca087ace0b759becbbe8310473d99b69394b0a21315e,Hochlastzeitfenster_Übersicht_2027.pdf,
 10002954,,2027,HS_MS,sommer,,werktage,f5dd0b6f27cf6527dfc2ca087ace0b759becbbe8310473d99b69394b0a21315e,Hochlastzeitfenster_Übersicht_2027.pdf,
 10002954,,2027,HS_MS,herbst,,werktage,f5dd0b6f27cf6527dfc2ca087ace0b759becbbe8310473d99b69394b0a21315e,Hochlastzeitfenster_Übersicht_2027.pdf,
@@ -5511,6 +5887,26 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10002954,,2027,NS,sommer,,werktage,f5dd0b6f27cf6527dfc2ca087ace0b759becbbe8310473d99b69394b0a21315e,Hochlastzeitfenster_Übersicht_2027.pdf,
 10002954,,2027,NS,herbst,,werktage,f5dd0b6f27cf6527dfc2ca087ace0b759becbbe8310473d99b69394b0a21315e,Hochlastzeitfenster_Übersicht_2027.pdf,
 10002954,,2027,NS,winter,17:15-20:15,werktage,f5dd0b6f27cf6527dfc2ca087ace0b759becbbe8310473d99b69394b0a21315e,Hochlastzeitfenster_Übersicht_2027.pdf,
+10002966,,2027,HS,fruehling,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,HS,sommer,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,HS,herbst,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,HS,winter,11:30-14:30,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,HS_MS,fruehling,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,HS_MS,sommer,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,HS_MS,herbst,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,HS_MS,winter,10:30-14:45 18:30-19:30,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS,fruehling,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS,sommer,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS,herbst,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS,winter,10:15-16:30 17:30-20:30,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS_NS,fruehling,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS_NS,sommer,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS_NS,herbst,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,MS_NS,winter,18:00-21:00,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,NS,fruehling,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,NS,sommer,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,NS,herbst,,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
+10002966,,2027,NS,winter,18:00-21:00,werktage,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275,hochlastzeitfenster-eng.xls,
 10002974,,2027,HS_MS,fruehling,,werktage,973ef82e200dac2112c901e056eac5e8118d37ebd44b3c811567f8da73ffac78,Individuelle_Netzentgelte_Strom_2027.pdf,
 10002974,,2027,HS_MS,sommer,,werktage,973ef82e200dac2112c901e056eac5e8118d37ebd44b3c811567f8da73ffac78,Individuelle_Netzentgelte_Strom_2027.pdf,
 10002974,,2027,HS_MS,herbst,06:45-09:45,werktage,973ef82e200dac2112c901e056eac5e8118d37ebd44b3c811567f8da73ffac78,Individuelle_Netzentgelte_Strom_2027.pdf,
@@ -5583,6 +5979,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10002996,,2027,NS,sommer,,werktage,5080ac024621df27ee62fb0cd1fbaaaef0394602ba3a59470c33399a8eb41162,SWBBn_Hochlastzeitfenster_2027.pdf,
 10002996,,2027,NS,herbst,17:00-19:30,werktage,5080ac024621df27ee62fb0cd1fbaaaef0394602ba3a59470c33399a8eb41162,SWBBn_Hochlastzeitfenster_2027.pdf,
 10002996,,2027,NS,winter,17:00-19:30,werktage,5080ac024621df27ee62fb0cd1fbaaaef0394602ba3a59470c33399a8eb41162,SWBBn_Hochlastzeitfenster_2027.pdf,
+10002997,,2027,MS,fruehling,,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,MS,sommer,,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,MS,herbst,,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,MS,winter,07:15-09:15 10:00-13:15 17:15-19:30,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,MS_NS,fruehling,,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,MS_NS,sommer,,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,MS_NS,herbst,17:15-18:45,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,MS_NS,winter,09:00-09:30 09:45-13:00 16:45-20:00,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,NS,fruehling,,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,NS,sommer,,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,NS,herbst,17:15-18:30,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
+10002997,,2027,NS,winter,08:30-09:30 09:45-13:00 16:45-20:00,werktage,f3650d5cafe43e3f6850b4ad4752da11de77cce67964c0082b53540916c51cfb,ena+s181.pdf,
 10003001,,2027,MS,fruehling,13:15-14:30,werktage,0b183a4b7398def9b47e67d35be5972cd5cf803d80351dbd63a8671dda098eeb,hochlastzeitfenster_2027.pdf,
 10003001,,2027,MS,sommer,12:00-14:15 14:30-14:45,werktage,0b183a4b7398def9b47e67d35be5972cd5cf803d80351dbd63a8671dda098eeb,hochlastzeitfenster_2027.pdf,
 10003001,,2027,MS,herbst,,werktage,0b183a4b7398def9b47e67d35be5972cd5cf803d80351dbd63a8671dda098eeb,hochlastzeitfenster_2027.pdf,
@@ -5759,6 +6167,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10003043,,2027,NS,sommer,,werktage,24382919ea4e4bed3522353b935c0da50290bc434c8f4ac80f6fbc441e4d1d9f,S_ewsN_HLZF_automatisierteVersion_2027.pdf,
 10003043,,2027,NS,herbst,,werktage,24382919ea4e4bed3522353b935c0da50290bc434c8f4ac80f6fbc441e4d1d9f,S_ewsN_HLZF_automatisierteVersion_2027.pdf,
 10003043,,2027,NS,winter,11:00-12:00 12:15-12:30 13:45-14:00 17:00-18:30,werktage,24382919ea4e4bed3522353b935c0da50290bc434c8f4ac80f6fbc441e4d1d9f,S_ewsN_HLZF_automatisierteVersion_2027.pdf,
+10003053,,2027,MS,fruehling,09:00-12:15,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,MS,sommer,10:00-13:00,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,MS,herbst,07:45-08:15 09:30-10:30 11:00-12:30,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,MS,winter,07:30-12:00,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,MS_NS,fruehling,08:30-10:00 11:00-13:00,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,MS_NS,sommer,08:15-09:00 10:15-12:45,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,MS_NS,herbst,09:15-12:00 17:15-18:00,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,MS_NS,winter,09:15-12:30,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,NS,fruehling,09:00-10:00 11:00-13:15,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,NS,sommer,10:30-13:15 13:30-13:45,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,NS,herbst,11:00-13:45 14:00-14:15,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
+10003053,,2027,NS,winter,10:30-14:30,werktage,4840f36f97f5c14a176284d086f8dfd4174a29fd3462c3c9f5784e65a414ba8f,stromnev_19_2.pdf,
 10003055,,2027,HS,fruehling,,werktage,7ff927821705a08b56c89836862545b5d2c4c00c891b7d0619c39b5d11520134,hochlastzeitfenster-fur-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003055,,2027,HS,sommer,14:45-15:15,werktage,7ff927821705a08b56c89836862545b5d2c4c00c891b7d0619c39b5d11520134,hochlastzeitfenster-fur-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003055,,2027,HS,herbst,,werktage,7ff927821705a08b56c89836862545b5d2c4c00c891b7d0619c39b5d11520134,hochlastzeitfenster-fur-2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
@@ -5947,6 +6367,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10003122,,2027,NS,sommer,,werktage,6126b946b673392cfe5fdcf4d7633ee16c45ff63135d76b47a3659b30caae96e,hochlastzeitfenster_stralsund_aktuell.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003122,,2027,NS,herbst,16:15-19:15,werktage,6126b946b673392cfe5fdcf4d7633ee16c45ff63135d76b47a3659b30caae96e,hochlastzeitfenster_stralsund_aktuell.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003122,,2027,NS,winter,11:30-12:00 16:45-19:15,werktage,6126b946b673392cfe5fdcf4d7633ee16c45ff63135d76b47a3659b30caae96e,hochlastzeitfenster_stralsund_aktuell.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
+10003127,,2027,MS,fruehling,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,MS,sommer,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,MS,herbst,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,MS,winter,11:00-13:15 17:15-19:15,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,MS_NS,fruehling,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,MS_NS,sommer,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,MS_NS,herbst,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,MS_NS,winter,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,NS,fruehling,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,NS,sommer,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,NS,herbst,,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
+10003127,,2027,NS,winter,17:00-19:30,werktage,365077a3079d535b7d7f2e2c4116fa160bc2bd4c53d6480ecee66c82a4326e6b,netzstrukturdaten-strom.html,
 10003129,,2027,HS_MS,fruehling,,werktage,83f9a516c2033cea09f04552f24e2eecf14e8f8f00a50c2392a555c1ea6c16b9,HLZF-2027.pdf,
 10003129,,2027,HS_MS,sommer,,werktage,83f9a516c2033cea09f04552f24e2eecf14e8f8f00a50c2392a555c1ea6c16b9,HLZF-2027.pdf,
 10003129,,2027,HS_MS,herbst,11:00-11:30,werktage,83f9a516c2033cea09f04552f24e2eecf14e8f8f00a50c2392a555c1ea6c16b9,HLZF-2027.pdf,
@@ -6163,6 +6595,22 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10003233,,2027,NS,sommer,,werktage,3fd8a8de16b409d37cc48ad87c6bcded17562c0b1ab23e45c4501ac7d271f7c4,hochlastzeitfenster,
 10003233,,2027,NS,herbst,,werktage,3fd8a8de16b409d37cc48ad87c6bcded17562c0b1ab23e45c4501ac7d271f7c4,hochlastzeitfenster,
 10003233,,2027,NS,winter,16:30-19:30,werktage,3fd8a8de16b409d37cc48ad87c6bcded17562c0b1ab23e45c4501ac7d271f7c4,hochlastzeitfenster,
+10003235,,2027,HS_MS,fruehling,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,HS_MS,sommer,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,HS_MS,herbst,14:45-17:15,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,HS_MS,winter,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS,fruehling,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS,sommer,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS,herbst,14:30-17:15,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS,winter,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS_NS,fruehling,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS_NS,sommer,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS_NS,herbst,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,MS_NS,winter,07:15-08:00,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,NS,fruehling,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,NS,sommer,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,NS,herbst,,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
+10003235,,2027,NS,winter,07:15-08:00,werktage,f7cc4b02beba8fed27fd624147680158151ba31ee535070fe3894fd1da024db0,260925-ubersicht-der-hlz-2027-arneburg.xlsx,
 10003284,,2027,HS_MS,fruehling,,werktage,911afbc2fbf87540e07e995b8ab2419601e5ef4ccf70b78bb94892952567abc0,SWD_HLZF_2027_allaSpE.pdf,
 10003284,,2027,HS_MS,sommer,,werktage,911afbc2fbf87540e07e995b8ab2419601e5ef4ccf70b78bb94892952567abc0,SWD_HLZF_2027_allaSpE.pdf,
 10003284,,2027,HS_MS,herbst,08:00-11:00,werktage,911afbc2fbf87540e07e995b8ab2419601e5ef4ccf70b78bb94892952567abc0,SWD_HLZF_2027_allaSpE.pdf,
@@ -6603,6 +7051,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10003780,,2027,MS_NS,sommer,,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
 10003780,,2027,MS_NS,herbst,,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
 10003780,,2027,MS_NS,winter,06:30-14:45,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003782,,2027,MS,fruehling,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,MS,sommer,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,MS,herbst,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,MS,winter,09:15-13:30 17:45-18:00,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,MS_NS,fruehling,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,MS_NS,sommer,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,MS_NS,herbst,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,MS_NS,winter,17:15-19:30,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,NS,fruehling,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,NS,sommer,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,NS,herbst,,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
+10003782,,2027,NS,winter,17:30-19:30,werktage,e6f2f41d2490801768fdb48f8babf787728b7f7ab2c2a4a2c2af24014feaa293,download,
 10003785,,2027,MS,fruehling,08:15-11:15,werktage,64c5caaf6e2fa7e9c7962038e5bf7ce6bef396eae32d3e669d325eb56b31db20,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003785,,2027,MS,sommer,,werktage,64c5caaf6e2fa7e9c7962038e5bf7ce6bef396eae32d3e669d325eb56b31db20,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003785,,2027,MS,herbst,,werktage,64c5caaf6e2fa7e9c7962038e5bf7ce6bef396eae32d3e669d325eb56b31db20,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
@@ -6611,6 +7071,22 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10003785,,2027,NS,sommer,,werktage,64c5caaf6e2fa7e9c7962038e5bf7ce6bef396eae32d3e669d325eb56b31db20,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003785,,2027,NS,herbst,,werktage,64c5caaf6e2fa7e9c7962038e5bf7ce6bef396eae32d3e669d325eb56b31db20,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
 10003785,,2027,NS,winter,10:15-13:15 16:45-19:45,werktage,64c5caaf6e2fa7e9c7962038e5bf7ce6bef396eae32d3e669d325eb56b31db20,Hochlastzeitfenster_2027.pdf,"Blatt nennt Zeitstempel am Ende der Viertelstunde, Beginn -15 min"
+10003828,,2027,HS_MS,fruehling,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,HS_MS,sommer,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,HS_MS,herbst,07:30-12:00,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,HS_MS,winter,07:30-15:00 16:30-18:30,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS,fruehling,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS,sommer,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS,herbst,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS,winter,07:30-13:45 14:45-18:15,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS_NS,fruehling,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS_NS,sommer,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS_NS,herbst,19:00-22:45,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,MS_NS,winter,19:00-22:30,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,NS,fruehling,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,NS,sommer,,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,NS,herbst,17:15-19:15,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
+10003828,,2027,NS,winter,18:30-22:30,werktage,813f68337929ccb2b7dc5a8ea072d8573ab3ff70e9113ee1b30595a1772038da,hochlastzeitfenster-2027.pdf,
 10003890,,2027,MS,fruehling,,werktage,13e67d02a0d59d220a1d4cc68bee859593d380a70c3800f7419b6dfcb32b5442,hochlastzeitfenster-2027.pdf,
 10003890,,2027,MS,sommer,,werktage,13e67d02a0d59d220a1d4cc68bee859593d380a70c3800f7419b6dfcb32b5442,hochlastzeitfenster-2027.pdf,
 10003890,,2027,MS,herbst,09:45-13:15,werktage,13e67d02a0d59d220a1d4cc68bee859593d380a70c3800f7419b6dfcb32b5442,hochlastzeitfenster-2027.pdf,
@@ -7031,6 +7507,18 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10010973,,2027,NS,sommer,11:00-13:00,werktage,34018c99ec0964b3e3ca57d697b8d61bf12f625dba7aad83cab7ef41b83e306f,Hochlastzeitfenster-2027-Weiler-Waerme-eG.pdf,
 10010973,,2027,NS,herbst,,werktage,34018c99ec0964b3e3ca57d697b8d61bf12f625dba7aad83cab7ef41b83e306f,Hochlastzeitfenster-2027-Weiler-Waerme-eG.pdf,
 10010973,,2027,NS,winter,,werktage,34018c99ec0964b3e3ca57d697b8d61bf12f625dba7aad83cab7ef41b83e306f,Hochlastzeitfenster-2027-Weiler-Waerme-eG.pdf,
+10011049,,2027,MS,fruehling,,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,MS,sommer,,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,MS,herbst,16:30-19:30,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,MS,winter,10:30-13:30 15:30-19:30,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,MS_NS,fruehling,,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,MS_NS,sommer,,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,MS_NS,herbst,16:30-19:30,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,MS_NS,winter,16:30-19:30,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,NS,fruehling,,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,NS,sommer,,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,NS,herbst,16:30-19:30,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
+10011049,,2027,NS,winter,16:30-19:30,werktage,d0892dd4a9d07f8a6dde8e8660b20cc89d8864b920d9aa35492a80a6a336ffdf,netze-marktkommunikation,
 10011102,,2027,HS_MS,fruehling,,werktage,f19af1c9a245bee8143c68cac8e638543a8dcecbeeadb3ef69f329fbcc375de5,SVS-Hochlastzeitfenster-2027.pdf,
 10011102,,2027,HS_MS,sommer,11:45-12:45 14:30-15:00 15:30-24:00,werktage,f19af1c9a245bee8143c68cac8e638543a8dcecbeeadb3ef69f329fbcc375de5,SVS-Hochlastzeitfenster-2027.pdf,
 10011102,,2027,HS_MS,herbst,,werktage,f19af1c9a245bee8143c68cac8e638543a8dcecbeeadb3ef69f329fbcc375de5,SVS-Hochlastzeitfenster-2027.pdf,
@@ -7139,6 +7627,26 @@ operator_id,area,year,voltage,season,windows,days,sha256,file,note
 10012048,,2027,NS,sommer,12:15-14:15,werktage,805a8f4d6cc574ed0c6d725a548993a88f44bfd99c1decf0de038cb4cc5b0c1e,Hochlastzeitfenster_2027.pdf,
 10012048,,2027,NS,herbst,12:15-14:15,werktage,805a8f4d6cc574ed0c6d725a548993a88f44bfd99c1decf0de038cb4cc5b0c1e,Hochlastzeitfenster_2027.pdf,
 10012048,,2027,NS,winter,,werktage,805a8f4d6cc574ed0c6d725a548993a88f44bfd99c1decf0de038cb4cc5b0c1e,Hochlastzeitfenster_2027.pdf,
+10012071,,2027,HS,fruehling,08:00-11:45 12:30-13:45,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,HS,sommer,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,HS,herbst,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,HS,winter,08:00-16:15,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,HS_MS,fruehling,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,HS_MS,sommer,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,HS_MS,herbst,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,HS_MS,winter,08:45-10:00 10:30-15:00,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS,fruehling,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS,sommer,12:30-15:30,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS,herbst,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS,winter,09:15-12:45 13:45-14:15 15:00-15:45,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS_NS,fruehling,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS_NS,sommer,09:15-13:45,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS_NS,herbst,10:00-13:00,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,MS_NS,winter,10:00-13:00,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,NS,fruehling,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,NS,sommer,,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,NS,herbst,17:45-20:45,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
+10012071,,2027,NS,winter,18:00-21:00,werktage,c92a0b1a64b9d61e3361d120b670952b7f062e9c6846a7fec94bf9b37aa129ca,individuelle_netzentgelte_gemaess_19_abs2.pdf,
 10012181,,2027,MS,fruehling,,werktage,3c0dfca322656fb94fa4d0d024325fe95f8b379c8b9661045efa12c253cd934a,HLZF-2027-fuer-atypische-Netznutzung-MSP_SWD.pdf,
 10012181,,2027,MS,sommer,,werktage,3c0dfca322656fb94fa4d0d024325fe95f8b379c8b9661045efa12c253cd934a,HLZF-2027-fuer-atypische-Netznutzung-MSP_SWD.pdf,
 10012181,,2027,MS,herbst,,werktage,3c0dfca322656fb94fa4d0d024325fe95f8b379c8b9661045efa12c253cd934a,HLZF-2027-fuer-atypische-Netznutzung-MSP_SWD.pdf,
