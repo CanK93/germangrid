@@ -81,6 +81,16 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(self.rows("SELECT monate, von_min, bis_min, tage FROM zeitfenster ORDER BY von_min"),
                          [(0b100000000011, 570, 750, "werktage"), (0b100000000011, 975, 1155, "werktage")])
 
+    def test_peak_windows_per_area_and_document(self):
+        base = {"operator_id": "2", "year": 2027, "season": "winter", "days": "werktage", "file": "hlf.pdf"}
+        write_csv(self.data.root / "hlf.csv", HLF, [base | {"area": a, "voltage": v, "windows": w, "sha256": s * 64} for a, v, w, s in
+                                                   (("Nord", "MS", "08:00-09:00", "c"), ("Nord", "NS", "17:00-24:00", "d"), ("Süd", "MS", "10:00-11:00", "c"))])
+        write_csv(self.data.root / "hlf_quellen.csv", ["operator_id", "year", "url", "sha256"], [{"operator_id": "2", "year": 2027, "url": "https://x/hlf.pdf", "sha256": "c" * 64}])
+        self.load()
+        self.assertEqual(self.rows("SELECT g.name, z.ebene, z.von_min, z.bis_min, d.url FROM zeitfenster z JOIN fassung f USING (fassung_id) JOIN netzgebiet g USING (netzgebiet_id) "
+                                   "JOIN dokument d USING (dokument_id) ORDER BY 1, 2"),
+                         [("Nord", "MS", 480, 540, "https://x/hlf.pdf"), ("Nord", "NS", 1020, 1440, None), ("Süd", "MS", 600, 660, "https://x/hlf.pdf")])
+
     def test_postcode_with_two_networks_and_unknown_operator(self):
         row = {"plz": "12345", "ags": "05315000", "gemeinde": "Köln", "anlagen": 9, "anteil": 0.5, "stand": "2026-12-23"}
         write_csv(self.data.root / "plz.csv", POSTCODES, [row | {"operator_id": o, "operator": f"Netz {o}"} for o in ("1", "2", "9")])

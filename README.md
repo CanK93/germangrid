@@ -7,7 +7,7 @@ Die Daten liegen direkt in diesem Repository:
 - `data/netzentgelte-JAHR.csv`: Kerntarife, eine Zeile je Betreiber, Netzgebiet und Spannungsebene
 - `data/tariffs/JAHR/`: je Preisblatt eine JSON-Datei mit allen Einzelpreisen, Belegseite, Originaltext und Prüfergebnis
 
-- `data/hlf.csv`: Hochlastzeitfenster (§ 19 Abs. 2 StromNEV), bisher für fünf Betreiber. Ein leeres Feld `windows` heißt „kein Fenster“, eine fehlende Zeile „nicht bekannt“
+- `data/hlf.csv`: Hochlastzeitfenster (§ 19 Abs. 2 Satz 1 StromNEV) je Betreiber, Netzgebiet, Spannungsebene und Jahreszeit; Fundstellen in `data/hlf_quellen.csv`. Die Zeiten sind Uhrzeiten von Beginn bis Ende; nennt ein Blatt Zeitstempel, ist das umgerechnet und steht in `note`. Ein leeres Feld `windows` heißt „kein Fenster“, eine fehlende Zeile „nicht bekannt“
 - `data/abgaben.csv`: bundesweite Umlagen
 - `data/plz.csv`: welcher Netzbetreiber in welcher PLZ und Gemeinde das Niederspannungsnetz betreibt
 

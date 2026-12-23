@@ -40,7 +40,7 @@ GRUPPEN = [("standard", "Normalpreis"), ("kommunal", "Gemeinde mit Kommunalrabat
 BESTAND = {"heat_pump": "waermepumpe_alt", "storage_heating": "nachtspeicher_alt", "ev": "wallbox_alt"}
 STAND = {"preliminary": "vorlaeufig", "final": "endgueltig", "unknown": "unklar"}
 SAISON = {"fruehling": (3, 4, 5), "sommer": (6, 7, 8), "herbst": (9, 10, 11), "winter": (12, 1, 2)}
-HLF = ["operator_id", "year", "voltage", "season", "windows", "days", "sha256", "file", "note"]
+HLF = ["operator_id", "area", "year", "voltage", "season", "windows", "days", "sha256", "file", "note"]
 ABGABEN = ["abgabe", "gruppe", "gueltig_ab", "gueltig_bis", "wert", "einheit", "quelle"]
 
 
@@ -189,18 +189,21 @@ class Loader:
 
     def peak_windows(self):
         """Hochlastzeitfenster aus data/hlf.csv."""
-        versions, names = {}, self.data.operators()
+        versions, documents, names = {}, set(), self.data.operators()
+        links = {(r["operator_id"], r["sha256"]): r["url"] for r in self.data.table("hlf_quellen.csv")}
         for row in self.data.table("hlf.csv"):
-            key = row["operator_id"], int(row["year"])
+            key = row["operator_id"], int(row["year"]), row.get("area") or ""
             if row["operator_id"] not in names:
                 self.notes[f"HLF ohne bekannten Betreiber: {row['operator_id']}"] += 1
                 continue
             if key not in versions:
-                self.document(row["sha256"], row["operator_id"], None, "")
-                versions[key] = self.add("fassung", netzgebiet_id=self.area(row["operator_id"]), thema="hlf", gueltig_ab=f"{key[1]}-01-01",
+                versions[key] = self.add("fassung", netzgebiet_id=self.area(row["operator_id"], key[2]), thema="hlf", gueltig_ab=f"{key[1]}-01-01",
                                          gueltig_bis=f"{key[1] + 1}-01-01", stand="endgueltig", erfasst_am="", geprueft=1)
-                self.add("fassung_dokument", fassung_id=versions[key], dokument_id=row["sha256"])
             fid, times = versions[key], row["windows"].split()
+            if (fid, row["sha256"]) not in documents:
+                documents.add((fid, row["sha256"]))
+                self.document(row["sha256"], row["operator_id"], links.get((row["operator_id"], row["sha256"])), "")
+                self.add("fassung_dokument", fassung_id=fid, dokument_id=row["sha256"])
             self.add("hlf_abdeckung", fassung_id=fid, ebene=row["voltage"], saison=row["season"], hat_fenster=int(bool(times)))
             for a, b in (part for t in times for part in spans(*t.split("-"))):
                 self.add("zeitfenster", fassung_id=fid, ebene=row["voltage"], zweck="hlf", monate=month_bits(SAISON[row["season"]]),
