@@ -26,6 +26,26 @@ def words_of(page):
     return [[round(w[0]), round(w[1]), round(w[2]), round(w[3]), w[4]] for w in page.get_text("words", sort=True)]
 
 
+def rules_of(page):
+    """Waagrechte und senkrechte Linien: Sie zeigen, zu welcher Tabellenzelle eine Uhrzeit gehört."""
+    found = set()
+    for path in page.get_drawings():
+        for item in path["items"]:
+            if item[0] == "l":
+                a, b = item[1], item[2]
+                boxes = [(min(a.x, b.x), min(a.y, b.y), max(a.x, b.x), max(a.y, b.y))]
+            elif item[0] == "re":
+                x0, y0, x1, y1 = item[1]
+                boxes = [(x0, y0, x1, y1)] if min(x1 - x0, y1 - y0) < 3 else \
+                    [(x0, y0, x1, y0), (x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1)]
+            else:
+                continue
+            for x0, y0, x1, y1 in boxes:
+                if max(x1 - x0, y1 - y0) >= 5 and min(x1 - x0, y1 - y0) < 3:
+                    found.add((round(x0), round(y0), round(x1), round(y1)))
+    return sorted(found)[:3000]
+
+
 def emit(kind, operator, url, page, content, sha="", note=""):
     packed = base64.b64encode(zlib.compress(json.dumps(content, ensure_ascii=False).encode(), 9)).decode()
     parts = [packed[i:i + 8000] for i in range(0, len(packed), 8000)]
@@ -52,6 +72,29 @@ def scan(data, year):
         for number, words in pages_with_windows(data.document(sha).read_bytes())[0]:
             emit("blatt", row["operator_id"], row["url"], number, words, sha)
     print("durchsucht:", len(seen))
+
+
+def show_sources(data, year):
+    """Die in data/hlf_quellen.csv eingetragenen Dokumente mit Wörtern und Tabellenlinien ausgeben."""
+    def one(row):
+        path = data.document(row["sha256"])
+        if path.exists():
+            body = path.read_bytes()
+        else:
+            with acq.client() as http:
+                body = acq.fetch(http, row["url"]).body
+        if b"%PDF-" not in body[:1024]:
+            return emit("fehler", row["operator_id"], row["url"], 0, [], note="nicht abrufbar")
+        sha, count = data.store_document(body)
+        wanted = {n for n, _ in pages_with_windows(body)[0]}
+        with pymupdf.open(stream=body, filetype="pdf") as doc:
+            for n, page in enumerate(doc, 1):
+                if n in wanted or (count <= 8 or n - 1 in wanted) and CLOCK.search(page.get_text()):
+                    page.remove_rotation()
+                    emit("tabelle", row["operator_id"], row["url"], n, {"words": words_of(page), "rules": rules_of(page)}, sha)
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(one, [r for r in data.table("hlf_quellen.csv") if int(r["year"]) == year and r["sha256"]]))
 
 
 def rank_link(link, text, year):
