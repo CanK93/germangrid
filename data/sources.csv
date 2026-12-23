@@ -52,6 +52,7 @@ operator_id,year,url,official_page,origin
 10000184,2027,https://www.stwbs.de/fileadmin/Dokumente/Netz/Strom/LRV_Strom/SW_BS_Preisblatt_NN_Strom_2027.pdf,https://www.stwbs.de/netze-und-netzanschluss/stromnetz/netzentgelte-netzzugang,search
 10000185,2027,https://www.esm-selb.de/fileadmin/migrated/mobile/netz/strom/ESM_Preisblatt_Netznutzung_Strom_2027.pdf,https://www.esm-selb.de/leistungen/service/stromnetz,search
 10000191,2027,https://www.stadtwerke-rheine.de/de/Netze/Stromnetz/Preisblatt-Strom-2027-vorlaeufig.pdf,https://www.stadtwerke-rheine.de/Stromnetz/Netzzugang-Entgelte,search
+10000192,2027,https://stadtwerke-roth.de/netze/strom/,,manual
 10000195,2027,https://die-energie.de/fileadmin/netz/Netzinfo/Netzentgelte/Strom/ENERGIE_Strom_Preisblatt_2027_endg%C3%BCltig_20261215.pdf,https://die-energie.de/netz/marktpartner/,search
 10000200,2027,https://www.stadtwerke-schkeuditz.de/,https://www.stadtwerke-schkeuditz.de/,manual
 10000200,2027,https://www.stadtwerke-schkeuditz.de/fileadmin/user_upload/Dokumente/Strom/Preisblaetter/Preisblatt_Netznutzung_Strom_2027.pdf,https://www.stadtwerke-schkeuditz.de/,official_page
@@ -899,6 +900,7 @@ operator_id,year,url,official_page,origin
 10003011,2027,https://www.mit-n.de/fileadmin/user_upload/Dateien/Marktpartner/Strom/Netzentgelte/MIT.N_Preisblatt_Strom_2027.pdf,https://www.mit-n.de/marktpartner/strom,search
 10003013,2027,https://www.regensburg-netz.de/fileadmin/Downloads/Fuer_Partner/Netzkunden_Lieferanten/Netzentgelte_Umlagen/2027/Preisblaetter_Gesamt_endgueltig_2027.pdf,https://www.regensburg-netz.de/fuer-partner/netzkunden-lieferanten/netzentgelte-umlagen,search
 10003017,2027,https://www.energienetze-bayern.com/de/strom/netzzugang.html,https://www.energienetze-bayern.com/de/strom/netzzugang.html,search
+10003017,2027,https://www.energienetze-bayern.com/content/dam/revu-global/energienetze-bayern/Files/Strom/Netzzugang/Netzentgelte/energienetze-bayern-preisblatt-strom-2027-vorlaeufig.pdf,,manual
 10003018,2027,https://www.vse-verteilnetz.de/fileadmin/dokumente/Stromnetz/Netzentgelte/pdf/Preisblatt_NNE_01012027.pdf,https://www.vse-verteilnetz.de/unser-stromnetz/netzentgelte.html,search
 10003019,2027,https://www.husumnetz.de/wp-content/uploads/2026/12/2027_01_01_HusumNetz_endgueltiges-Preisblaetter_Netzentgelte-Strom.pdf,https://www.husumnetz.de/leistungen/stromnetz/netzzugang-entgelte/,search
 10003021,2027,https://www.energis-netzgesellschaft.de/fileadmin/dokumente/energie_beziehen/Preise/S_eNetz_Preisblatt_NNE_2027_vorl%C3%A4ufig.pdf,https://www.energis-netzgesellschaft.de/energie-beziehen/strom-verordnungen-und-vertraege/netzentgelte-strom,search
@@ -1024,6 +1026,7 @@ operator_id,year,url,official_page,origin
 10007064,2027,https://www.stadtwerke-schwarzenbach.de/pflichtangaben-und-downloads/pflichtangaben-stromnetz,https://www.stadtwerke-schwarzenbach.de/pflichtangaben-und-downloads/pflichtangaben-stromnetz,search
 10007064,2027,https://www.stadtwerke-schwarzenbach.de/dokumente/sads/strom/Entgelte_2025/Entgelte_2027/Netzentgelte_2027_Schwarzenbach_Strom.pdf,https://www.stadtwerke-schwarzenbach.de/pflichtangaben-und-downloads/pflichtangaben-stromnetz,official_page
 10007066,2027,https://www.swa-netze.de/sparten/strom/netzzugang-strom/,https://www.swa-netze.de/sparten/strom/netzzugang-strom/,search
+10007066,2027,https://www.swa-netze.de/strom/netzzugang-und-entgelte,,manual
 10007071,2027,https://keep-gmbh.com/de/downloads/content/netzentgelte/2026/Endgueltiges-Preisblat-31-12-2026.pdf,https://keep-gmbh.com/de/netz/netzentgelte/,search
 10007078,2027,https://www.stromversorgung-pfaffenhofen.de/upload/files/20261231_Preisblatt_Pfaffenhofen_NNE_2027.pdf,https://www.stromversorgung-pfaffenhofen.de/netzzugang/netzentgelte,search
 10007080,2027,https://www.stromnetz-kulmbach.de/fileadmin/files/Netzzugang/20261214_Stromnetz_Kulmbach_GmbH___Co._KG_Preisblatt_2027.pdf,https://www.stromnetz-kulmbach.de/de/netzzugang/,search
@@ -1054,6 +1057,7 @@ operator_id,year,url,official_page,origin
 10010580,2027,https://www.stadtwerke-jena-netze.de/dam/jcr:55419f4d-1b73-4e56-93bb-961d33224179/NBS_2027_endg%C3%BCltiges_%C2%A714a-V2.pdf,https://www.stadtwerke-jena-netze.de/partner/lieferanten/netznutzung.html,manual
 10010678,2027,https://www.stadtwerke-lehrte.de/de/Netze1/Strom/Netzzugang-Entgelte/Preisblatt-Strom-2027-fin.-Netzentgelte.pdf,https://www.stadtwerke-lehrte.de/de/Netze1/Strom/,search
 10010846,2027,https://www.nordnetz.com/content/dam/revu-global/nordnetz/Dokumente/NordNetz/Netzinformationen/netzentgelte_strom/2027/nordnetz_netzentgelte_strom_ab_01012027.pdf,https://www.nordnetz.com/de/stromnetz/netznutzung-strom.html,search
+10010846,2027,https://www.nordnetz.com/content/dam/revu-global/nordnetz/Dokumente/NordNetz/Netzinformationen/netzentgelte_strom/2027/nordnetz_netzentgelte_strom_vorlaeufig_ab_01012027.pdf,,manual
 10010880,2027,https://www.n-hl.de/files/downloads/pdf/netznutzung_strom/preisblaetter/NHL_Preisblaetter_Strom_vorl%C3%A4ufig_2027.pdf,https://www.n-hl.de/index.php/netznutzung/preisblaetter.html,search
 10010889,2027,https://stadtwerke-barmstedt.de/fileadmin/user_upload/SWB_12_Preisblatt_StromnetzNutzung_161226.pdf,https://www.stadtwerke-barmstedt.de/ueber-uns/informationen-fuer-marktpartner/stromnetz/,search
 10010973,2027,https://weilerwaerme.de/wp-content/uploads/2026/10/pdf24_zusammengefuegt.pdf,https://weilerwaerme.de/downloads/,search

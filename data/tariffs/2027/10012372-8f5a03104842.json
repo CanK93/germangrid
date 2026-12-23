@@ -1,0 +1,1228 @@
+{
+ "operator_id": "10012372",
+ "operator": "Stadtwerke Olching Stromnetz GmbH & Co. KG",
+ "year": 2027,
+ "extractor": "2.2",
+ "extracted_at": "2026-12-23T09:15:34+00:00",
+ "document": {
+  "url": "https://assets.stromnetz-olching.de/media/downloads/2026/12/17/20270101_Stadtwerke_Olching_Stromnetz_GmbH__Co._KG_Preisblatt_NNE2027.pdf",
+  "sha256": "8f5a031048426d36f6d4ce213f37c6196908443f8c128ea1f71e022847eafe8f",
+  "pages": "19",
+  "fetched_at": "2026-12-23T09:15:34+00:00"
+ },
+ "info": {
+  "operator_name": "Stadtwerke Olching Stromnetz GmbH & Co. KG",
+  "year": 2027,
+  "document_kind": "price_sheet",
+  "publication_status": "final",
+  "valid_from": "2027-01-01"
+ },
+ "status": "auto_checked",
+ "core": [
+  {
+   "area": "",
+   "voltage": "HS_MS",
+   "lp_unter_2500": 8.37,
+   "ap_unter_2500": 2.12,
+   "lp_ab_2500": 44.2,
+   "ap_ab_2500": 0.69,
+   "lp_monat": 7.37,
+   "ap_monat": 0.69,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    3,
+    5
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS",
+   "lp_unter_2500": 8.96,
+   "ap_unter_2500": 2.89,
+   "lp_ab_2500": 62.46,
+   "ap_ab_2500": 0.75,
+   "lp_monat": 10.41,
+   "ap_monat": 0.75,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    3,
+    5
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "MS_NS",
+   "lp_unter_2500": 12.94,
+   "ap_unter_2500": 3.72,
+   "lp_ab_2500": 74.46,
+   "ap_ab_2500": 1.26,
+   "lp_monat": 12.41,
+   "ap_monat": 1.26,
+   "slp_grundpreis": null,
+   "slp_arbeitspreis": null,
+   "modul1_reduzierung": null,
+   "modul2_arbeitspreis": null,
+   "modul3_standard": null,
+   "modul3_hoch": null,
+   "modul3_niedrig": null,
+   "pages": [
+    3,
+    5
+   ]
+  },
+  {
+   "area": "",
+   "voltage": "NS",
+   "lp_unter_2500": 14.27,
+   "ap_unter_2500": 5.41,
+   "lp_ab_2500": 95.41,
+   "ap_ab_2500": 2.17,
+   "lp_monat": 15.9,
+   "ap_monat": 2.17,
+   "slp_grundpreis": 73.0,
+   "slp_arbeitspreis": 4.36,
+   "modul1_reduzierung": 99.93,
+   "modul2_arbeitspreis": 1.74,
+   "modul3_standard": 4.36,
+   "modul3_hoch": 5.9,
+   "modul3_niedrig": 0.42,
+   "pages": [
+    3,
+    5,
+    8,
+    11,
+    13,
+    14
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,01 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 0,75 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 62,46 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 8121,00 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 4
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,01 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 0,75 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 10,41 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 1228,50 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 2764,13 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 614,25 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 921,38 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 6
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 14,87 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 20,35 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 221,39 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 270,17 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 379,49 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 7
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,01 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 225,60 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 4,36 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 5,19 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 73,00 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 86,87 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 8
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 2,18 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 2,59 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 10
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,00 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 118,92 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 4,36 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 5,19 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 73,00 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 86,87 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 11
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,00 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 1,26 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 12,94 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 14,27 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 2,17 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 3,72 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 5,41 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 74,46 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 12
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 2,07 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 13
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 0,50 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 5,19 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 7,02 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 14
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 2,17 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 4,53 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 95,41 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 16
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 10,45 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 10,93 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 11,84 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 12,44 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 13,01 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 14,09 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 14,87 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 17,70 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 17
+  },
+  {
+   "severity": "hint",
+   "code": "not_a_price",
+   "message": "Vom Modell nicht als Preis gewertet: 108,61 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 83,67 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 91,27 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,); 99,57 (nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel,)",
+   "page": 19
+  },
+  {
+   "severity": "hint",
+   "code": "module3_low",
+   "message": "NS: Niedertarif Modul 3 außerhalb von 10 bis 40 % (mit dem Original verglichen)",
+   "page": 3
+  }
+ ],
+ "prices": [
+  {
+   "page": 3,
+   "value": "8,37",
+   "unit": "€/kW*a",
+   "label": "Umspannung HS/MS",
+   "category": "rlm_annual",
+   "voltage": "HS_MS",
+   "element": "capacity_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 8.37,
+   "amount_std": 8.37,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,12",
+   "unit": "ct/kWh",
+   "label": "Umspannung HS/MS",
+   "category": "rlm_annual",
+   "voltage": "HS_MS",
+   "element": "energy_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.12,
+   "amount_std": 2.12,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "44,20",
+   "unit": "€/kW*a",
+   "label": "Umspannung HS/MS",
+   "category": "rlm_annual",
+   "voltage": "HS_MS",
+   "element": "capacity_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 44.2,
+   "amount_std": 44.2,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "0,69",
+   "unit": "ct/kWh",
+   "label": "Umspannung HS/MS",
+   "category": "rlm_annual",
+   "voltage": "HS_MS",
+   "element": "energy_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 0.69,
+   "amount_std": 0.69,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "7,37",
+   "unit": "€/kW*Monat",
+   "label": "Umspannung HS/MS Monatsleistungspreis",
+   "category": "rlm_monthly",
+   "voltage": "HS_MS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 7.37,
+   "amount_std": 7.37,
+   "unit_std": "EUR/kW/month",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "0,69",
+   "unit": "ct/kWh",
+   "label": "Umspannung HS/MS Monatsleistungspreissystem",
+   "category": "rlm_monthly",
+   "voltage": "HS_MS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 0.69,
+   "amount_std": 0.69,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "8,96",
+   "unit": "€/kW*a",
+   "label": "Mittelspannung",
+   "category": "rlm_annual",
+   "voltage": "MS",
+   "element": "capacity_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 8.96,
+   "amount_std": 8.96,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,89",
+   "unit": "ct/kWh",
+   "label": "Mittelspannung",
+   "category": "rlm_annual",
+   "voltage": "MS",
+   "element": "energy_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.89,
+   "amount_std": 2.89,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "62,46",
+   "unit": "€/kW*a",
+   "label": "Mittelspannung",
+   "category": "rlm_annual",
+   "voltage": "MS",
+   "element": "capacity_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 62.46,
+   "amount_std": 62.46,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "0,75",
+   "unit": "ct/kWh",
+   "label": "Mittelspannung",
+   "category": "rlm_annual",
+   "voltage": "MS",
+   "element": "energy_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 0.75,
+   "amount_std": 0.75,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "10,41",
+   "unit": "€/kW*Monat",
+   "label": "Mittelspannung Monatsleistungspreis",
+   "category": "rlm_monthly",
+   "voltage": "MS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 10.41,
+   "amount_std": 10.41,
+   "unit_std": "EUR/kW/month",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "0,75",
+   "unit": "ct/kWh",
+   "label": "Mittelspannung Monatsleistungspreissystem",
+   "category": "rlm_monthly",
+   "voltage": "MS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 0.75,
+   "amount_std": 0.75,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "12,94",
+   "unit": "€/kW*a",
+   "label": "Umspannung MS/NS",
+   "category": "rlm_annual",
+   "voltage": "MS_NS",
+   "element": "capacity_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 12.94,
+   "amount_std": 12.94,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "3,72",
+   "unit": "ct/kWh",
+   "label": "Umspannung MS/NS",
+   "category": "rlm_annual",
+   "voltage": "MS_NS",
+   "element": "energy_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 3.72,
+   "amount_std": 3.72,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "74,46",
+   "unit": "€/kW*a",
+   "label": "Umspannung MS/NS",
+   "category": "rlm_annual",
+   "voltage": "MS_NS",
+   "element": "capacity_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 74.46,
+   "amount_std": 74.46,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "1,26",
+   "unit": "ct/kWh",
+   "label": "Umspannung MS/NS",
+   "category": "rlm_annual",
+   "voltage": "MS_NS",
+   "element": "energy_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 1.26,
+   "amount_std": 1.26,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "12,41",
+   "unit": "€/kW*Monat",
+   "label": "Umspannung MS/NS Monatsleistungspreis",
+   "category": "rlm_monthly",
+   "voltage": "MS_NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 12.41,
+   "amount_std": 12.41,
+   "unit_std": "EUR/kW/month",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "1,26",
+   "unit": "ct/kWh",
+   "label": "Umspannung MS/NS Monatsleistungspreissystem",
+   "category": "rlm_monthly",
+   "voltage": "MS_NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 1.26,
+   "amount_std": 1.26,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "14,27",
+   "unit": "€/kW*a",
+   "label": "Niederspannung",
+   "category": "rlm_annual",
+   "voltage": "NS",
+   "element": "capacity_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 14.27,
+   "amount_std": 14.27,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "5,41",
+   "unit": "ct/kWh",
+   "label": "Niederspannung",
+   "category": "rlm_annual",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "below_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 5.41,
+   "amount_std": 5.41,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "95,41",
+   "unit": "€/kW*a",
+   "label": "Niederspannung",
+   "category": "rlm_annual",
+   "voltage": "NS",
+   "element": "capacity_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 95.41,
+   "amount_std": 95.41,
+   "unit_std": "EUR/kW/year",
+   "converted": false
+  },
+  {
+   "page": 3,
+   "value": "2,17",
+   "unit": "ct/kWh",
+   "label": "Niederspannung",
+   "category": "rlm_annual",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "from_2500",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.17,
+   "amount_std": 2.17,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "15,90",
+   "unit": "€/kW*Monat",
+   "label": "Niederspannung Monatsleistungspreis",
+   "category": "rlm_monthly",
+   "voltage": "NS",
+   "element": "capacity_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 15.9,
+   "amount_std": 15.9,
+   "unit_std": "EUR/kW/month",
+   "converted": false
+  },
+  {
+   "page": 5,
+   "value": "2,17",
+   "unit": "ct/kWh",
+   "label": "Niederspannung Monatsleistungspreissystem",
+   "category": "rlm_monthly",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.17,
+   "amount_std": 2.17,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 8,
+   "value": "73,00",
+   "unit": "€/a",
+   "label": "Grundpreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "base_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 73.0,
+   "amount_std": 73.0,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 8,
+   "value": "4,36",
+   "unit": "ct/kWh",
+   "label": "Arbeitspreis",
+   "category": "slp",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "none",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "general",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 4.36,
+   "amount_std": 4.36,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 11,
+   "value": "-99,93",
+   "unit": "€/a",
+   "label": "Modul 1 pauschale Reduzierung",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "lump_sum",
+   "band": "none",
+   "module": "module1",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": -99.93,
+   "amount_std": -99.93,
+   "unit_std": "EUR/year",
+   "converted": false
+  },
+  {
+   "page": 13,
+   "value": "1,74",
+   "unit": "ct/kWh",
+   "label": "Modul 2 Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module2",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 1.74,
+   "amount_std": 1.74,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 14,
+   "value": "4,36",
+   "unit": "ct/kWh",
+   "label": "Modul 3 Standardtarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "standard",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 4.36,
+   "amount_std": 4.36,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 14,
+   "value": "5,90",
+   "unit": "ct/kWh",
+   "label": "Modul 3 Hochlasttarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "high",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 5.9,
+   "amount_std": 5.9,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 14,
+   "value": "0,42",
+   "unit": "ct/kWh",
+   "label": "Modul 3 Niedriglasttarif",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "module3",
+   "net_gross": "net",
+   "tariff_level": "low",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 0.42,
+   "amount_std": 0.42,
+   "unit_std": "ct/kWh",
+   "converted": false
+  },
+  {
+   "page": 10,
+   "value": "2,18",
+   "unit": "ct/kWh",
+   "label": "Bestandsanlagen Arbeitspreis",
+   "category": "section14a",
+   "voltage": "NS",
+   "element": "energy_price",
+   "band": "none",
+   "module": "legacy",
+   "net_gross": "net",
+   "tariff_level": "none",
+   "customer": "none",
+   "scenario": "applicable",
+   "area": "",
+   "conditions": "",
+   "amount": 2.18,
+   "amount_std": 2.18,
+   "unit_std": "ct/kWh",
+   "converted": false
+  }
+ ],
+ "models": [
+  "von Hand abgelesen"
+ ],
+ "not_prices": [
+  {
+   "page": 4,
+   "value": "0,01",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 4,
+   "value": "0,75",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 4,
+   "value": "62,46",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 4,
+   "value": "8121,00",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 6,
+   "value": "0,01",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 6,
+   "value": "0,75",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 6,
+   "value": "10,41",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 6,
+   "value": "1228,50",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 6,
+   "value": "2764,13",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 6,
+   "value": "614,25",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 6,
+   "value": "921,38",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 7,
+   "value": "14,87",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 7,
+   "value": "20,35",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 7,
+   "value": "221,39",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 7,
+   "value": "270,17",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 7,
+   "value": "379,49",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 8,
+   "value": "0,01",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 8,
+   "value": "225,60",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 8,
+   "value": "4,36",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 8,
+   "value": "5,19",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 8,
+   "value": "73,00",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 8,
+   "value": "86,87",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 10,
+   "value": "2,18",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 10,
+   "value": "2,59",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 11,
+   "value": "0,00",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 11,
+   "value": "118,92",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 11,
+   "value": "4,36",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 11,
+   "value": "5,19",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 11,
+   "value": "73,00",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 11,
+   "value": "86,87",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "0,00",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "1,26",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "12,94",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "14,27",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "2,17",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "3,72",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "5,41",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "74,46",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "95,41",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 12,
+   "value": "99,93",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 13,
+   "value": "2,07",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 14,
+   "value": "0,50",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 14,
+   "value": "5,19",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 14,
+   "value": "7,02",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 16,
+   "value": "2,17",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 16,
+   "value": "4,53",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 16,
+   "value": "95,41",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "10,45",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "10,93",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "11,84",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "12,44",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "13,01",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "14,09",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "14,87",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "17,70",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "57,15",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 17,
+   "value": "68,01",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 19,
+   "value": "108,61",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 19,
+   "value": "83,67",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 19,
+   "value": "91,27",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  },
+  {
+   "page": 19,
+   "value": "99,57",
+   "reason": "nicht übernommen: Bruttopreis, Wiederholung, Rechenbeispiel, Messstellenbetrieb oder Umlage"
+  }
+ ],
+ "values_on_pages": 111,
+ "skipped_pages": [],
+ "windows": [
+  {
+   "page": 14,
+   "level": "high",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "18:00",
+   "end": "20:00"
+  },
+  {
+   "page": 14,
+   "level": "low",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "02:00",
+   "end": "04:00"
+  },
+  {
+   "page": 14,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "04:00",
+   "end": "18:00"
+  },
+  {
+   "page": 14,
+   "level": "standard",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "start": "20:00",
+   "end": "02:00"
+  }
+ ],
+ "usage": {}
+}

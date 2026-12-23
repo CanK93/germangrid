@@ -249,6 +249,8 @@ operator_id,sha256,cell,value,note
 10001471,033654c33d29,MS.ap_unter_2500,5,Preisblatt 1
 10001471,033654c33d29,MS.lp_ab_2500,131.42,Preisblatt 1
 10001471,033654c33d29,MS.ap_ab_2500,0.32,Preisblatt 1
+10001486,8b4e187fb080,windows.high,"1,4 14:00-19:00",mit dem Original verglichen; Hoch- und Niedertarif gelten 01.10.-31.03.
+10001486,8b4e187fb080,windows.low,"1,4 03:00-05:00",
 10001505,ad1064942202,MS.lp_unter_2500,17.33,am Bild des Originals abgelesen
 10001505,ad1064942202,MS.ap_unter_2500,5.38,am Bild des Originals abgelesen
 10001505,ad1064942202,MS.lp_ab_2500,143.40,am Bild des Originals abgelesen
@@ -340,6 +342,7 @@ operator_id,sha256,cell,value,note
 10003096,a0f0ab6cb46a,windows.high,"1,4 11:30-13:30",am Bild des Originals abgelesen
 10003096,a0f0ab6cb46a,windows.low,"1,4 00:00-04:30",am Bild des Originals abgelesen
 10003099,642bb8bf973c,,,wie gedruckt
+10003104,e030c8d3c2d2,,,so gedruckt; Industrienetz ohne Preise für Kunden ohne Leistungsmessung
 10003168,ca57c4d50ca6,,,HS/MS unter 2.500 h im Blatt mit Strich
 10003172,a2eb4bd6f3fd,,,Monatspreis ist im Blatt so hoch wie der Jahrespreis unter 2.500 h
 10003223,87d9f441f9a0,NS.modul2_arbeitspreis,,"10,26 ist der Hochtarif Modul 3"
@@ -392,3 +395,4 @@ operator_id,sha256,cell,value,note
 10011648,d78e4574aa15,NS.modul2_arbeitspreis,0.41,am Bild des Originals abgelesen
 10012048,d5d4d9459832,NS.ap_ab_2500,2.14,"10,07 ist der Preis für Straßenbeleuchtung"
 10012181,4b7f7c0a4cd3,,,wie gedruckt
+10012372,8f5a03104842,,,"Niedertarif 0,42 so gedruckt"

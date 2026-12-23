@@ -1,13 +1,6 @@
 operator_id,operator,reason,page
-10010846,NordNetz GmbH,Automatischer Abruf wird abgelehnt,https://www.nordnetz.com/de/stromnetz/netznutzung-strom.html
-10003047,Oberhausener Netzgesellschaft mbH,Automatischer Abruf wird abgelehnt,https://www.ob-netz.de/strom/mustervertraege-und-entgelte
-10012372,Stadtwerke Olching Stromnetz GmbH & Co. KG,Automatischer Abruf wird abgelehnt,https://www.stromnetz-olching.de/strom/netzzugang/netzentgelte/
-10011287,Stromnetz Pullach GmbH,Automatischer Abruf wird abgelehnt,https://www.stromnetz-pullach.de/strom/netzzugang/netzentgelte/
-10012373,Stromnetz Weilheim GmbH & Co. KG,Automatischer Abruf wird abgelehnt,https://www.stromnetz-weilheim.de/strom/netzzugang/netzentgelte/
-10003104,Veolia Industriepark Deutschland GmbH,Automatischer Abruf wird abgelehnt,https://www.veolia.de/industriepark-netz
 10013681,Stadtwerke Witten Mittelspannungsnetz GmbH,"PDF vorhanden, aber nicht verwertbar",https://netze.stadtwerke-witten.de/mittelspannung/netznutzung
 10014072,BASF Schwarzheide GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.basf.com/global/de/who-we-are/organization/locations/europe/german-sites/Schwarzheide
-10003780,Covestro Brunsbüttel Energie GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.covestro.com/de/germany/sites/brunsbuettel/energy-gmbh
 10001367,EVD - Energie-Versorgung Donaustaufer Straße GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.evd-regensburg.de/
 10000779,Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen e.G,"Seite erreichbar, aber kein passendes PDF erkannt",https://ewg-vagen.de/
 10001737,Elektrizitätsgenossenschaft Nordhalben u. Umgebung e.G.,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.eg-nordhalben.de/preise-und-leistungen/
@@ -24,28 +17,16 @@ operator_id,operator,reason,page
 10001720,Kraftwerk Köhlgartenwiese GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.koehlgartenwiese.de/netze/dokumente/
 10003322,Netzgesellschaft Forst (Lausitz) mbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.netzgesellschaft-forst.de/veroeffentlichungspflichten/strom/
 10008927,Obermaier & Gerg Grundstücksverwaltungs KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.glonntalstrom.de/netzveroeffentlichungen.html
-10000330,Stadtwerke Buchen GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-buchen.de/netze/strom
 10000639,Stadtwerke Buchholz i.d.N. GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://buchholz-stadtwerke.de/strom.html
 10000828,Stadtwerke Heilsbronn,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.heilsbronn-stadtwerke.de/
 10014079,Stromnetz Erdinger und Freisinger Land GmbH & Co. KG,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/Netz-Stromnetz-Erdinger-Freisinger-Land/Entgelte-Netzzugang.html
 10006794,Vorarlberger Energienetze GmbH,"Seite erreichbar, aber kein passendes PDF erkannt",https://www.vorarlbergnetz.at/entgelte-strom.htm
 10000169,gKU Oberes Egertal,"Seite erreichbar, aber kein passendes PDF erkannt",https://g-ku.de/
-10001826,ELE Verteilnetz GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.evng.de/de.html
-10001486,Elektrizitätswerk des Kantons Schaffhausen AG,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.eks.ch/downloads
-10003017,Energienetze Bayern GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.energienetze-bayern.com/de/strom/netzzugang.html
-10003416,Energieversorgung Putzbrunn GmbH & Co. KG,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.energieversorgung-putzbrunn.de/de/strom/netzzugang/netzentgelte.html
 10000231,Gemeindewerke Partenstein,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://vg-partenstein.de/datei/vg/cns88a67b942c66d/-/3790/extLink
 10001574,Markt Egloffstein,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.egloffstein.de/seite/de/markt/666/-/Netzbetrieb.html
-10001681,Markt Frammersbach,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.frammersbach.de/seite/fm/cns261a66b942c66d/1214/-/Preisblaetter_Netznutzungsentgelte.html
-10013580,Netzgesellschaft Panketal GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.panketal-netz.de/de/netzgesellschaft_panketal/netzinformation/netzentgelte/netzentgelte.html
 10000875,Stadtwerke Hammelburg GmbH,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.stadtwerke-hammelburg.de/
 10000281,Versorgungsbetriebe Zellingen,Seite nicht erreichbar: Automatischer Abruf wird abgelehnt,https://www.markt-zellingen.de/
 10001778,Fischer Strom KG,Seite nicht erreichbar: ConnectError nach 2 Versuchen,https://www.fischerstrom.de/
-10001606,Gemeindewerke Nüdlingen,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.nuedlingen.de/gemeindewerke/stromversorgung/netz/1969.Informationen-Netz.html
-10000163,Stadtwerke Schwedt GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://netze.stadtwerke-schwedt.de/strom/netzzugang-strom.html
-10001285,Stadtwerke Trier Versorgungs-GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.swt.de/
-10007066,swa Netze GmbH,Seite nicht erreichbar: ConnectTimeout nach 2 Versuchen,https://www.swa-netze.de/sparten/strom/netzzugang-strom/
 10000546,Elektrizitäts-Werk Ottersberg,Seite nicht erreichbar: Link existiert nicht mehr,https://www.ewerk-ottersberg.de/
 10000052,EwR - Elektrizitätswerke Rohmund GmbH,kein Preisblatt gefunden,
-10000192,Stadtwerke Roth,kein Preisblatt gefunden,
 10000096,Stadtwerke Sulzbach Saar GmbH,kein Preisblatt gefunden,
