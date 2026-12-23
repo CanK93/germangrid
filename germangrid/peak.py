@@ -16,7 +16,7 @@ import pymupdf
 from . import acquire as acq
 from .webpage import decode, lines_of, lines_of_excel
 
-TOPIC = re.compile(r"hoch-?\s?last|\bhlzf|\bhlf\b|hochlz", re.I)
+TOPIC = re.compile(r"hoch-?\s?last(?!-?\s?(tarif|stufe))|\bhlzf|\bhlf\b|hochlz", re.I)
 NEAR = re.compile(r"atypisch|sondernetz|sonderform|individuelle\w* ?(netz)?entgelt|(§|paragra(ph|f)) ?19\b|\b19 ?(abs|stromnev)", re.I)
 CLOCK = re.compile(r"\b\d{1,2}:\d\d\b|\b\d{1,2}\.\d\d\s*(?:uhr|-|–|bis)|\b\d{1,2}\s*(?:-|–|bis)\s*\d{1,2}\s*uhr", re.I)
 FILE = re.compile(r"\.(pdf|xlsx?|csv|zip|docx?)\b", re.I)
