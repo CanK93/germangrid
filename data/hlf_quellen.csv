@@ -24,6 +24,7 @@ operator_id,year,url,sha256
 10000160,2027,https://www.stadtwerke-gronau.de/fileadmin/co_theme/Default/Media/Dokumente/4.0_Netze/4.2_Netzinformationen/4.2.2_Strom/Hochlastzeitfenster/HLZF_2027.pdf,4028c75ddea5806b35387bdfc262c4737d26a10d21e718dca69312f7d344631a
 10000161,2027,https://www.stadtwerke-pirmasens-netze.de/de/Veroeffentlichungen/Stromnetz/Hochlastzeitfenster/Hochlastzeitfenster-2027.pdf,ff577778a6cc1368d1d9c3a690f337a282cb1a583cc1d345fa3cadf2e32ceaab
 10000167,2027,https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/stromnetz/Hochlastzeitfenster-fuer-atypische-Netznutzung-2027-UE.pdf,a915932be864fb608e44676f0627ed614d4a746afd7c4d650acf021dfff42604
+10000172,2027,https://www.stadtwerke-wf.de/netze/netzinformationen/hochlastzeitfenster.html,9d5014aef09a351fcc6797c428f79306d541ff6cb2396029edc159fce36d097c
 10000173,2027,https://sw-teterow.de/uploads/dateien/Hochlastzeitfenster-2027.pdf,6d77c4b33322fb8136db12244f0aa0e3656bf09d77e267d7c78124abaf193f7b
 10000178,2027,https://werke-cadolzburg.de/wp-content/uploads/2026/12/Hochlastzeitfenster-2027.pdf,6b3abe04765f36f08fc02f5f2068dded778028243ffc479c66a8d877601c6a59
 10000180,2027,https://www.stadtwerke-rothenburg.de/hochlastzeitfenster-fuer-atypische-netznutzung.html,8f8a7f620af1ad59d9c5fc505b3150b3eba99e1a093bfc8171c5bb06909b82bc
@@ -33,6 +34,7 @@ operator_id,year,url,sha256
 10000191,2027,https://www.stadtwerke-rheine.de/de/Netze/Stromnetz/Hochlastzeitfenster-2027.pdf,56e002cdae2679427798d76b85085d54e4f3571c203d4fe6556062effae6ae61
 10000195,2027,https://die-energie.de/fileadmin/netz/Netzinfo/Netzdaten/Stromnetz/Hochlastzeitfenster_2027_EVK.pdf,65fa786a10ccea3fa3405658f3fcfdc6cdb50cb8d51047e99a2ceaf16cb8d652
 10000200,2027,https://www.stadtwerke-schkeuditz.de/fileadmin/user_upload/Dokumente/Strom/Hochlastzeitfenster/Hochlastzeit_2027.pdf,fb71f8b4f4f136f0d6546a0dd3e208638625ce85006d4e55facb52f79c00299e
+10000202,2027,https://www.infra-fuerth.de/files/documents/pflichtveroeffentlichungen/strom/entgelte/Hochlastzeitfenster_2027.pdf,89a62ba66d937e067781efc7718b227684b3cafc1d0bbaa3d001b1633d6c2f5d
 10000204,2027,https://www.swk-kl.de/_Resources/Persistent/7/8/2/f/782ff376e7a363cbc2fb358580bf1326245eb035/SWKVersorgung_Hochlastzeitfenster_2027.pdf,249cc5d79da033b4f0cd9258973931b5fc68f4cc2ca5b8423614c5e2404eeacd
 10000206,2027,https://www.stadtwerke-werl.de/_Resources/Persistent/1/9/5/1/19519955f66664bfe09112a2b6c5436d080f7595/Hochlastzeitfenster%202027.pdf,e7f7c0ceaee4791358953686abe5a752ea110edd9ea8aa567e02c6ef0d979d4d
 10000211,2027,https://www.gipsprojekt.de/featureGips/sw_zeil/EnwgTool/Stromnetz/Netzzugang__Entgelte/Hochlastzeitfenster/Hochlastzeitfenster-2027.pdf,e578f89dc1cc51522e5ca809dfebdaf200d8a3f565e301a39269a4876087d1d6
@@ -102,6 +104,7 @@ operator_id,year,url,sha256
 10000440,2027,https://www.dettelbach-stadtwerke.de/wp-content/uploads/2026/10/2026-10-14_Hochlastzeitfenster-2027.pdf,f36cb6f53cf4abe481abaf194a49f23e4134decf7cc8a84f2ccfe14b79407458
 10000443,2027,https://stadtwerke-ochtrup.de/wp-content/uploads/2026/11/Hochlastzeitraeume-2027.pdf,52d7ccec9e28e5922436c97ac34b8171b4e0bab6e4b620d2361681ca027a2c68
 10000446,2027,https://netze.stadtwerke-wilster.de/wp-content/uploads/2026/10/HLZF_SWW_2027_31.10.2026.pdf,961abd59200dc3500fb6f714e6c016c4f66fe79d36b3cfa01e5032d289243d14
+10000448,2027,https://netze.stadtwerke-witten.de/media/documents/Hochlastzeitfenster_2027_MS_NS__NS.pdf,5bf1f4280caea087f338153e9d049ac877f964cb2c229ccc8e4b30b573217ba5
 10000454,2027,https://www.swspremberg.de/fileadmin/user_upload/HLFZ-spr27.pdf,599606fd214b3cc217dee151ca34ded75c0cc2f8a24770a663c13952a073f4d0
 10000456,2027,https://www.stw-brk.de/de/Netz/Stromnetz/Netzzugang-Entgelte/Vorlage-Veroeffentlichung-2027.pdf,308d2db9df1d5188a8539596ce8a5310cc80a93d9d1cf40ad2e2c4840c08eee7
 10000458,2027,https://www.stadtwerke-erkrath.de/wp-content/uploads/Hochlastzeitfenster-fuer-die-atypische-Netznutzung-2027.pdf,588e3283d1459269013ad0ff72345dbd2550ed7e422a461466d3520b172c138d
@@ -301,6 +304,7 @@ operator_id,year,url,sha256
 10001156,2027,https://www.stadtwerke-eichstaett.de/pdf/netze/strom/hochlastzeitfenster-2027.pdf,21a85a544d9fb4a3862bcc2fea4e4876b8ad292f09aa7a6119a74f427bce87fa
 10001161,2027,https://www.datocms-assets.com/62514/1792665622-hochlastzeitfenster-2027.pdf,3d5c0ba9f1d4e61d49a1c816b6347b36403238f4b36a3a8c3b1d785bb1bb5c84
 10001177,2027,https://www.lew-verteilnetz.de/media/gzyeuugm/hochlastzeitfenster_2027.pdf,5ad43b64f837ac0beff151827ee5bd39793c96ea8e28d0114a6c3b05b43637fb
+10001180,2027,https://www.halberstadtwerke.de/netze/stromnetz/netzinformationen-strom/netzentgelte-strom.html,b801e2456865d32a0c2d7ec0ee17d2795c86ca866885cdd303f52a464f9e2794
 10001183,2027,https://www.stadtwerke-soest.de/file/6206/download?token=YarwNsrJ,abfccdbc76fa6b6e316388776d8e3e12ef2ab56a9482ca4ea133e82c7e2d991b
 10001185,2027,https://www.stadtwerke-schramberg.de/ceasy/resource/?id=3868&download=1,aca5184f48b0ccfd78705e0253f8be2b4558caf21eb97bdd6552756c883ea92d
 10001188,2027,https://www.sw-schifferstadt.de/de/Kopfnavigation/Netz/Stromnetz/Netzzugang-Entgelte/Datenblatt-Hochlastzeitfenster-2027.pdf,674045be3270002a37bfc50946cedda609eb60213f481b2fce1cafcf90575031
@@ -376,6 +380,7 @@ operator_id,year,url,sha256
 10001477,2027,https://www.stadtwerke-netz-zw.de/fileadmin/sw/dokumente/netze/Strom/Netzdaten/berechnung_hochlastzeitfenster_NSP_2027.pdf,8cbbc8a9e0dddbcee72b15e5d506060385ede5a5cc4a934d84e214762f9c2ee4
 10001477,2027,https://www.stadtwerke-netz-zw.de/fileadmin/sw/dokumente/netze/Strom/Netzdaten/berechnung_hochlastzeitfenster_USP_2027.pdf,41984e740752e20192f5dabe0f1f67d7e2df87a368519f4836342756d183cd0c
 10001488,2027,https://netze.estw.de/de/Stromnetz/Netzzugang-Entgelte/Netzzugang-Entgelte/Hochlastzeitfenster-2027.pdf,590c6cc35f5a1e0e1e13d4bf7b6c5888d0fe6a5cfcfa82c74be575a6caaa1cd0
+10001494,2027,https://stadtwerke-weilburg.de/frontend/actions/media-download/f89d10ce3c7df0bd16c7a95c2842cc2c/0/1/1,3a26141375b7b45a696756fd069dba7532ef16e52c14506ea9220c44ffbd1344
 10001497,2027,https://www.stwhw-netze.de/marktpartner/veroeffentlichungspflichten,0a3e65a1150d3ed8f0dfe3d0e0751123e2e2559451184e6fcbea02ccae34a33b
 10001503,2027,https://www.stadtwerke-wittenberg.de/fileadmin/mediamanager/Stadtwerke_Wittenberg/Netze/Stromnetz/3._Netzrelevante_Daten_und_Strukturmerkmale/Hochlastzeitfenster_2027.pdf,860b8f81dc7c0b00dc6af1e8f258300782834ffc8b31f911297b79362f84b3e8
 10001505,2027,https://www.enwg-veroeffentlichungen.de/goldbach/Netze/Stromnetz/Netzzugang-Entgelte/Hochlastzeitfenster-2027.pdf,efa897930c1ff2b1b4b4d92591da6fbeab3046d1a2d54d417ee28eae83664305
@@ -427,6 +432,7 @@ operator_id,year,url,sha256
 10001725,2027,https://www.stadtwerke-zerbst.de/svz/wp-content/uploads/2026/12/Hochlastzeitfenster_SVZ_2027.pdf,bdccd75e2fbb4ffc3f842fa3d43a7a5fcb866409849abef8240383c8ac18b4ad
 10001727,2027,https://netze.stadtwerke-walldorf.de/download/38/veroeffentlichungspflichten/2214/hochlastzeitfenster-2027.pdf,742f8af6dca47d0c438c73883d0bcfd1384c4fd79bfcb5b08fb835fc33f13414
 10001733,2027,https://www.sw-lindau-netz.de/fuer-partner/strom/abrechnung/,2bad46082ce1cfe3903e5338054fea1dd9a04990c8dd7f67f07f59e912a114a5
+10001736,2027,https://stadtwerke-warburg.de/download/hochlastzeitfenster-2027/?wpdmdl=5903,facd4b9d279a84ac1211213175a9d59c37a98f2599f4f0c58d72a6d90435c7c9
 10001738,2027,https://www.kwmk-netz.de/app/uploads/sites/2/2026/12/hochlastzeitfenster_2027_gui.pdf,8248cb1f1d8c47bba13b641f7d7a7687e3cb36f4623847d73ab458942fc663ee
 10001739,2027,https://www.swaue.de/storage/app/media/Netz/2027-hlfz-aue27.pdf,178516bd17eebdedd842fe5db06d974ea273f4417dc40a6e20b1fcfffc59746d
 10001749,2027,https://www.ewerk-mainbernheim.de/files/Bilder/Hochlastzeitfenster%202027.pdf,cd91e1a4b8bd5176a2b833e4e30b6c4d3b5f83732d0dc4fd5171d6d8d18c8a91
@@ -457,6 +463,7 @@ operator_id,year,url,sha256
 10001863,2027,https://avu-netz.de/individuelle-netzentgelte,1a40c5f09603f054714002191bfbfbe3f5ffe0b244d95d9a1c4ba552ea4c20d2
 10001868,2027,https://www.stadtwerke-muehlhausen-netz.de/de/Strom/Netzentgelte/Hochlastzeitfenster-2027-Veroeffentlichung.pdf,5b9f1282b59750f7a2fa186531479cd505778ff0da31a1256e55b0552879b7a3
 10001872,2027,https://nbl-badlangensalza.de/wp-content/uploads/sites/8/2026/10/Hochlastfenster-2027.pdf,571207264972a9795bc6b1424d74da4e7ff7a52236e2a4d37feda8bfaa00355e
+10001874,2027,https://www.sachsen-netze.de/dam/jcr:8d3cd218-f33e-4eba-aed3-d334c71212d7/Hochlastzeitfenster-2027-2.pdf,60125c364f5008a800ff3d2d771ac8d0a412ace6038d0b803bf6db6cf6152617
 10001877,2027,https://www.evr-gmbh.de/de/Stromnetz1/Netzzugang-Entgelte/2026-11-11-HLZF-2026-Anlage-1-Rottenburg.pdf,32dd31ac9e7db8f67eee0c1ef0ea387d412768df91a1f0f5294f0f8ff02f1a7a
 10001880,2027,https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2027/281026_Netzentgelte_HLZF_fuer_Veroeffentlichung_27.pdf,b0d01380af54ec2f72c84038c8525d6cf4c287b9ca80854f7b213c0f7c19a5aa
 10001882,2027,https://files.l.de/lde-typo3/Netz/Downloads/Netznutzung/Strom/20261007_HLZF_Internet-Veroeffentlichung_2027.pdf,ff4276e82f02b64132d373482f915bf55b4eefd4b2b1c0c59d4ffbea272d348d
@@ -477,6 +484,7 @@ operator_id,year,url,sha256
 10002915,2027,https://www.thuega-netze.de/wp-content/uploads/ThuegaNETZE_HLZF_Strom_Hoerdt_2027.pdf,10f64907392775a33886b3f1405c91d031273b04df0ce3cd18a30c372e7fa14d
 10002915,2027,https://www.thuega-netze.de/wp-content/uploads/ThuegaNETZE_HLZF_Strom_Ruelzheim_2027.pdf,e8eacbc5b6e040d32ae81de7d52a5627e36af2dd0cd89c2ceeae66e808ef328d
 10002917,2027,https://www.redinet.de/files/redinet_user/user_upload/Strom/Netzinformationen/REDINET_Hochlastzeitfenster_fuer_atypische_Netznutzung_2027.pdf,6a7502f28d745e78c5bdc45594a49384c5d4024becf9cd84390ce632cb799e92
+10002941,2027,https://www.sachsen-netze.de/dam/jcr:b2c3e4bc-7a6a-48bf-ab0c-e7fc55162c45/Hochlastzeitfenster-2027.pdf,5d78922e2c03d58306fb87c8ba026abc2ec1488a4fe20e0a7847598191da0b9b
 10002954,2027,https://www.ewr-netz.de/fileadmin/data/downloads/Unternehmen/Veroeffentlichungspflichten/Netzauslastung/Hochlastzeitfenster_Übersicht_2027.pdf,f5dd0b6f27cf6527dfc2ca087ace0b759becbbe8310473d99b69394b0a21315e
 10002966,2027,https://www.enercity-netz.de/assets/cms/eng/marktpartner/netznutzungskunden/atypische-netznutzung/pdfs/hochlastzeitfenster-eng.xls,fde72605ce978fec08556e9ae3d7344a51799e4ecbacb36daa9918f41bccb275
 10002974,2027,https://www.netze-odr.de/fileadmin/Netze-ODR/Dokumente/Unternehmen/Veroeffentlichungen/Netzentgelte/Individuelle_Netzentgelte_Strom_2027.pdf,973ef82e200dac2112c901e056eac5e8118d37ebd44b3c811567f8da73ffac78
@@ -610,6 +618,7 @@ operator_id,year,url,sha256
 10012360,2027,https://www.stadtwerke-elm-lappwald.de/wp-content/uploads/2026/10/Veroeffentlichung-HLZF-2027_SWElmLappwald.pdf,8faf03aaff011b57e991a72410bf4f1d0df6af5dcb7c404fa01c567b342fa952
 10012361,2027,https://www.swte.de/de/SWTE-Netz/Netze/Stromnetz1/Netzzugang-Entgelte/2026-10-19-HLZF-2027-SWTE.pdf,edaa4979fd1a1f24dbfef2371ea5d4de9abd892dc6fe437836080ca8ca298965
 10013586,2027,https://qeo-netz.de/wp-content/uploads/2026/10/Hochlastzeitfenster-QEO-Netz-2027.pdf,3a5def890663dc5c97947c304fdf09d03818a2b7b771523b777f213804685cf8
+10013681,2027,https://netze.stadtwerke-witten.de/media/documents/Hochlastzeitfenster_2027_MS.pdf,675d89f2b185415f0d3512cdec0dcefb4f70ce8a0de3b856328fda38a3c4eb32
 10013707,2027,https://www.swbk.de/Netze/Netz/Stromnetz/Netzzugang-und-Entgelte/HLZF-Backnang-2027-alle.pdf,4a381907177ade5d6a2806e218babc66e6225ad403ac88c09d66471df915e5cf
 10013892,2027,https://www.stadtwerke-huntetal.de/de/Netze/Netzbetrieb/stromnetz/Netzzugang-Entgelte/Hochlastzeitfenster-2027-Stadtwerke-EVB-Huntetal-Netz-GmbH.pdf,4ed1c3c33772c371eea7db321631fe10ec4f3fcdea2a604db215681bbe4d0c61
 10014021,2027,https://www.netz.plus/fileadmin/user_upload/netzplus/Strom/2026-10-23_%C3%9Cbersichtsblatt_HLZF_netplus.pdf,d689067cb4433df9d9d6335241a680d0941fd07338e4c0a51d51a486c058824b
