@@ -113,8 +113,8 @@ def rank_link(link, text, year):
 
 
 def find(http, pages, year, max_pages=16):
-    """Von den bekannten Netzseiten aus suchen -> ([(Link, Text, Rang)], [(Seite, Zeilen)], Zustände der Abrufe)."""
-    queue, seen, files, inline, states = [(p, 0, 9) for p in pages], set(pages), {}, [], []
+    """Von den bekannten Netzseiten aus suchen -> ([(Link, Text, Rang)], [(Seite, Zeilen)], Zustände der Abrufe, [(Seite, HTML-Stücke)])."""
+    queue, seen, files, inline, states, raw = [(p, 0, 9) for p in pages], set(pages), {}, [], [], []
     hosts = {urlsplit(p).netloc.removeprefix("www.") for p in pages}
     for _ in range(max_pages):
         if not queue:
@@ -129,6 +129,8 @@ def find(http, pages, year, max_pages=16):
         lines = lines_of(html)
         if any(TOPIC.search(x) for x in lines) and sum(len(CLOCK.findall(x)) for x in lines) >= 2:
             inline.append((url, lines))
+        if pieces := unlinked(html, year):
+            raw.append((url, pieces))
         near = beside(html, r.url or url, year)
         for link, text in acq.parse_links(html, r.url or url):
             if urlsplit(link).scheme != "https" or link in seen:
@@ -144,7 +146,7 @@ def find(http, pages, year, max_pages=16):
         if any(rank >= 16 for _, rank in files.values()):
             break
         time.sleep(0.4)
-    return sorted(((u, *v) for u, v in files.items()), key=lambda x: -x[2])[:8], inline, states
+    return sorted(((u, *v) for u, v in files.items()), key=lambda x: -x[2])[:8], inline, states, raw
 
 
 def next_year(url, year):
@@ -181,6 +183,11 @@ def beside(html, base, year):
     return out
 
 
+def unlinked(html, year):
+    """HTML rund um "Hochlastzeitfenster <Jahr>": zeigt, warum dort kein Link erkannt wurde."""
+    return [html[max(0, m.start() - 400):m.end() + 600] for m in re.finditer(rf"(?:hoch-?last|hlzf|hlf|hochzeitlast)[^<>]{{0,60}}{year}", html, re.I)][:3]
+
+
 def snapshot(operator, url, body, sha, text, pages=3):
     with pymupdf.open(stream=body, filetype="pdf") as doc:
         for n in range(min(pages, len(doc))):
@@ -189,8 +196,12 @@ def snapshot(operator, url, body, sha, text, pages=3):
 
 
 def visit(data, http, operator, pages, year, max_pages=16):
-    files, inline, states = find(http, pages, year, max_pages)
+    direct = [p for p in pages if FILE.search(p)]  # von Hand angegebene Dateien
+    files, inline, states, raw = find(http, [p for p in pages if p not in direct], year, max_pages)
+    files = [(u, "", 16) for u in direct] + files
     if not any(rank >= 16 for *_, rank in files):
+        for url, pieces in raw[:2]:
+            emit("html", operator, url, 0, pieces)
         files = [(u, t, 16) for url, t, rank in files if rank == 7 for u in next_year(url, year)][:4] + files
     files = [x for f in files for x in [*(behind(http, *f[:2], year) if f[2] >= 10 and not FILE.search(f[0]) else []), f]]
     for url, lines in inline:
@@ -235,9 +246,13 @@ def visit(data, http, operator, pages, year, max_pages=16):
 
 
 def crawl(data, year, only=()):
-    """Betreiberseiten abklappern, je Server nacheinander."""
-    by_host = {}
-    pages = {}
+    """Betreiberseiten abklappern, je Server nacheinander. only: Betriebsnummern, dahinter jeweils zusätzliche Adressen."""
+    by_host, pages, current = {}, {}, None
+    for word in only:
+        if not word.startswith("https://"):
+            current = word
+        elif current:
+            pages.setdefault(current, []).append(word)
     for s in data.sources(year):
         page = s["official_page"]
         if page.startswith("https://") and not FILE.search(urlsplit(page).path) and (not only or s["operator_id"] in only):
@@ -245,7 +260,7 @@ def crawl(data, year, only=()):
             if page not in have:
                 have.append(page)
     for operator, starts in pages.items():
-        by_host.setdefault(urlsplit(starts[0]).netloc, []).append((operator, starts[:3]))
+        by_host.setdefault(urlsplit(starts[0]).netloc, []).append((operator, starts[:6]))
 
     def run(jobs):
         with acq.client() as http:

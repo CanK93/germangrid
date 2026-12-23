@@ -203,7 +203,8 @@ class Links(HTMLParser):
             self.base = dict(attrs).get("href") or ""
         if tag == "a":
             a = dict(attrs)  # data-downloadurl: Knopf des WordPress Download Managers
-            self.href, self.text = a.get("data-downloadurl") or a.get("href"), [a.get("title") or ""]
+            click = re.search(r"location(?:\.href)?\s*=\s*['\"]([^'\"]+)", a.get("onclick") or "")
+            self.href, self.text = a.get("data-downloadurl") or (click[1] if click else a.get("href")), [a.get("title") or ""]
 
     def handle_data(self, data):
         if self.href:

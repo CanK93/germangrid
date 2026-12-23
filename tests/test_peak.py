@@ -21,7 +21,7 @@ class PeakTest(unittest.TestCase):
                 "https://n.de/netzentgelte": '<a href="/f/hlf-2027.pdf">HLF 2027</a><p>Hochlastzeitfenster</p><p>08:00 bis 10:00</p>'}
         fetch, acquire.fetch = acquire.fetch, lambda http, url, **k: acquire.Response("ok", 200, site[url].encode(), url=url)
         self.addCleanup(setattr, acquire, "fetch", fetch)
-        files, inline, states = peak.find(None, ["https://n.de/netz"], 2027)
+        files, inline, states, _ = peak.find(None, ["https://n.de/netz"], 2027)
         self.assertEqual(files, [("https://n.de/f/hlf-2027.pdf", "HLF 2027", 16)])
         self.assertEqual([u for u, _ in inline], ["https://n.de/netzentgelte"])
 
