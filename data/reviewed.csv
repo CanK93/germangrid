@@ -64,6 +64,7 @@ operator_id,sha256,cell,value,note
 10000766,8f33de44e3f6,MS_NS.lp_ab_2500,147.33,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
 10000766,8f33de44e3f6,MS_NS.ap_ab_2500,0.63,"im Blatt als HS/MS bezeichnet, steht zwischen MS und NS und passt zum Monatspreis MS/NS"
 10000802,4db5cc5f063d,,,wie gedruckt
+10000831,79c762b535f7,windows.quartale,"1,2,3,4",Tabelle zur Gültigkeit der Tarifstufen
 10000844,5e7f744fe430,,,wie gedruckt
 10000871,68126e7dfc0a,,,wie gedruckt
 10000900,481f906b4330,,,wie gedruckt
@@ -287,6 +288,7 @@ operator_id,sha256,cell,value,note
 10001598,ac4f3f9ea913,,,PDF-Text verwürfelt; Rechenproben der Preise stimmen
 10001611,6e204d895538,,,wie gedruckt
 10001623,873693e2a8e4,operator,,netzplus pachtet und betreibt das Netz ab 01.01.2027 (Hinweis auf eg-oesterweg.de)
+10001623,873693e2a8e4,windows.quartale,"3,4",Tabelle zur Gültigkeit der Tarifstufen
 10001667,2903beec5d19,NS.lp_ab_2500,173.39,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001667,2903beec5d19,NS.ap_ab_2500,2.26,"Preisblatt Seite 3, ohne Kommunalrabatt"
 10001667,2903beec5d19,NS.slp_grundpreis,80,"Preisblatt Seite 3, ohne Kommunalrabatt"
@@ -350,6 +352,7 @@ operator_id,sha256,cell,value,note
 10003223,87d9f441f9a0,NS.modul3_standard,7.8,"10,26 ist der Hochtarif Modul 3"
 10003223,87d9f441f9a0,NS.modul3_niedrig,3.12,"10,26 ist der Hochtarif Modul 3"
 10003235,19d76c7d6d41,,,wie gedruckt
+10003284,af7647ee8a78,windows.quartale,"1,2,3,4",Tabelle zur Gültigkeit der Tarifstufen
 10003426,a62b257f9f3d,MS.ap_ab_2500,0.69,"im PDF als 0,6 9 gesetzt"
 10003426,a62b257f9f3d,MS.ap_monat,0.69,"im PDF als 0,6 9 gesetzt"
 10003619,3db56b437101,,,wie gedruckt
@@ -393,6 +396,8 @@ operator_id,sha256,cell,value,note
 10011648,d78e4574aa15,NS.ap_monat,1.02,am Bild des Originals abgelesen
 10011648,d78e4574aa15,NS.modul1_reduzierung,829.75,am Bild des Originals abgelesen
 10011648,d78e4574aa15,NS.modul2_arbeitspreis,0.41,am Bild des Originals abgelesen
+10011649,ece893a2e5cc,windows.quartale,"1,2,3,4",Tabelle zur Gültigkeit der Tarifstufen
 10012048,d5d4d9459832,NS.ap_ab_2500,2.14,"10,07 ist der Preis für Straßenbeleuchtung"
 10012181,4b7f7c0a4cd3,,,wie gedruckt
 10012372,8f5a03104842,,,"Niedertarif 0,42 so gedruckt"
+10014021,873693e2a8e4,windows.quartale,"3,4",Tabelle zur Gültigkeit der Tarifstufen

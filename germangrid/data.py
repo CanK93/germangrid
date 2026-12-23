@@ -94,7 +94,7 @@ def merge(records, access=()):
                  "message": f"Weiteres Preisblatt mit anderen Preisen: {rivals[0]['document']['url']}"}]}
         records = [r for r in records if r not in rivals]
     for other in records[1:]:
-        core, filled = [dict(row) for row in main["core"]], False
+        core, filled, module3 = [dict(row) for row in main["core"]], False, False
         for row in other["core"]:
             own = next((c for c in core if (c["area"], c["voltage"]) == (row["area"], row["voltage"])), None)
             if own is None:
@@ -105,6 +105,7 @@ def merge(records, access=()):
                 if all(own[f] is None for f in group) and any(row[f] is not None for f in group):
                     own |= {f: row[f] for f in group}
                     filled = True
+                    module3 |= "modul3_hoch" in group
         consistency = lambda rows: {(i.code, i.message.split(":")[0]) for i in check_core(rows) if i.severity == "error"
                                     and i.code in ("module1", "module2", "module3_high", "module3_low", "monthly_capacity")}
         if not filled or consistency(core) - consistency(main["core"]):
@@ -114,8 +115,11 @@ def merge(records, access=()):
                   and not (r is other and i["code"] == "wrong_kind")] \
             + [i.model_dump() | ({"severity": "hint", "message": i.message + CONFIRMED} if i.message in confirmed else {}) for i in check_core(core)]
         order = {v: n for n, v in enumerate(VOLTAGES)}
+        if other["info"]["publication_status"] == "preliminary":  # ein vorläufiger Teil macht das Ganze vorläufig
+            main["info"] = main["info"] | {"publication_status": "preliminary"}
         main |= {"core": sorted(core, key=lambda r: (r["area"], order[r["voltage"]])), "issues": issues,
-                 "windows": main.get("windows") or other.get("windows", []),
+                 # Zeitfenster gehören zu den Preisen von Modul 3. Im anderen Blatt meint "HT/NT" oft Zweitarifzähler (Jena).
+                 "windows": module3 and other.get("windows") or main.get("windows") or other.get("windows", []),
                  "prices": main["prices"] + [p | {"sha256": other["document"]["sha256"]} for p in other["prices"]],
                  "status": "review_required" if any(i["severity"] == "error" for i in issues) else "auto_checked"}
     return main
@@ -208,7 +212,7 @@ class Data:
         """Ergebnis des Vergleichs mit dem Original anwenden: Werte berichtigen, übrige Rechenproben nur noch als Hinweis.
 
         cell "NS.slp_grundpreis" setzt einen Wert (leer = steht nicht im Blatt), "windows.high" ein Zeitfenster
-        wie "1,2,3,4 17:00-22:00", eine leere Zelle bestätigt das Blatt, wie es ist.
+        wie "1,2,3,4 17:00-22:00", "windows.quartale" die Quartale der Zeitfenster ohne Angabe ("1,4"), eine leere Zelle bestätigt das Blatt, wie es ist.
         "operator" bestätigt zusätzlich, dass das Blatt trotz anderem Namen für den Betreiber gilt (note nennt den Grund).
         """
         rows = [r for r in read_csv(self.root / "reviewed.csv") if r["operator_id"] == record["operator_id"]
@@ -219,7 +223,9 @@ class Data:
         page = next((r["pages"][0] for r in core if r["pages"]), 1)
         for r in rows:
             where, _, field = r["cell"].partition(".")
-            if where == "windows":
+            if where == "windows" and field == "quartale":  # stehen getrennt von den Uhrzeiten und gelten für alle
+                windows = [w | {"quarters": w["quarters"] or [int(q) for q in r["value"].split(",")]} for w in windows]
+            elif where == "windows":
                 quarters, times = r["value"].split()
                 start, end = times.split("-")
                 w = {"page": page, "level": field, "quarters": [int(q) for q in quarters.split(",")], "start": start, "end": end}

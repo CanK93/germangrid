@@ -1720,28 +1720,40 @@
   {
    "page": 11,
    "level": "high",
-   "quarters": [],
+   "quarters": [
+    3,
+    4
+   ],
    "start": "17:00",
    "end": "19:00"
   },
   {
    "page": 11,
    "level": "low",
-   "quarters": [],
+   "quarters": [
+    3,
+    4
+   ],
    "start": "23:30",
    "end": "05:00"
   },
   {
    "page": 11,
    "level": "standard",
-   "quarters": [],
+   "quarters": [
+    3,
+    4
+   ],
    "start": "05:00",
    "end": "17:00"
   },
   {
    "page": 11,
    "level": "standard",
-   "quarters": [],
+   "quarters": [
+    3,
+    4
+   ],
    "start": "19:00",
    "end": "23:30"
   }

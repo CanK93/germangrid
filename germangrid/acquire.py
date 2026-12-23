@@ -323,6 +323,8 @@ def rejection(text, year, url=""):
         return "" if re.search(r"netz|nne", name) else "Scan ohne Netzbezug im Namen"
     if re.search(r"vertriebskosten|beschaffungskosten|beschaffung (und|,) vertrieb|vertragslaufzeit|stromgvv", t) and "jahresleistung" not in t:
         return "Stromtarif für Endkunden"
+    if re.search(r"ausspeise|sockelbetrag|brennwert|erdgas|gasnetz", t) and "spannung" not in t:
+        return "Preisblatt für Gas"
     if str(year) not in t and str(year) not in url.rsplit("/", 1)[-1]:
         return f"Jahr {year} fehlt im Text"
     # Schreibweisen schwanken ("Wirkarbeit", "Netz-Entgelt"); zwei von drei Merkmalen genügen, den Rest prüft die Auswertung.

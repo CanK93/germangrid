@@ -12,7 +12,8 @@ from fastapi.testclient import TestClient
 from germangrid import acquire as acq
 from germangrid.api import create_app
 from germangrid.cli import check_reference, main, pending, run_extract, summary
-from germangrid.data import OPERATORS, Data, write_csv
+from germangrid.core import FIELDS
+from germangrid.data import OPERATORS, Data, merge, write_csv
 from germangrid.models import Candidate, ChunkResult, Discovery
 from germangrid.providers import Gemini, Models, OpenAI, ProviderError, QuotaExhausted, Truncated, Unavailable, all_required
 from tests.fakes import FakeModel, ewe_rows, make_pdf
@@ -217,6 +218,7 @@ class PipelineTest(unittest.TestCase):
     def test_rejection(self):
         self.assertEqual(acq.rejection("Entgelte Netz-Nutzung 2027 Leistungspreis Wirkarbeit Ct/kWh", 2027), "")
         self.assertTrue(acq.rejection("Strom Zuhause 2027 Arbeitspreis Grundpreis kWh Vertragslaufzeit Netzentgelt", 2027))
+        self.assertTrue(acq.rejection("Netzentgelte Gas 2027 Ausspeisepunkte Arbeitspreis ct/kWh Leistungspreis Sockelbetrag", 2027))
         self.assertTrue(acq.rejection("Netzstrukturdaten 2027 Jahresarbeit kWh", 2027))
         self.assertTrue(acq.rejection("", 2027, "https://x.de/Sonderstrompreise-Haushalt.pdf"))
 
@@ -269,6 +271,37 @@ class PipelineTest(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 run_extract(self.data, 2027, FakeModel(rows, status=status))
         self.assertEqual([r["document"]["url"] for r in self.data.current(2027)], ["https://ewe.example/12/preisblatt-2027.pdf"])
+
+    def test_preliminary_side_sheet_makes_result_preliminary(self):
+        """inetz: endgültiges Hauptpreisblatt, § 14a kommt noch aus einem vorläufigen Blatt."""
+        for n, rows, status in ((12, [r for r in self.rows if r.page != 8], "final"), (8, [r for r in self.rows if r.page == 8], "preliminary")):
+            url = f"https://ewe.example/{n}/preisblatt-2027.pdf"
+            sha, pages = self.data.store_document(make_pdf(rows, n))
+            self.data.record(operator_id=EWE, year=2027, url=url, state="ok", sha256=sha, pages=pages, fetched_at=f"2026-12-{n + 10}")
+            with redirect_stdout(io.StringIO()):
+                run_extract(self.data, 2027, FakeModel(rows, status=status))
+        [record] = self.data.current(2027)
+        ns = next(r for r in record["core"] if r["voltage"] == "NS")
+        self.assertEqual((ns["modul2_arbeitspreis"], record["info"]["publication_status"]), (1.39, "preliminary"))
+
+    def test_time_windows_come_from_the_sheet_with_module3_prices(self):
+        """Jena: Das Hauptblatt nennt HT/NT-Zeiten für Zweitarifzähler, die Zeiten zu Modul 3 stehen im § 14a-Blatt."""
+        def record(sha, core, start):
+            return {"operator_id": EWE, "year": 2027, "status": "auto_checked", "issues": [], "prices": [], "core": [core],
+                    "info": {"publication_status": "final"}, "document": {"url": sha, "sha256": sha},
+                    "windows": [{"page": 1, "level": "high", "quarters": [], "start": start, "end": "22:00"}]}
+        empty = {"area": "", "voltage": "NS", **dict.fromkeys(FIELDS), "pages": [1]}
+        main_sheet = record("a", empty | {"slp_grundpreis": 60.0, "slp_arbeitspreis": 6.46}, "06:00")
+        side = record("b", empty | {"modul3_standard": 6.46, "modul3_hoch": 8.6, "modul3_niedrig": 1.66}, "16:45")
+        self.assertEqual([w["start"] for w in merge([main_sheet, side])["windows"]], ["16:45"])
+
+    def test_review_adds_quarters_printed_apart_from_the_times(self):
+        write_csv(self.data.root / "reviewed.csv", ["operator_id", "sha256", "cell", "value", "note"],
+                  [{"operator_id": EWE, "sha256": "abc", "cell": "windows.quartale", "value": "3,4", "note": ""}])
+        window = {"page": 1, "level": "high", "quarters": [], "start": "17:00", "end": "19:00"}
+        reviewed = self.data.review({"operator_id": EWE, "document": {"sha256": "abcdef"}, "core": [], "issues": [],
+                                     "windows": [window, window | {"level": "low", "quarters": [1]}]})
+        self.assertEqual([w["quarters"] for w in reviewed["windows"]], [[3, 4], [1]])
 
     def test_quota_stops_run_without_losing_results(self):
         for i in range(3):
