@@ -11,3 +11,5 @@ dependencies = ["httpx[socks]>=0.27,<1", "aia-chaser>=3.3,<4", "pydantic>=2.7,<3
 germangrid = "germangrid.cli:main"
 [tool.setuptools.packages.find]
 include = ["germangrid*"]
+[tool.setuptools.package-data]
+germangrid = ["*.sql"]

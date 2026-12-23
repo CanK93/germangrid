@@ -7,6 +7,9 @@ Die Daten liegen direkt in diesem Repository:
 - `data/netzentgelte-JAHR.csv`: Kerntarife, eine Zeile je Betreiber, Netzgebiet und Spannungsebene
 - `data/tariffs/JAHR/`: je Preisblatt eine JSON-Datei mit allen Einzelpreisen, Belegseite, Originaltext und Prüfergebnis
 
+- `data/hlf.csv`: Hochlastzeitfenster (§ 19 Abs. 2 StromNEV), bisher für fünf Betreiber. Ein leeres Feld `windows` heißt „kein Fenster“, eine fehlende Zeile „nicht bekannt“
+- `data/abgaben.csv`: bundesweite Umlagen
+
 Die Spalte `quality` sagt, wie belastbar eine Zeile ist: `auto_checked` hat alle Prüfungen unten bestanden, `review_required` hat offene Auffälligkeiten. Letztere nicht ungeprüft verwenden. Alle Preise sind netto, ohne Umlagen, Konzessionsabgabe und Messung.
 
 ## Ablauf
@@ -32,6 +35,18 @@ Ein Preisblatt braucht etwa fünf bis zehn KI-Aufrufe. Im kostenlosen Gemini-Tar
 Seiten mit Auffälligkeiten liest ein stärkeres Modell noch einmal. Übernommen wird das nur, wenn danach weniger Fehler übrig sind. Einheiten rechnet der Code um, nicht die KI.
 
 `data/reference/rlm_annual.csv` enthält Vergleichswerte aus den Originalen; `status` zeigt die Trefferquote.
+
+## Datenmodell
+
+`python -m germangrid build` erzeugt `cache/germangrid.sqlite`. Darin stehen neben den bisherigen Tabellen die Tabellen aus `germangrid/schema.sql`:
+
+- `betreiber` → `netzgebiet` → `fassung` → `entgelt` und `zeitfenster`
+- Eine **Fassung** ist ein Preisstand mit Gültigkeit und Status (vorläufig oder endgültig). Kommt der endgültige, bleibt der vorläufige erhalten; `v_aktuell` wählt den besten.
+- `entgelt` hat eine Zeile je Preis mit Ebene, Preisart, Kundengruppe und Beleg. Neue Preisarten sind neue Zeilen in `entgeltart`.
+- `zeitfenster` enthält § 14a Modul 3 und Hochlastzeitfenster. `monate` ist eine Bitmaske (Januar = 1, Februar = 2, März = 4 ...), leer heißt „im Blatt nicht angegeben“.
+- `netzgebiet_ort` ist für die Zuordnung der Postleitzahlen vorgesehen und noch leer.
+
+Für Anwendungen gibt es `v_haushalt` und `v_gewerbe`. Jeder `build` vergleicht das Modell mit der Kerntabelle und meldet Abweichungen.
 
 ## Benutzen
 
@@ -64,6 +79,6 @@ Danach `data/` committen. Oft genügt auch `acquire` vom eigenen Rechner.
 
 ## Aufbau
 
-`acquire.py` Beschaffung und Suche · `pages.py` PDF-Text und Zahleninventar · `extract.py` Auswertung · `providers.py` Gemini und OpenAI · `units.py` Zahlen und Einheiten · `core.py` Kerntabelle · `windows.py` Zeitfenster Modul 3 · `validation.py` Prüfungen · `data.py` Dateien und SQLite · `api.py` · `cli.py`
+`acquire.py` Beschaffung und Suche · `pages.py` PDF-Text und Zahleninventar · `extract.py` Auswertung · `providers.py` Gemini und OpenAI · `units.py` Zahlen und Einheiten · `core.py` Kerntabelle · `windows.py` Zeitfenster Modul 3 · `validation.py` Prüfungen · `data.py` Dateien und SQLite · `model.py` und `schema.sql` Datenmodell · `api.py` · `cli.py`
 
 Tests: `python -m unittest discover -s tests -t .`

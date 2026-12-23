@@ -1,0 +1,65 @@
+operator_id,year,voltage,season,windows,days,sha256,file,note
+10000163,2027,MS,fruehling,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,MS,sommer,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,MS,herbst,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,MS,winter,09:30-12:30 16:15-19:15,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,MS_NS,fruehling,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,MS_NS,sommer,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,MS_NS,herbst,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,MS_NS,winter,10:15-12:30 16:30-19:15,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,NS,fruehling,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,NS,sommer,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,NS,herbst,,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10000163,2027,NS,winter,10:15-12:30 16:30-19:15,werktage,3b0207ffc706b5292ad0cbb2b72a53aa65ffaa9a6357b2bf825ac7265eba0d5b,2026_10_23-HLF-2027-Schwedt.pdf,
+10001285,2027,HS_MS,fruehling,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,HS_MS,sommer,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,HS_MS,herbst,12:15-13:15,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,HS_MS,winter,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS,fruehling,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS,sommer,10:30-12:00 12:30-13:45,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS,herbst,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS,winter,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS_NS,fruehling,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS_NS,sommer,11:30-12:45,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS_NS,herbst,09:45-11:00 11:30-12:45,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,MS_NS,winter,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,NS,fruehling,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,NS,sommer,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,NS,herbst,,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001285,2027,NS,winter,17:30-18:15 21:15-22:45,werktage,dcb5b954b6809a1e0e5fb812cc5246353f0c7437d32b6c3b833e95229c1515aa,Hochlastzeitfenster_2027.pdf,"Blatt nennt den Beginn der letzten Viertelstunde, hier das echte Ende"
+10001606,2027,MS,fruehling,14:30-14:45,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,MS,sommer,13:00-13:30,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,MS,herbst,,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,MS,winter,,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,MS_NS,fruehling,14:30-14:45,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,MS_NS,sommer,13:00-13:30,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,MS_NS,herbst,,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,MS_NS,winter,,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,NS,fruehling,12:15-12:30 13:30-13:45,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,NS,sommer,12:30-13:30,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,NS,herbst,,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10001606,2027,NS,winter,,werktage,7d73833d92fa98c056c01ab0c78e52ed2a0b0eff12c1f0327b35c1cb54853c0a,42748_hochlastzeitfenster_nev_sn_nue_2027.csv,"Werktage angenommen, die Datei nennt nur das Feiertagsprofil Bayern"
+10003780,2027,HS_MS,fruehling,00:00-24:00,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,HS_MS,sommer,00:00-24:00,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,HS_MS,herbst,00:00-24:00,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,HS_MS,winter,00:00-24:00,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS,fruehling,,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS,sommer,07:45-12:45 20:15-24:00,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS,herbst,12:15-14:15,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS,winter,06:45-20:15,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS_NS,fruehling,08:00-08:30 13:00-13:15,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS_NS,sommer,,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS_NS,herbst,,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10003780,2027,MS_NS,winter,06:30-14:45,alle,471df3b74eed07a9779cd2127800231304c19f1a042f6c9190037639cd420983,2027-Hochlastzeitfenster-Strom-BRU-Covestro.pdf,gilt laut Blatt auch an Wochenenden und Feiertagen
+10013580,2027,MS,fruehling,,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,MS,sommer,,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,MS,herbst,17:15-18:00,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,MS,winter,17:00-19:30,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,MS_NS,fruehling,,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,MS_NS,sommer,,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,MS_NS,herbst,17:45-18:00,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,MS_NS,winter,17:00-20:15,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,NS,fruehling,,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,NS,sommer,,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,NS,herbst,,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,
+10013580,2027,NS,winter,10:15-12:45,werktage,efb391f3dc705481592e1f3100a5a0902a593f95c35bdc3d94985cd3e68849f1,HLZF_2027_Panketal_20270101.pdf,

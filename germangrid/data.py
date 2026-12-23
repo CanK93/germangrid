@@ -4,6 +4,8 @@ data/operators.csv      Betreiberregister (BNetzA)
 data/sources.csv        bekannte Preisblatt-Quellen
 data/acquisition.csv    letzter Beschaffungsstand je Quelle
 data/reviewed.csv       von Hand mit dem Original verglichene Blätter, bei Bedarf mit berichtigtem Wert je Zelle
+data/hlf.csv            Hochlastzeitfenster je Betreiber, Ebene und Jahreszeit (leer = kein Fenster)
+data/abgaben.csv        bundesweite Umlagen
 data/tariffs/JAHR/ID-SHA.json   geprüfte Extraktion eines Dokuments mit allen Preisen
 data/netzentgelte-JAHR.csv      Kerntarife, eine Zeile je Betreiber, Gebiet und Spannungsebene
 cache/documents/SHA.pdf         Original-PDFs, nicht im Repository
@@ -21,6 +23,7 @@ import openpyxl
 import pymupdf
 
 from .core import FIELDS, VOLTAGES
+from .model import check, load
 from .validation import FROM_DOCUMENT, check_core
 from .windows import as_text
 
@@ -130,6 +133,9 @@ class Data:
         self.root = Path(root) / "data"
         self.cache = Path(cache or os.getenv("GERMANGRID_CACHE") or Path(root) / "cache")
         self.lock = RLock()
+
+    def table(self, name):
+        return read_csv(self.root / name)
 
     # --- Register und Quellen -------------------------------------------------
     def operators(self):
@@ -256,12 +262,12 @@ class Data:
         for path in sorted(folder.parent.glob(f"{folder.name}/*.json")):
             yield json.loads(path.read_text(encoding="utf-8"))
 
-    def current(self, year=None):
+    def current(self, year=None, records=None):
         """Je Betreiber und Jahr das maßgebliche Dokument. Reihenfolge: Hauptpreisblatt vor
         Nebenblatt (nur § 14a, Messung), endgültig vor vorläufig, noch veröffentlicht
         vor entfernt, neuer vor älter, geprüft vor offen. Je Quelle zählt nur die jüngste Fassung."""
         newest = {}
-        for r in self.tariffs(year):
+        for r in self.tariffs(year) if records is None else records:
             k = (r["operator_id"], r["year"], r["document"]["url"])
             if k not in newest or r["document"]["fetched_at"] > newest[k]["document"]["fetched_at"]:
                 newest[k] = r
@@ -334,6 +340,10 @@ class Data:
               [{**r["document"], "operator_id": r["operator_id"], "year": r["year"], "status": r["status"],
                 "issues": json.dumps(r["issues"], ensure_ascii=False), "models": ", ".join(r["models"])} for r in self.tariffs()])
         db.executescript("CREATE INDEX core_i ON core(year, operator_id); CREATE INDEX prices_i ON prices(operator_id, year);")
+        for note, n in sorted(load(self, db).items()):
+            print(f"Datenmodell: {note} ({n})")
+        for line in check(self, db)[:20]:
+            print(f"Datenmodell weicht ab: {line}")
         db.commit()
         db.close()
         os.replace(temp, path)
